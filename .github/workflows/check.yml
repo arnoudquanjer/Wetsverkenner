@@ -16,5 +16,6 @@ jobs:
       - run: python -B -m unittest discover -s tests -v
       - run: node --check app/static/app.js
       - run: node --check app/static/selection.js
+      - run: node --check app/static/flow-ui.js
       - run: node tests/test_filter_url.cjs
       - run: docker build -t wetsverkenner-check .

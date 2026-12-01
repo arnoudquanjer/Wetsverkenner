@@ -46,3 +46,11 @@ Deze skill genereert alleen JSON-gegevens. HTML/CSS/JavaScript voor de applicati
 Dockerconfiguratie en uitrol vallen onder een afzonderlijke ontwikkelopdracht.
 Een geslaagde bundelcontrole is geen browsertest, formele modelvalidatie of
 juridische review. Bestaande analyses migreren uitsluitend op expliciete opdracht.
+
+Aanvullende bestaande gegevensstroomrapporten mogen uit het gemigreerde
+`documenten.json`-archief worden gelezen via de expliciete oorspronkelijke
+rapportprofielen en `flow_readers`. Controleer stand, peildatum en geregistreerde
+oorspronkelijke analysehash. Houd ontbrekende/afwijkende bindingen geblokkeerd;
+bied het oorspronkelijke rapport afzonderlijk aan met de foutmelding. Maak geen
+nieuwe identiteit op naam. Scheid juridisch bewijs, technische specificatie en
+feitelijk gebruik. Een ongefilterd archief is geen geaccepteerde actuele projectie.

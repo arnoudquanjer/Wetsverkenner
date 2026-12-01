@@ -1,0 +1,103 @@
+[
+  {
+    "stand_id": "inburgeringswet-2026-07-01",
+    "status": "passed",
+    "format": "markdown-v1",
+    "config_sha256": "133d52fa50cf54607f0dbeb4f0919da3e02caa7b8e9c3b817657776648886202",
+    "analysis_fingerprint": "8d912fbfdb76f1ec4d77705c233ae58eec166ba55898cfc2aec2f9f5d1bd7fb1",
+    "counts": {
+      "species": 62,
+      "flows": 171,
+      "operations": 24,
+      "restrictions": 25,
+      "issues": 16,
+      "relations": 190
+    },
+    "limits": "Geen juridische beoordeling, modelacceptatie, browseracceptatie of publicatietoestemming."
+  },
+  {
+    "stand_id": "jeugdwet-2027-01-01",
+    "status": "passed",
+    "format": "markdown-v1",
+    "config_sha256": "574e0d69a95fb4abdd81df23dadc771a3b0081ee017414437df493b622e99a00",
+    "analysis_fingerprint": "35af2c93e5d8b477a3bd12307bcf267944b334c982d3f29e6df7ccb6051fd5ce",
+    "counts": {
+      "species": 78,
+      "flows": 479,
+      "operations": 60,
+      "restrictions": 82,
+      "issues": 16,
+      "relations": 659
+    },
+    "limits": "Geen juridische beoordeling, modelacceptatie, browseracceptatie of publicatietoestemming."
+  },
+  {
+    "stand_id": "participatiewet-2026-07-01",
+    "status": "passed",
+    "format": "markdown-v1",
+    "config_sha256": "638407af65817918fefa55cf2a0f895455ab1dfd192f2a6be65f57ccb783379e",
+    "analysis_fingerprint": "16d9880df8022733c30b46c4909ab47f6d800cac872b7f1774a91b33a4c5b2c7",
+    "counts": {
+      "species": 328,
+      "flows": 559,
+      "operations": 110,
+      "restrictions": 64,
+      "issues": 21,
+      "relations": 779
+    },
+    "limits": "Geen juridische beoordeling, modelacceptatie, browseracceptatie of publicatietoestemming."
+  },
+  {
+    "stand_id": "schuldhulpverlening-2026-07-01",
+    "status": "passed",
+    "format": "markdown-v1",
+    "config_sha256": "a393f0afa58601da12d70266bddc3809e3819f5ed30b9cb735321ceef0614946",
+    "analysis_fingerprint": "a17e021f1dd0ebf71c36b8a59c565e15b909c11d6f6a6963813b05ffa1e06570",
+    "counts": {
+      "species": 43,
+      "flows": 109,
+      "operations": 10,
+      "restrictions": 10,
+      "issues": 19,
+      "relations": 390
+    },
+    "limits": "Geen juridische beoordeling, modelacceptatie, browseracceptatie of publicatietoestemming."
+  },
+  {
+    "stand_id": "suwi-2026-07-01",
+    "status": "failed",
+    "error": "Gegevensstromenregister hoort niet bij exacte analysestand/hash"
+  },
+  {
+    "stand_id": "wlb-begrippen-20261021",
+    "status": "passed",
+    "format": "native-json-v1",
+    "config_sha256": "d3c1a0ca22fcf350ece1b23b9550b031885f03f220bb732b8b3c1ee5f47283df",
+    "analysis_fingerprint": "98b22e9240501c559c15847127f9e2243a421451d9a5f1d5f7146b29112d316e",
+    "counts": {
+      "species": 10,
+      "flows": 15,
+      "operations": 1,
+      "restrictions": 1,
+      "issues": 19,
+      "relations": 71
+    },
+    "limits": "Geen juridische beoordeling, modelacceptatie, browseracceptatie of publicatietoestemming."
+  },
+  {
+    "stand_id": "wmo-2026-07-01",
+    "status": "passed",
+    "format": "scope-json-v1",
+    "config_sha256": "ed725cbb03e979596398866598281310b20ffaeca6308aaf9c885df2571e13cf",
+    "analysis_fingerprint": "ae06134b340f0a54f2a13b28d42aded074e2d53a0a0b477713c7bbf189ae74f5",
+    "counts": {
+      "species": 52,
+      "flows": 299,
+      "operations": 28,
+      "restrictions": 16,
+      "issues": 16,
+      "relations": 1258
+    },
+    "limits": "Geen juridische beoordeling, modelacceptatie, browseracceptatie of publicatietoestemming."
+  }
+]

@@ -1,0 +1,156 @@
+{
+  "status": "passed-with-preserved-original-binding-block",
+  "checks": [
+    {
+      "stand_id": "inburgeringswet-2026-07-01",
+      "status": "passed",
+      "format": "markdown-v1",
+      "counts": {
+        "flows": 171,
+        "species": 62,
+        "operations": 24,
+        "restrictions": 25,
+        "issues": 16,
+        "relations": 190,
+        "standards": 0
+      },
+      "default_selected_counts": {
+        "flows": 4,
+        "species": 8,
+        "operations": 0,
+        "restrictions": 0,
+        "issues": 0,
+        "relations": 12,
+        "standards": 0
+      },
+      "unmodified_original_report": true
+    },
+    {
+      "stand_id": "jeugdwet-2027-01-01",
+      "status": "passed",
+      "format": "markdown-v1",
+      "counts": {
+        "flows": 479,
+        "species": 78,
+        "operations": 60,
+        "restrictions": 82,
+        "issues": 16,
+        "relations": 659,
+        "standards": 0
+      },
+      "default_selected_counts": {
+        "flows": 0,
+        "species": 0,
+        "operations": 0,
+        "restrictions": 0,
+        "issues": 0,
+        "relations": 0,
+        "standards": 0
+      },
+      "unmodified_original_report": true
+    },
+    {
+      "stand_id": "participatiewet-2026-07-01",
+      "status": "passed",
+      "format": "markdown-v1",
+      "counts": {
+        "flows": 559,
+        "species": 328,
+        "operations": 110,
+        "restrictions": 64,
+        "issues": 21,
+        "relations": 779,
+        "standards": 0
+      },
+      "default_selected_counts": {
+        "flows": 179,
+        "species": 24,
+        "operations": 27,
+        "restrictions": 0,
+        "issues": 0,
+        "relations": 256,
+        "standards": 0
+      },
+      "unmodified_original_report": true
+    },
+    {
+      "stand_id": "suwi-2026-07-01",
+      "status": "blocked-as-in-original-reader",
+      "reason": "Gegevensstromenregister hoort niet bij exacte analysestand/hash",
+      "original_report_preserved": true
+    },
+    {
+      "stand_id": "schuldhulpverlening-2026-07-01",
+      "status": "passed",
+      "format": "markdown-v1",
+      "counts": {
+        "flows": 109,
+        "species": 43,
+        "operations": 10,
+        "restrictions": 10,
+        "issues": 19,
+        "relations": 390,
+        "standards": 0
+      },
+      "default_selected_counts": {
+        "flows": 84,
+        "species": 21,
+        "operations": 0,
+        "restrictions": 0,
+        "issues": 0,
+        "relations": 153,
+        "standards": 0
+      },
+      "unmodified_original_report": true
+    },
+    {
+      "stand_id": "wmo-2026-07-01",
+      "status": "passed",
+      "format": "scope-json-v1",
+      "counts": {
+        "flows": 299,
+        "species": 52,
+        "operations": 28,
+        "restrictions": 16,
+        "issues": 16,
+        "relations": 1258,
+        "standards": 5
+      },
+      "default_selected_counts": {
+        "flows": 221,
+        "species": 41,
+        "operations": 18,
+        "restrictions": 11,
+        "issues": 0,
+        "relations": 384,
+        "standards": 3
+      },
+      "unmodified_original_report": true
+    },
+    {
+      "stand_id": "wlb-begrippen-20261021",
+      "status": "passed",
+      "format": "native-json-v1",
+      "counts": {
+        "flows": 15,
+        "species": 10,
+        "operations": 1,
+        "restrictions": 1,
+        "issues": 19,
+        "relations": 71,
+        "standards": 0
+      },
+      "default_selected_counts": {
+        "flows": 11,
+        "species": 0,
+        "operations": 0,
+        "restrictions": 0,
+        "issues": 0,
+        "relations": 22,
+        "standards": 0
+      },
+      "unmodified_original_report": true
+    }
+  ],
+  "scope": "Technical reader and HTTP acceptance only; no new legal review."
+}

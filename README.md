@@ -186,3 +186,41 @@ ArchiMate-representaties worden alleen via de oude expliciete identiteitsregels
 in de navigatie betrokken; canonieke soorten en juridische relaties wijzigen niet.
 De bewijsveldprojectie controleert pool-/objecthashes en leest alleen benodigde
 claimvelden; volledige claimwaarden worden daarvoor niet uitgevouwen.
+
+
+## Gegevensstromen en uitwisselstandaarden
+
+De leesroutes **Gegevensstromen** en **Uitwisselstandaarden** lezen via Wetsanalyse
+de bestaande rapporten uit het JSON-archief van de gekozen stand. Er worden geen
+nieuwe juridische conclusies of standaardtoepasselijkheden afgeleid. Kaarten,
+leesdiagrammen, rapportonderdelen en detailvensters behouden voorwaarden,
+onzekerheden, veldbewijs, modelmatches en bronverwijzingen. Een leesdiagram toont
+afzonderlijke geregistreerde uitwisselingen, geen procesvolgorde.
+
+De expliciete profielen markdown-v1, native-json-v1, scope-json-v1 en register-json-v1
+gebruiken de overgenomen oorspronkelijke lezers. De Wetsanalyse-service bewaart
+eventuele aanvullende publicatiekeuzes in `scripts/flow_publications.json`; deze
+bevatten exacte stand-/analyse-identiteiten. Er is geen detectie op bestandsnaam of
+automatische keuze van een andere analyse. Analysebundels blijven ongewijzigd.
+
+Centrale bron-, actor- en contextfilters gebruiken eigen bewijs en bestaande
+expliciete modelkoppelingen. Technische bronregistraties en het volledige originele
+rapport zijn afzonderlijk en ongefilterd leesbaar. Een technisch document is geen
+juridisch verplichtingsbewijs. Ontbrekende standaardregistraties betekenen niet
+dat er geen standaard bestaat.
+
+Zes geselecteerde standen hebben een geaccepteerd rapport. Wmo bevat vijf
+standaardregistraties. Het oorspronkelijke SUWI-register verwijst naar een andere
+analysehash dan de gekozen stand. Zowel de oude als de nieuwe lezer blokkeren
+daarom de actuele projectie. Het volledige oorspronkelijke register blijft met
+deze waarschuwing leesbaar en downloadbaar; de binding wordt niet gerepareerd.
+
+Migratieprofiel 3.1 bewaart JSON-waarden en de geregistreerde oorspronkelijke
+SHA/omvang, maar niet de oorspronkelijke witruimte of sleutelvolgorde. De
+archiefadapter controleert gepoolde inhoud en gebruikt expliciet de geregistreerde
+oorspronkelijke identiteit. Hij claimt geen herberekening van ontbrekende
+oorspronkelijke JSON-opmaakbytes. Tekst en binaire bronbytes worden wel exact
+gereconstrueerd en gecontroleerd. Zie `contracts/flow-reader-origin.json` en
+`checks/original-flow-reader-gates.json`. Presentatievelden met geserialiseerde
+JSON kunnen een andere sleutelvolgorde tonen; alle inhoudelijke waarden blijven
+gelijk. De leeslaag maakt geen actieve bron-SVG beschikbaar.

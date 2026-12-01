@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "checks": {
+    "jeugdwet_all_flows": 479,
+    "jeugdwet_ijw_route_flows": 14,
+    "diagram_opened_original_detail": true,
+    "conditions_and_model_matches_visible": true,
+    "municipal_default_empty_selection_explained": true,
+    "mobile_viewport": {
+      "width": 390,
+      "page_scroll_width": 390,
+      "diagram_internal_scroll": true
+    },
+    "wmo_standards": 5,
+    "iwmo_messages": 14,
+    "canonical_source_quote_opened": true,
+    "console_errors": []
+  }
+}

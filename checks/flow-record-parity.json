@@ -1,0 +1,215 @@
+{
+  "status": "passed-with-preserved-original-binding-block",
+  "comparison": "Complete original-reader records versus service records excluding separate _navigation metadata. JSON-valued presentation strings compared semantically; all scalar values and array order retained.",
+  "stands": [
+    {
+      "stand_id": "inburgeringswet-2026-07-01",
+      "status": "passed",
+      "record_collections": {
+        "flows": {
+          "count": 171,
+          "sha256": "3bbf25cad8975ee792b37b6940b79ff3ce49aa806108158b9d3174d03b1ac3b0"
+        },
+        "species": {
+          "count": 62,
+          "sha256": "cb63e57b2161de2b86f4de476710deccfb5766ee8468788ebca35e3fcdbee08f"
+        },
+        "operations": {
+          "count": 24,
+          "sha256": "047951de46e05cba2991544ddd40981a61e0778e9ce999f18055b5b09f7b6fb2"
+        },
+        "restrictions": {
+          "count": 25,
+          "sha256": "776d92e337c8a9e84b4ad8b69d5181787680d343995eb26c9ae6339abf0e8ec6"
+        },
+        "issues": {
+          "count": 16,
+          "sha256": "6ed8fa57b4316146ce918422063c426d9874cf7b1c9972d88a1243dc5d159d4f"
+        },
+        "relations": {
+          "count": 190,
+          "sha256": "d7a7e254a580016e389e4b81ec1d7ec6de2d7f51b339551b404d93d65e37cce9"
+        },
+        "standards": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      }
+    },
+    {
+      "stand_id": "jeugdwet-2027-01-01",
+      "status": "passed",
+      "record_collections": {
+        "flows": {
+          "count": 479,
+          "sha256": "254cf710143d984916db6a4e19cefc65019916b1f038833bf49a7b7a1db580dd"
+        },
+        "species": {
+          "count": 78,
+          "sha256": "cd7770011cda77b9e66596b4743e80146bae331fe8f91eb5c0b510e2752a1e93"
+        },
+        "operations": {
+          "count": 60,
+          "sha256": "da63d1b9e97a53862284b54b70c90abd3546ec63ad7b9ef832a3f6a56806bee9"
+        },
+        "restrictions": {
+          "count": 82,
+          "sha256": "26ff86909343dedc0ad30ef3a1565e9ea02e8227475eddfcc5f4649f6dbb02ca"
+        },
+        "issues": {
+          "count": 16,
+          "sha256": "3e17bdb90b9bac50da6d95f847196b0971cc30651f8403ec1b882497668f0850"
+        },
+        "relations": {
+          "count": 659,
+          "sha256": "7d3cc3212b2726d1a051e4be3d39b6dfe2d3953e77548288ebf7ab45d4b891c6"
+        },
+        "standards": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      }
+    },
+    {
+      "stand_id": "participatiewet-2026-07-01",
+      "status": "passed",
+      "record_collections": {
+        "flows": {
+          "count": 559,
+          "sha256": "689de072fe7a3fe7f6ebd40710c315a8c1377f93a0f9194fc9604f81d62c0718"
+        },
+        "species": {
+          "count": 328,
+          "sha256": "65f16e6ea9c0b28c963314c7fce6a035f5cb3023d859d98e31d43f60363067c2"
+        },
+        "operations": {
+          "count": 110,
+          "sha256": "ab500f124adc27a88507c4c184e34ac15b0a74b5fa23e60f9769a1eb00d81357"
+        },
+        "restrictions": {
+          "count": 64,
+          "sha256": "793f92bc68d03d12f697c1764ba11ef5b2aa2171986453f89bcafa737c3b2f97"
+        },
+        "issues": {
+          "count": 21,
+          "sha256": "0aab47bf489a845b6b70ff763ce0c9b0f066ecedd4f7d674858fddf713c3efdc"
+        },
+        "relations": {
+          "count": 779,
+          "sha256": "6b11dc81826dd91208126f5d8f38974ed508ceadc93e578a5fa768f4610dc03c"
+        },
+        "standards": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      }
+    },
+    {
+      "stand_id": "schuldhulpverlening-2026-07-01",
+      "status": "passed",
+      "record_collections": {
+        "flows": {
+          "count": 109,
+          "sha256": "587427c6fd70df9a2f969f9b88b93ef532ed21d5f58803648786f119c0d74c38"
+        },
+        "species": {
+          "count": 43,
+          "sha256": "59930ee3cb53155a0dedf0410660016e9a14c0219da7958b39c925cfa82345c2"
+        },
+        "operations": {
+          "count": 10,
+          "sha256": "83e525005774877fba688f7cc87ea10e8b57c66d3209d8db75562d11b1541e9c"
+        },
+        "restrictions": {
+          "count": 10,
+          "sha256": "1ed5b906ec12153efc1b30584c49fdbedfdd006546a9a2c28f715efc90143ee5"
+        },
+        "issues": {
+          "count": 19,
+          "sha256": "23bd4bee77a6594844066dccb0cbd68e5b873a71068ee483e7dc3aa4e349301c"
+        },
+        "relations": {
+          "count": 390,
+          "sha256": "1bb0bd066bea12bcde9fe911ef3bacb116d8dc9f09eb8dc6271ea7783dacb777"
+        },
+        "standards": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      }
+    },
+    {
+      "stand_id": "suwi-2026-07-01",
+      "status": "blocked-in-original-reader",
+      "reason": "Gegevensstromenregister hoort niet bij exacte analysestand/hash"
+    },
+    {
+      "stand_id": "wlb-begrippen-20261021",
+      "status": "passed",
+      "record_collections": {
+        "flows": {
+          "count": 15,
+          "sha256": "2f6e7ba632d1a0b6b9767c57c9e795e916f87637c6a25517a176fc8f2c5a34ca"
+        },
+        "species": {
+          "count": 10,
+          "sha256": "d0ba780785b33e55f18c164250230506a5e56b73515bd281499b4906f7ce9c61"
+        },
+        "operations": {
+          "count": 1,
+          "sha256": "7f3f0c56dcd860b5a1de1d9495c63022b91ead7bd8313a3bc24d89aa979f1e55"
+        },
+        "restrictions": {
+          "count": 1,
+          "sha256": "4ef126e59c8a76800e8a8e789a959556591698c6024c838f596ab018c26ad821"
+        },
+        "issues": {
+          "count": 19,
+          "sha256": "89a7c83d5f1aba4b996501027345c9fd091187d0c1dd1c4b14029f0adfc820ba"
+        },
+        "relations": {
+          "count": 71,
+          "sha256": "6acaa6dc00b5084a3f7496aec1b273d51bc7606b7b45a99c141e82528d58e23e"
+        },
+        "standards": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      }
+    },
+    {
+      "stand_id": "wmo-2026-07-01",
+      "status": "passed",
+      "record_collections": {
+        "flows": {
+          "count": 299,
+          "sha256": "f6048350d8a12c5fab82f439090930aa09f48bd29b7697ad7e01de0902402733"
+        },
+        "species": {
+          "count": 52,
+          "sha256": "dcc72c2a71bd2a1d3e0d1ffee0d8c5d9f053029d7f602c8e1506237fe070ebec"
+        },
+        "operations": {
+          "count": 28,
+          "sha256": "1af7ebf475eb2cca6d58f76f178e287c9faf90261aa3dfcd8600aafc67498201"
+        },
+        "restrictions": {
+          "count": 16,
+          "sha256": "874909655044ac4570879d18888297e6bcf845c90bf008246f2dbf6c857d2e0e"
+        },
+        "issues": {
+          "count": 16,
+          "sha256": "8acfa70f8e2d72967c58c5515cef11d8709cf6ea66bbeac99a56369a0ae2cd57"
+        },
+        "relations": {
+          "count": 1258,
+          "sha256": "724c906e4b09c7bf9097be4ffe9f546ce7ebd3264c47ec3f15545b3aef95de0e"
+        },
+        "standards": {
+          "count": 5,
+          "sha256": "808ad312664cdff34fea2dcfcf6b97781204d9590c66816f384dce5c73538e98"
+        }
+      }
+    }
+  ]
+}

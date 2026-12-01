@@ -11,12 +11,14 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from migration_store import Reader, safe, digest
 from read_analysis import native_collection
 import central_selection as central
+import flow_service
 
 DATA = Path(os.environ.get('WETSANALYSE_ROOT', '/data'))
 LOCK = threading.Lock()
 READERS = {}
 COLLECTION_CACHE = OrderedDict()
 CENTRAL_CACHE = OrderedDict()
+FLOW_CACHE = OrderedDict()
 
 
 
@@ -148,6 +150,46 @@ def query_records(root, stand, collection, offset, limit, filters=None):
         allowed, unknown = central.allowed_ids(graph, selection)
         filters = {**filters, '_allowed': allowed, '_central_collection': collection,
                    '_selection': selection, '_unknown': unknown, '_graph': graph}
+    if collection in flow_service.COLLECTIONS or collection == 'flow-overview':
+        if manifest['schema_version'] != '3.1':
+            raise ValueError('Deze aanvullende rapportlezer vereist migratieprofiel 3.1')
+        graph, choices = filter_graph(root, entry, path.parent, manifest, a)
+        key = (str(root),entry['sha256'])
+        with LOCK:
+            if key not in FLOW_CACHE:
+                try:
+                    FLOW_CACHE[key] = flow_service.load(READERS[str(root)],path.parent,a,manifest,graph)
+                except ValueError as exc:
+                    FLOW_CACHE[key] = flow_service.blocked(READERS[str(root)],path.parent,a,manifest,exc)
+                while len(FLOW_CACHE) > 2:
+                    FLOW_CACHE.popitem(last=False)
+            FLOW_CACHE.move_to_end(key)
+            data = FLOW_CACHE[key]
+        selected = flow_service.projection(data,graph,filters.get('_selection'),filters.get('_allowed',set()))
+        if collection == 'flow-overview':
+            return flow_service.describe(data,selected,manifest)
+        category = flow_service.COLLECTIONS[collection]
+        rows = [data['original_report']] if category=='archive_records' and data.get('original_report') else selected.get(category,[])
+        route_id=filters.pop('route',None)
+        if route_id:
+            if collection!='flows':raise ValueError('Leesroute is uitsluitend een stroomselectie')
+            original_route=next((r for r in data['routes'] if r['id']==route_id),None)
+            if original_route is None:raise ValueError('Leesroute ontbreekt in deze stand')
+            rows=[r for r in rows if r['id'] in original_route['flow_ids']]
+        result = page_records(rows,stand,collection,offset,limit,filters)
+        model_index = json.loads((path.parent/'modellen.json').read_bytes())
+        with LOCK:
+            reader = READERS[str(root)]
+            model_paths = {}
+            for model in model_index['models']:
+                meta = reader.obj(model['metadata'])
+                if 'model_id' in meta:model_paths[meta['model_id']] = model['path']
+        result['records'] = [flow_service.enrich(row,category,data,graph,model_paths) for row in result['records']]
+        result['available'] = data['available']
+        result['reason'] = data.get('reason')
+        result['unfiltered_total'] = 1 if category=='archive_records' and data.get('original_report') else len(data.get(category,[]))
+        result['routes'] = selected['routes'] if collection == 'flows' else []
+        return result
     if manifest['schema_version']=='3.0':
         native=native_collection(path.parent,manifest,collection)
         return {'stand_id':stand,'collection':collection,'offset':offset,'limit':limit,
@@ -299,7 +341,7 @@ class Handler(BaseHTTPRequestHandler):
                 offset, limit = int(q.get('offset', ['0'])[0]), int(q.get('limit', ['20'])[0])
                 if offset < 0 or not 1 <= limit <= 100:
                     raise ValueError('Gebruik offset >= 0 en limit tussen 1 en 100')
-                return self.send_json(200, query_records(DATA, parts[2], parts[3], offset, limit, {k: q[k][0] for k in ('q', 'kind', 'kinds', 'basis', 'id', 'subject', 'selection') if k in q and q[k][0]}))
+                return self.send_json(200, query_records(DATA, parts[2], parts[3], offset, limit, {k: q[k][0] for k in ('q', 'kind', 'kinds', 'basis', 'id', 'subject', 'selection', 'route') if k in q and q[k][0]}))
             self.send_json(404, {'error': 'Onbekende route'})
         except LookupError as exc:
             self.send_json(404, {'error': str(exc)})

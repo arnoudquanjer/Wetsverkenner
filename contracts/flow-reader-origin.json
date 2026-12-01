@@ -1,0 +1,36 @@
+{
+  "profile": "migration-3.1-recorded-source-identity-v1",
+  "files": {
+    "data_flows_register.py": {
+      "original_sha256": "f5210d4a9086601dec12ffc0cb3e49a740b13932c85d79044099334b6580346e",
+      "ported_sha256": "c14eeba3ddee01841dd6587be968366db24db57d4314929e91619cbe6ca5b943"
+    },
+    "data_flows_fieldproof.py": {
+      "original_sha256": "15663c344f79c5b9861155dadc729203b02b616ac6c8613343e198baecf3672c",
+      "ported_sha256": "bfc460095de14eccc85d68355785727f901b357a2b60aa0d84e8384394f52188"
+    },
+    "data_flows_native.py": {
+      "original_sha256": "94c9fee6daf4243fe6a4b97e2881f5dd8198bb2d80d2ecb2eb8fd27b26c6fd23",
+      "ported_sha256": "94c9fee6daf4243fe6a4b97e2881f5dd8198bb2d80d2ecb2eb8fd27b26c6fd23"
+    },
+    "data_flows.py": {
+      "original_sha256": "57cdf7026fa0ba151c29a56f1987298dafd07599a1e82ff74167d47e4639ae69",
+      "ported_sha256": "c63b06cbe1b3c56a5ce5285ab369a6c9b248da41fcbbc0d8766ea5ed69cf2e16"
+    },
+    "data_flows_scope.py": {
+      "original_sha256": "4c32d816a09bae3363926ce3444431c737a8bf3591002451e9690af1bdb9f484",
+      "ported_sha256": "8366371e5d6b021e53b4129623fe611579d8569dadca20471bf1439f5ac6e36d"
+    },
+    "flow_report_contract.py": {
+      "original_sha256": "f792ebeaa8deaa950a68ea67af3a5b58b2ca704deaf3c9f5d597b704b47d0d31",
+      "ported_sha256": "f792ebeaa8deaa950a68ea67af3a5b58b2ca704deaf3c9f5d597b704b47d0d31"
+    }
+  },
+  "modifications": [
+    "Package-local imports; no runtime dependency on original skills or vault.",
+    "Archived JSON provider validates pooled values and recorded original source identity; original formatting bytes cannot be reconstructed. Text and binary bytes are hash-checked.",
+    "SVG generation disabled; browser renders safe diagrams from JSON.",
+    "Source size/identity checks use explicit migration identity adapter."
+  ],
+  "unchanged_inputs": true
+}

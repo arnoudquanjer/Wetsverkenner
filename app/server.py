@@ -10,7 +10,7 @@ from urllib.request import urlopen
 
 STATIC = Path(__file__).parent / 'static'
 UPSTREAM = os.environ.get('WETSANALYSE_URL', 'http://localhost:8083').rstrip('/')
-COLLECTIONS = {'filter-options', 'summary', 'manifest', 'elements', 'concepts', 'relations', 'claims', 'sources',
+COLLECTIONS = {'flow-archive','flow-overview','flows','flow-species','flow-operations','flow-restrictions','flow-issues','flow-relations','standards','flow-sources','filter-options', 'summary', 'manifest', 'elements', 'concepts', 'relations', 'claims', 'sources',
                'issues', 'coverage', 'documents', 'models', 'registers', 'lineage'}
 MAX_BYTES = 16 * 1024 * 1024
 
@@ -23,7 +23,7 @@ def upstream_path(raw):
     if len(parts) != 4 or parts[:2] != ['api', 'analyses'] or parts[3] not in COLLECTIONS:
         raise ValueError('Onbekende API-route')
     query = parse_qs(route.query)
-    if set(query) - {'offset', 'limit', 'q', 'kind', 'kinds', 'basis', 'id', 'subject', 'selection'}:
+    if set(query) - {'offset', 'limit', 'q', 'kind', 'kinds', 'basis', 'id', 'subject', 'selection', 'route'}:
         raise ValueError('Onbekende zoekparameter')
     if any(len(v) != 1 or len(v[0]) > (20000 if k == 'selection' else 2000) for k,v in query.items()):
         raise ValueError('Ongeldige zoekparameter')
@@ -69,7 +69,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(503, {'error': 'Wetsanalyse is niet bereikbaar. Controleer de aparte gegevensservice.'})
             except (ValueError, KeyError):
                 return self.send(400, {'error': 'Ongeldige selectie of JSON-invoer.'})
-        assets = {'/': 'index.html', '/app.js': 'app.js', '/selection.js': 'selection.js', '/style.css': 'style.css'}
+        assets = {'/': 'index.html', '/app.js': 'app.js', '/selection.js': 'selection.js', '/flow-ui.js': 'flow-ui.js', '/style.css': 'style.css'}
         if path not in assets:
             return self.send(404, {'error': 'Onbekende pagina'})
         file = STATIC / assets[path]
