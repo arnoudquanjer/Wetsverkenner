@@ -1,0 +1,17 @@
+const fs=require('node:fs');
+const vm=require('node:vm');
+const assert=require('node:assert/strict');
+const sandbox={window:{},URLSearchParams};
+vm.runInNewContext(fs.readFileSync('app/static/selection.js','utf8'),sandbox);
+const F=sandbox.window.WetsFilters;
+const defaults={schema_version:'1.0',stand_id:'stand',revision:'r1',context_reach:'direct',instruments:{mode:'all',ids:[]},actors:{mode:'all',ids:[]},contexts:{mode:'selected',ids:['municipal']}};
+const options={schema_version:'1.0',stand_id:'stand',revision:'r1',defaults};
+const selected=JSON.parse(JSON.stringify(defaults));selected.actors={mode:'selected',ids:['unknown','actor']};
+const params=new URLSearchParams();F.write(params,selected);
+assert.equal(JSON.stringify(F.read(params,options)),JSON.stringify(selected));
+assert.equal(params.get('filterstand'),'stand');
+params.set('filterstand','other');assert.throws(()=>F.read(params,options),/andere analysestand/);
+params.set('filterstand','stand');params.set('filterrevisie','r2');assert.throws(()=>F.read(params,options),/andere analysestand/);
+params.set('filterrevisie','r1');params.set('filterversie','9');assert.throws(()=>F.read(params,options),/Onbekende filterversie/);
+assert.equal(JSON.stringify(F.read(new URLSearchParams(),options)),JSON.stringify(defaults));
+console.log('Filter URL: round trip, unknown choice preservation and stand/revision/version isolation passed.');

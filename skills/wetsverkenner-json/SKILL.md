@@ -22,6 +22,16 @@ zijn geen afhankelijkheid van deze projectvariant. Lees het
 3. Volg IDs en expliciete relaties. Geen matching op naam, automatische
    graafsluiting, nieuwe actorcontext of juridische interpretatie tijdens lezen.
    Behoud claimbasis, onzekerheid, scope en open issues in iedere leeslaag.
+   Bestaande beoordeelde `Organisatiecontext.json`-profielen mogen uitsluitend via
+   de overgenomen begrensde navigatie in `central_selection.py`,
+   `organization_context.py` en `organization_limits.py` worden gelezen. Controleer
+   eigen analysebytes, bewijsreferenties en expliciete navigatiegrenzen. Deze
+   herbouwbare navigatiesets maken geen nieuwe juridische relatie of contextlid.
+   Centrale keuzes zijn aan stand én revisie gebonden; onbekende IDs blijven
+   behouden. Geen en Alles zijn verschillende keuzes; ontbrekende standaardkeuzes
+   krijgen geen ruimere vervanging. Bron-, actor- en contextkeuzes gelden onderling
+   als EN, keuzes binnen één dimensie als OF. Modellen en oorspronkelijke details
+   behouden hun eigen volledige bewijs.
 4. Maak afgeleide zoek-/filter-/navigatiegegevens uitsluitend als JSON in een
    aparte uitvoerlocatie wanneer gevraagd. Houd per record de eigen revisie en
    canonieke ID vast; deze gegevens zijn herbouwbaar en geen tweede waarheid.

@@ -10,7 +10,7 @@ from urllib.request import urlopen
 
 STATIC = Path(__file__).parent / 'static'
 UPSTREAM = os.environ.get('WETSANALYSE_URL', 'http://localhost:8083').rstrip('/')
-COLLECTIONS = {'summary', 'manifest', 'elements', 'concepts', 'relations', 'claims', 'sources',
+COLLECTIONS = {'filter-options', 'summary', 'manifest', 'elements', 'concepts', 'relations', 'claims', 'sources',
                'issues', 'coverage', 'documents', 'models', 'registers', 'lineage'}
 MAX_BYTES = 16 * 1024 * 1024
 
@@ -23,9 +23,9 @@ def upstream_path(raw):
     if len(parts) != 4 or parts[:2] != ['api', 'analyses'] or parts[3] not in COLLECTIONS:
         raise ValueError('Onbekende API-route')
     query = parse_qs(route.query)
-    if set(query) - {'offset', 'limit', 'q', 'kind', 'kinds', 'basis', 'id', 'subject'}:
+    if set(query) - {'offset', 'limit', 'q', 'kind', 'kinds', 'basis', 'id', 'subject', 'selection'}:
         raise ValueError('Onbekende zoekparameter')
-    if any(len(v) != 1 or len(v[0]) > 2000 for v in query.values()):
+    if any(len(v) != 1 or len(v[0]) > (20000 if k == 'selection' else 2000) for k,v in query.items()):
         raise ValueError('Ongeldige zoekparameter')
     offset, limit = int(query.get('offset', ['0'])[0]), int(query.get('limit', ['30'])[0])
     if offset < 0 or not 1 <= limit <= 100:
@@ -60,12 +60,16 @@ class Handler(BaseHTTPRequestHandler):
                         body = json.dumps({'status': 'ok', 'service': 'wetsverkenner', 'frontend_available': True, 'readonly': True, 'upstream': payload}).encode()
                     return self.send(200, body)
             except HTTPError as exc:
-                return self.send(exc.code, {'error': 'Wetsanalyse kon deze selectie niet leveren.', 'status': exc.code})
+                try:
+                    detail = json.loads(exc.read(16384)).get('error')
+                except (ValueError, AttributeError):
+                    detail = None
+                return self.send(exc.code, {'error': detail if isinstance(detail,str) else 'Wetsanalyse kon deze selectie niet leveren.', 'status': exc.code})
             except (URLError, TimeoutError, OSError):
                 return self.send(503, {'error': 'Wetsanalyse is niet bereikbaar. Controleer de aparte gegevensservice.'})
             except (ValueError, KeyError):
                 return self.send(400, {'error': 'Ongeldige selectie of JSON-invoer.'})
-        assets = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css'}
+        assets = {'/': 'index.html', '/app.js': 'app.js', '/selection.js': 'selection.js', '/style.css': 'style.css'}
         if path not in assets:
             return self.send(404, {'error': 'Onbekende pagina'})
         file = STATIC / assets[path]

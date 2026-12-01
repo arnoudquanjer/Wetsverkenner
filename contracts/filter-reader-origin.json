@@ -1,0 +1,14 @@
+{
+  "purpose": "Reused existing bounded navigation, not new legal inference",
+  "original_reader_modules": {
+    "organization_context.py": "2fe79ab20172383daa737f3a74b0a0cd1206aad5fe21b97e7706ae99439b955e",
+    "organization_limits.py": "dc2935a74d9ca727ba532b080ab6b0c529aa422b353b862e25b67d5b2be935c9"
+  },
+  "original_browser_rules": {
+    "central-filters.js": "e7de4da17ab8e55122bee35abcf613fa550140a4e795ede9a2c463c50767c736",
+    "actor-roles.js": "1d29bf1871424ebc5f84bd344e024d94b5af6541bf384d1a3b2df19494c31861",
+    "filter-defaults.js": "646e6f1b5b40c7a7fa4fa31233b8c96e94fd7f826e384841996181d018fa0ece"
+  },
+  "defaults": "Exact seven analysis_id@stand_id keys from the existing defaults; stored only in the Wetsanalyse service repository. No historical stand aliases.",
+  "original_files_modified": false
+}

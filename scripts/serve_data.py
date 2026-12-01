@@ -10,11 +10,13 @@ import threading
 from urllib.parse import parse_qs, unquote, urlsplit
 from migration_store import Reader, safe, digest
 from read_analysis import native_collection
+import central_selection as central
 
 DATA = Path(os.environ.get('WETSANALYSE_ROOT', '/data'))
 LOCK = threading.Lock()
 READERS = {}
 COLLECTION_CACHE = OrderedDict()
+CENTRAL_CACHE = OrderedDict()
 
 
 
@@ -22,8 +24,91 @@ def get_catalog(root):
     return json.loads((root / 'catalogus.json').read_bytes())
 
 
+def filter_graph(root, entry, folder, manifest, analysis):
+    key = (str(root), entry['sha256'])
+    with LOCK:
+        if key in CENTRAL_CACHE:
+            CENTRAL_CACHE.move_to_end(key)
+            return CENTRAL_CACHE[key]
+        if manifest['schema_version'] == '3.0':
+            elements = native_collection(folder, manifest, 'elements')
+            relations = native_collection(folder, manifest, 'relations')
+            sources = native_collection(folder, manifest, 'sources')
+            claims = native_collection(folder, manifest, 'claims')
+            metadata = analysis
+            profile, models = None, []
+        else:
+            if str(root) not in READERS or READERS[str(root)] is None:
+                READERS[str(root)] = Reader(root)
+            reader = READERS[str(root)]
+            metadata = reader.obj(analysis['metadata'])
+            elements = reader.records(analysis['collections']['elements'])
+            relations = list(reader.records(analysis['collections']['relations']))
+            sources = list(reader.records(analysis['collections']['sources']))
+            claims = central.projected_records(reader,analysis['collections']['claims'],{'id','subject_id','source_refs','status'})
+            target = manifest['origin']['folder'] + '/Organisatiecontext.json'
+            candidates = [r for r in reader.records(analysis['registers'])
+                          if r['path'] == target and not r.get('archival_input')]
+            if len(candidates) > 1:
+                raise ValueError('Ambigue organisatiecontextregistratie')
+            profile = None
+            if candidates:
+                recipe = candidates[0]['file']
+                if recipe.get('encoding') != 'shared-json-v1':
+                    raise ValueError('Organisatiecontext is geen geregistreerde JSON')
+                profile = reader.pool.decode(recipe['root'])
+            model_index = json.loads((folder/'modellen.json').read_bytes())
+            def models_iter():
+                for model in model_index['models']:
+                    meta = reader.obj(model['metadata'])
+                    if meta.get('notation') == 'ArchiMate':
+                        def records(name, model=model):
+                            descriptor = model['collections'].get(name)
+                            return (central.projected_records(reader,descriptor,{'id','subject_id','source_refs','status'}) if name == 'decisions' else reader.records(descriptor)) if descriptor else iter(())
+                        yield meta, records
+            models = models_iter()
+        graph = central.build_graph(elements, relations, sources, claims, models, profile, manifest)
+        laws = metadata.get('scope', {}).get('laws', [])
+        graph['known_laws'] = {law['id'] for law in laws}
+        graph['concept_sources'], graph['concept_links'] = {}, {}
+        if manifest['schema_version'] == '3.1':
+            registers = list(reader.records(analysis['registers']))
+            for concept_register in analysis.get('concept_registers', []):
+                descriptor = concept_register['collections'].get('sources')
+                for row in reader.records(descriptor) if descriptor else []:
+                    if row.get('canonical_source_ref') not in graph['sources']:
+                        raise ValueError('Begripsbron ontbreekt in eigen analysestand')
+                    graph['concept_sources'][row['id']] = row.get('law_id')
+                target = str(Path(concept_register['path']).with_name('Elementkoppelingen.json'))
+                matches = [r for r in registers if r['path'] == target and not r.get('archival_input')]
+                if len(matches) > 1:
+                    raise ValueError('Ambigue begripskoppelingen')
+                if not matches:
+                    continue
+                links = reader.pool.decode(matches[0]['file']['root'])
+                concept_file = next(r for r in registers if r['path'] == concept_register['path'])
+                if (links.get('analysis_sha256') != manifest['origin']['analysis_sha256']
+                    or links.get('concepts_sha256') != concept_file['file']['sha256']):
+                    raise ValueError('Begripskoppelingen horen niet bij deze exacte stand')
+                for model_path, sha in links.get('model_hashes', {}).items():
+                    if not any(m['path'] == model_path and m['original_sha256'] == sha for m in model_index['models']):
+                        raise ValueError('Modelbinding van begripskoppeling wijkt af')
+                for link in links['links']:
+                    target_ref = link['target']
+                    target_id = target_ref['id'] if target_ref['type'] == 'analysis_element' else graph['aliases'].get((target_ref['model_id'],target_ref['id']))
+                    if target_id not in graph['elements']:
+                        raise ValueError('Begripskoppeling mist eigen geregistreerd doel')
+                    graph['concept_links'].setdefault(link['concept_uri'],set()).add(target_id)
+
+        value = (graph, central.options(graph, laws, manifest))
+        CENTRAL_CACHE[key] = value
+        while len(CENTRAL_CACHE) > 2:
+            CENTRAL_CACHE.popitem(last=False)
+        return value
+
+
 def query_records(root, stand, collection, offset, limit, filters=None):
-    filters = filters or {}
+    filters = dict(filters or {})
     if collection == 'summary':
         return query_records(root, stand, 'elements', 0, 1, {**filters, '_summary': True})
     c = get_catalog(root)
@@ -54,6 +139,15 @@ def query_records(root, stand, collection, offset, limit, filters=None):
     if digest(ap.read_bytes()) != manifest['files']['analyse.json']:
         raise ValueError('Analyse-inganghash wijkt af')
     a = json.loads(ap.read_bytes())
+    selection_raw = filters.pop('selection', None)
+    if collection == 'filter-options' or selection_raw:
+        selection = central.normalize(json.loads(selection_raw), stand, manifest['revision']) if selection_raw else None
+        graph, choices = filter_graph(root, entry, path.parent, manifest, a)
+        if collection == 'filter-options':
+            return choices
+        allowed, unknown = central.allowed_ids(graph, selection)
+        filters = {**filters, '_allowed': allowed, '_central_collection': collection,
+                   '_selection': selection, '_unknown': unknown, '_graph': graph}
     if manifest['schema_version']=='3.0':
         native=native_collection(path.parent,manifest,collection)
         return {'stand_id':stand,'collection':collection,'offset':offset,'limit':limit,
@@ -117,7 +211,33 @@ def query_records(root, stand, collection, offset, limit, filters=None):
 
 def page_records(rows, stand, collection, offset, limit, filters):
     """Filter within the selected stand only; never join records by name."""
+    def central_match(r):
+        if '_allowed' not in filters:
+            return True
+        allowed, collection = filters['_allowed'], filters['_central_collection']
+        selection, graph = filters['_selection'], filters['_graph']
+        if collection == 'elements':
+            return r.get('id') in allowed
+        if collection == 'relations':
+            return r.get('source_id') in allowed and r.get('target_id') in allowed
+        if collection == 'claims':
+            subject = r.get('subject_id')
+            if subject in allowed:
+                return True
+            relation = graph['relation_index'].get(subject)
+            return bool(relation and relation['source_id'] in allowed and relation['target_id'] in allowed)
+        if collection == 'sources':
+            return selection['instruments']['mode'] == 'all' or r.get('law_id') in selection['instruments']['ids']
+        if collection == 'concepts':
+            instruments = selection['instruments']
+            source_ok = instruments['mode'] == 'all' or any(graph.get('concept_sources',{}).get(ref,graph['sources'].get(ref)) in instruments['ids'] for ref in r.get('source_refs', []))
+            context_ok = (selection['actors']['mode'] == selection['contexts']['mode'] == 'all'
+                          or bool((set(r.get('analysis_element_refs', [])) | graph.get('concept_links',{}).get(r.get('uri'),set())) & allowed))
+            return source_ok and context_ok
+        return True  # Original documents, models and analysis-wide findings are not record projections.
     def matches(r):
+        if not central_match(r):
+            return False
         if filters.get('id') and str(r.get('id', r.get('uri', r.get('path', '')))) != filters['id']:
             return False
         if filters.get('kinds') and r.get('kind') not in filters['kinds'].split(','):
@@ -141,10 +261,12 @@ def page_records(rows, stand, collection, offset, limit, filters):
             if offset <= total < offset + limit:
                 page.append(row)
             total += 1
-    if filters.get('_summary'):
-        return {'stand_id': stand, 'collection': 'summary', 'total': total, 'kinds': kinds, 'bases': bases}
-    return {'stand_id': stand, 'collection': collection, 'offset': offset,
-            'limit': limit, 'total': total, 'records': page}
+    result = {'stand_id': stand, 'collection': 'summary', 'total': total, 'kinds': kinds, 'bases': bases} if filters.get('_summary') else {
+        'stand_id': stand, 'collection': collection, 'offset': offset, 'limit': limit, 'total': total, 'records': page}
+    if '_selection' in filters:
+        result['selection'] = filters['_selection']
+        result['unavailable_choices'] = filters['_unknown']
+    return result
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -177,7 +299,7 @@ class Handler(BaseHTTPRequestHandler):
                 offset, limit = int(q.get('offset', ['0'])[0]), int(q.get('limit', ['20'])[0])
                 if offset < 0 or not 1 <= limit <= 100:
                     raise ValueError('Gebruik offset >= 0 en limit tussen 1 en 100')
-                return self.send_json(200, query_records(DATA, parts[2], parts[3], offset, limit, {k: q[k][0] for k in ('q', 'kind', 'kinds', 'basis', 'id', 'subject') if k in q and q[k][0]}))
+                return self.send_json(200, query_records(DATA, parts[2], parts[3], offset, limit, {k: q[k][0] for k in ('q', 'kind', 'kinds', 'basis', 'id', 'subject', 'selection') if k in q and q[k][0]}))
             self.send_json(404, {'error': 'Onbekende route'})
         except LookupError as exc:
             self.send_json(404, {'error': str(exc)})

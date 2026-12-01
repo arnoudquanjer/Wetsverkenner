@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "stand_id": "inburgeringswet-2026-07-01",
+      "instruments": 34,
+      "actors_and_roles": 89,
+      "contexts": 6,
+      "all_elements": 955,
+      "default_elements": 270,
+      "seconds": 68.94,
+      "passed": true
+    },
+    {
+      "stand_id": "jeugdwet-2027-01-01",
+      "instruments": 195,
+      "actors_and_roles": 235,
+      "contexts": 1,
+      "all_elements": 3562,
+      "default_elements": 465,
+      "seconds": 0.91,
+      "passed": true
+    },
+    {
+      "stand_id": "participatiewet-2026-07-01",
+      "instruments": 117,
+      "actors_and_roles": 231,
+      "contexts": 1,
+      "all_elements": 2463,
+      "default_elements": 954,
+      "seconds": 19.67,
+      "passed": true
+    },
+    {
+      "stand_id": "suwi-2026-07-01",
+      "instruments": 31,
+      "actors_and_roles": 180,
+      "contexts": 1,
+      "all_elements": 1086,
+      "default_elements": 254,
+      "seconds": 6.55,
+      "passed": true
+    },
+    {
+      "stand_id": "schuldhulpverlening-2026-07-01",
+      "instruments": 38,
+      "actors_and_roles": 91,
+      "contexts": 1,
+      "all_elements": 449,
+      "default_elements": 260,
+      "seconds": 3.77,
+      "passed": true
+    },
+    {
+      "stand_id": "wmo-2026-07-01",
+      "instruments": 35,
+      "actors_and_roles": 155,
+      "contexts": 8,
+      "all_elements": 1410,
+      "default_elements": 592,
+      "seconds": 10.85,
+      "passed": true
+    },
+    {
+      "stand_id": "wlb-begrippen-20261021",
+      "instruments": 12,
+      "actors_and_roles": 174,
+      "contexts": 1,
+      "all_elements": 766,
+      "default_elements": 277,
+      "seconds": 1.44,
+      "passed": true
+    }
+  ],
+  "scope": "Stand-bound defaults, all/none, unknown ID preservation, context reach, actor/instrument selection, exact stand binding. Analysis files were read only."
+}

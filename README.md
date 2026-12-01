@@ -33,12 +33,17 @@ Er zijn geen Python- of JavaScript-pakketten nodig buiten de standaardbibliothee
   Actoren en Rollen, Informatievoorziening, Beleidsdoelstellingen en Normenkader.
 - Aanvullende leesroutes voor alle elementen, begrippen, relaties, bronnen,
   documenten, modellen, aandachtspunten, dekking en bewijsclaims.
-- Centrale selectie op bestaande elementbronbasis; de keuze blijft in de URL
-  bewaard. De zes routes en Alle elementen volgen dezelfde selectie.
-- Context-, actor- en instrumentfilters uit oude links worden niet automatisch
-  toegepast. De nieuwe API ontsluit die dimensies nog niet als centrale selectie.
-  De interface maakt dat zichtbaar; dit is geen volledige functiekopie van de
-  oude vault-app.
+- Centrale selectie op broninstrumenten, actoren/rollen en organisatie- en
+  bestuurscontexten, plus bestaande elementbronbasis. Binnen een dimensie geldt
+  OF; dimensies worden met EN gecombineerd. Alles en Geen zijn verschillende keuzes.
+- Eigen organisatiecontext en optionele beoordeelde ketencontext volgen de
+  oorspronkelijke begrensde navigatie en expliciete stopregels. Ze stellen geen
+  nieuwe verantwoordelijkheid vast. De gebruikte herkomst staat in
+  [filter-reader-origin.json](contracts/filter-reader-origin.json).
+- De zeven oude standaardselecties zijn exact op analyse-ID en stand-ID gebonden;
+  hun configuratie staat uitsluitend in Wetsanalyse. URL-keuzes bevatten stand,
+  revisie en filterversie. Onbekende IDs blijven behouden; er is geen vervangende
+  selectie of historische standalias.
 - Zoeken binnen de gekozen leesroute, filteren op elementsoort en paginering.
 - Detailvensters met eigenschappen, bestaande afleidingsverantwoording,
   onzekerheden, bronpassages en expliciete relaties via IDs.
@@ -48,10 +53,10 @@ Er zijn geen Python- of JavaScript-pakketten nodig buiten de standaardbibliothee
   en revisie. Een selectiedownload is geen volledige analyse-export.
 - Responsieve interface, toetsenbordbediening en veilige tekstweergave.
 
-De grote gedeelde JSON-index wordt bij het eerste inhoudelijke verzoek geladen;
-dat kan ongeveer een minuut duren. Zoeken in grote bewijsclaimcollecties kan
-langer duren. De service houdt maximaal zes veelgebruikte leescollecties in een
-herbouwbare geheugencache; de analysebestanden blijven onveranderd.
+De grote gedeelde JSON-index en standgebonden filterindex worden bij het eerste
+inhoudelijke verzoek geladen; dat kan ongeveer een minuut duren. Zoeken in grote bewijsclaimcollecties kan
+langer duren. De service houdt maximaal zes veelgebruikte leescollecties en twee filtergrafen
+in een herbouwbare geheugencache; de analysebestanden blijven onveranderd.
 Modelpreviews zijn begrensde leesweergaven. AMEFF/BPMN-XML-export, juridische
 bewerking en vergelijking met niet-geselecteerde historische standen zijn geen
 onderdeel van deze versie.
@@ -66,6 +71,13 @@ laadpoging, zonder terugval op lokale analysekopieën.
 De Wetsanalyse-API biedt `/api/analyses`, `/health` en
 `/api/analyses/{stand_id}/{collection}`. Collecties accepteren `offset`, `limit`
 (1–100), `q`, `kind`, `kinds` (kommalijst), `basis`, `id` en `subject` (expliciet relatie-eindpunt/claimonderwerp).
+`filter-options` levert de eigen instrumenten, actoren/rollen, beoordeelde
+organisatiecontexten, bronlinks, navigatiegrenzen en standaardkeuzes. Het optionele
+queryargument `selection` bevat JSON met schema_version 1.0, stand_id, revision,
+context_reach (direct/context) en instruments/actors/contexts, elk met mode
+(all/selected) en ids. Verkeerde stand, revisie of versie wordt afgewezen vóór
+het opbouwen van een filterindex.
+
 `summary` levert brongetrouwe aantallen per canonieke soort en bronbasis binnen
 de selectie. Modeltypen worden niet tot canonieke soorten hernoemd; handelingen
 verschijnen niet als bedrijfsprocessen. `manifest` levert de standmetadata; `models?id=...` levert de bestaande
@@ -80,7 +92,9 @@ tests; de verkennercontainer voert ze niet uit.
 
 ## Ontwikkeling en publicatie
 
-`python3 -B -m unittest discover -s tests -v` en `node --check app/static/app.js`.
+`python3 -B -m unittest discover -s tests -v`, `node --check app/static/app.js`,
+`node --check app/static/selection.js` en `node tests/test_filter_url.cjs`.
+Live: `python3 -B scripts/check_central_filters.py`.
 GitHub Actions voert de Python-tests, JavaScript-syntaxcontrole en Docker-build
 uit bij een push of pull request. Een GitHub-push bouwt niet automatisch een
 container op je Mac; lokale updates verlopen met `git pull --ff-only` gevolgd door
@@ -151,3 +165,24 @@ claims te verzinnen. De aparte lokale repository staat in de naastliggende map
 niet in de Wetsverkenner-image opgenomen. De vervangende verkennerapplicatie leest uitsluitend deze gegevensservice.
 Schema-/referentiecontrole bewijst geen juridische juistheid, volledigheid,
 actualiteit, volledige bronextractie of menselijke accordering.
+
+
+## Bereik van de centrale selectie
+
+Elementen en samenvatting gebruiken dezelfde geselecteerde IDs. Relaties vereisen
+twee zichtbare eindpunten; claims volgen hun geselecteerde element of relatie.
+Bronpassages volgen de instrumentselectie. Begrippen volgen hun eigen bronrefs en
+bestaande concept-elementkoppelingen; ontbreken zulke koppelingen, dan worden ze
+niet op naam aan een context toegevoegd. Modellen, originele documenten en
+analysebrede aandachtspunten/dekking blijven volledig en worden als zodanig gelabeld.
+Oorspronkelijke details worden op ID geopend en behouden ook bewijs buiten de
+huidige selectie. Downloads leggen de toegepaste selectie vast.
+
+De nieuwe leeslaag hergebruikt de oorspronkelijke organization_context.py en
+organization_limits.py byte-identiek. Actorselectie volgt de oorspronkelijke
+begrensde tweestapsnavigatie. Instrumentkoppelingen gebruiken eigen bronrefs,
+bewijsclaims en uitsluitend de bestaande eenstapsnormgrondslag. Bestaande
+ArchiMate-representaties worden alleen via de oude expliciete identiteitsregels
+in de navigatie betrokken; canonieke soorten en juridische relaties wijzigen niet.
+De bewijsveldprojectie controleert pool-/objecthashes en leest alleen benodigde
+claimvelden; volledige claimwaarden worden daarvoor niet uitgevouwen.
