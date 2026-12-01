@@ -254,3 +254,17 @@ bronrecords volgen hun expliciete bronrefs. De lezer controleert collectie- en
 poolhashes en vouwt andere claimwaarden niet uit. Modellen volgen de bestaande
 gecontroleerde representatie-identiteiten. Details behouden ook bewijs buiten
 de centrale selectie en wijzigen geen analysegegevens.
+
+Modelviews lezen de aparte, hashgebonden JSON-publicatie van Wetsanalyse. De
+weergave behoudt de oorspronkelijke posities, teksten, routes en relatietekens.
+ArchiMate gebruikt rechthoeken met herkenbare typesymbolen; BPMN behoudt zijn
+originele events, taken, gateways, pools, lanes en stroomtekens. Types volgen
+uitsluitend de bestaande modelregistratie. De symbolen zijn gecontroleerd aan de
+hand van de Archi 5.11-notatie en de [ArchiMate-uitleg van The Open Group](https://archimate-community.pages.opengroup.org/workgroups/archimate-101/).
+De diagrammen zijn te vergroten, te verschuiven en via geregistreerde IDs te
+openen. Modelviews hebben hun eigen volledige scope, los van centrale filters.
+De oorspronkelijke bestanden worden niet als actieve SVG/XML ingeladen; een
+begrensde JSON-tekenboom wordt met veilige DOM-elementen weergegeven.
+
+De geselecteerde SUWI-modelregistratie bevat geen views. Die registratie blijft
+leesbaar; de applicatie leidt daar geen nieuwe view of BPMN-proces uit af.

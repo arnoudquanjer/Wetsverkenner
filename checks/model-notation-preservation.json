@@ -1,0 +1,56 @@
+{
+  "analysis_payloads_modified": false,
+  "original_geometry_functions_unchanged": true,
+  "stands": [
+    {
+      "stand_id": "inburgeringswet-2026-07-01",
+      "views": 361,
+      "manifest_sha256": "1954e61cd5a69380fb5c22e0dce698a46fbe30b545e064f14bc784600a8eb75d",
+      "original_analysis_sha256": "6a6940ead96bf18ca12a381a92b9fbc89b7d7e9b731e6809b25ed9a17a63443a"
+    },
+    {
+      "stand_id": "jeugdwet-2027-01-01",
+      "views": 2422,
+      "manifest_sha256": "15268e2c5075257fe849688f423db1dba9604f6db006ea115d455c551878839c",
+      "original_analysis_sha256": "b58e8d76f7990139a8188100a6137e726db9e135f8e800c4f8aa6bfc7b7e83a6"
+    },
+    {
+      "stand_id": "participatiewet-2026-07-01",
+      "views": 825,
+      "manifest_sha256": "4b35870347566559434969afd3697e9bc7746f1b434860b71e82fddd3de799e3",
+      "original_analysis_sha256": "9f94d320135a9daa56cc978890dafc287c749a5d692d6b2846ea8de4375bef30"
+    },
+    {
+      "stand_id": "schuldhulpverlening-2026-07-01",
+      "views": 54,
+      "manifest_sha256": "f5591ca5a774a56e15101b8d31880b257df81f13cf4adb090e7e53b87c075815",
+      "original_analysis_sha256": "3d72fc30d1b1a30e4e5cecb5808c1a38366f6e87c050a265f6b57dac812a6754"
+    },
+    {
+      "stand_id": "suwi-2026-07-01",
+      "views": 0,
+      "manifest_sha256": "f45a99e4d60614d8c0e2e22ebd13ce688fe50bb6c0412b575218990178279552",
+      "original_analysis_sha256": "b4871791dc90699c951effce23f5e82466e4c40ad531d072f3a8589a9f350d90"
+    },
+    {
+      "stand_id": "wlb-begrippen-20261021",
+      "views": 30,
+      "manifest_sha256": "06e8de5fcff072c2bea8e15d735bcd7844efae8bf3d8a96bdd33281ba243a87a",
+      "original_analysis_sha256": "50d24e6d151a4c0943954f331c7ac76e550f3e612e6f036071453e80a1803a7d"
+    },
+    {
+      "stand_id": "wmo-2026-07-01",
+      "views": 572,
+      "manifest_sha256": "24599c962842f6ba466ec04d633bc11cfeca83d77afdcc47f05486d8a34d0926",
+      "original_analysis_sha256": "51a9796e252112b2f4e01ffcf3b44f523c87a6c529f392ceda3a73acf374ff35"
+    }
+  ],
+  "views_by_notation": {
+    "BPMN": 2950,
+    "ArchiMate": 1314
+  },
+  "archimate_type_icons": 5726,
+  "total_views": 4264,
+  "source_files_read_only": true,
+  "all_archimate_members_have_type_icons": true
+}

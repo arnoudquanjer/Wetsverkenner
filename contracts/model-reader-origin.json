@@ -1,0 +1,37 @@
+{
+  "svg_identity": {
+    "source": "wetsverkenner/scripts/svg_previews.py",
+    "sha256": "0a02de79ae74ae48ae0fc98b85726c193ac5865f4a02f37a9a16b1031e788cf7",
+    "unchanged": true
+  },
+  "archimate_renderer": {
+    "source": "wetsanalyse/scripts/layout_archimate.py",
+    "sha256": "6f58e333f0aeb5b9387abdba4750f5bbf2166b1c1178b945d5a9427729757620",
+    "unchanged_functions": [
+      "COLORS",
+      "DEFS",
+      "N",
+      "NS",
+      "Q",
+      "TYPES",
+      "anchor",
+      "attrs",
+      "old_geometry",
+      "svg",
+      "txt",
+      "wrapped"
+    ],
+    "adaptation": "Pure stdlib excerpt only; no layout tools or execution of source programs."
+  },
+  "published_exports": {
+    "source_sha256": "790e269894d7e02662978d4ded7a8257fbbc1cdeef8ece2c4b0b91313f7ef6f3",
+    "adaptation": "Uses local pure geometry excerpt; all existing binding and inventory guards retained."
+  },
+  "output": "Hash-pinned JSON primitive scenes; no raw SVG, XML or executable source content served.",
+  "notation": {
+    "profile": "ArchiMate rectangle with type icon; original BPMN notation unchanged",
+    "identity": "Registered model_type only; no name inference",
+    "reference": "https://archimate-community.pages.opengroup.org/workgroups/archimate-101/",
+    "checked_against": "Archi 5.11.0 installed element palette"
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "stand": "inburgeringswet-2026-07-01",
+    "views": 361
+  },
+  {
+    "stand": "jeugdwet-2027-01-01",
+    "views": 2422
+  },
+  {
+    "stand": "participatiewet-2026-07-01",
+    "views": 825
+  },
+  {
+    "stand": "schuldhulpverlening-2026-07-01",
+    "views": 54
+  },
+  {
+    "stand": "suwi-2026-07-01",
+    "views": 0
+  },
+  {
+    "stand": "wlb-begrippen-20261021",
+    "views": 30
+  },
+  {
+    "stand": "wmo-2026-07-01",
+    "views": 572
+  },
+  {
+    "notation": "ArchiMate",
+    "name": "Capabilities \u2014 Capability model view",
+    "nodes": 39,
+    "edges": 0,
+    "icons": 39
+  },
+  {
+    "notation": "BPMN",
+    "name": "Eigen afwijkingsplan en CI-hertoets \u2014 bronfragment",
+    "nodes": 27,
+    "edges": 25,
+    "icons": 0
+  }
+]

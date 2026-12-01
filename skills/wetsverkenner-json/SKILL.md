@@ -62,3 +62,13 @@ norm-/proces-/modelrecords tegen een bewaarde vergelijkingssnapshot. Houd de oud
 rapporthash intact, vermeld ontbrekende oorspronkelijke versies en claim geen
 volledige analyse-equivalentie. Onbekende of gewijzigde afhankelijkheden blokkeren.
 Bewaar dit bewijs uitsluitend in Wetsanalyse buiten de oorspronkelijke bundels.
+
+Bij een afzonderlijke ontwikkelopdracht mogen oorspronkelijke diagrammen als
+presentatiepublicatie worden toegevoegd: `original-model-scenes-v1`, gebonden aan
+manifesthash, oorspronkelijke analysehash, revisie en modelhash. Bewaar deze JSON
+alleen in Wetsanalyse/publications, buiten de analysebundels. Verifieer expliciete
+view-/bestandsbindingen en native verbindingsidentiteit; onbekende IDs blijven
+statisch. Houd geometrie, tekst, routes en bestaande relatietekens intact. Een
+ArchiMate-typesymbool is uitsluitend een presentatie van het geregistreerde type;
+BPMN-vormen worden niet naar ArchiMate omgezet. Gebruik uitsluitend inerte,
+begrensde tekenprimitieven, zonder scripts, HTML of externe inhoud.

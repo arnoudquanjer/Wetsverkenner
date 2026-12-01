@@ -85,7 +85,10 @@ def load(reader,folder,analysis,manifest,graph,identity,kind='elements'):
     if not is_element:ids.update(row[k] for k in ('source_id','target_id'))
     labels={i:{'id':i,'name':graph['elements'][i]['name'],'kind':graph['elements'][i]['kind'],'layer':graph['elements'][i]['layer']} for i in ids if i in graph['elements']}
     metadata=reader.obj(analysis['metadata']) if manifest['schema_version']=='3.1' else analysis
+    from model_service import catalog
+    view_catalog,_=catalog(reader.root,manifest) if reader and manifest.get('schema_version')=='3.1' else ({'views':[]},None)
+    model_views=[v for v in view_catalog['views'] if identity in v.get('analysis_refs',[])]
     row.pop('claims',None)
     return {'stand_id':manifest['stand_id'],'revision':manifest['revision'],'id':identity,'record':row,
         'record_type':'elements' if is_element else 'relations','claims':claims,'decisions':decisions,'sources':sources,
-        'relations':relations,'neighbors':labels,'models':models,'laws':metadata.get('scope',{}).get('laws',[]),'unfiltered':True}
+        'relations':relations,'neighbors':labels,'models':models,'model_views':model_views,'laws':metadata.get('scope',{}).get('laws',[]),'unfiltered':True}

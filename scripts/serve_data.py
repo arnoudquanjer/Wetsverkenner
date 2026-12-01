@@ -13,6 +13,7 @@ from read_analysis import native_collection
 import central_selection as central
 import flow_service
 import detail_service
+import model_service
 
 DATA = Path(os.environ.get('WETSANALYSE_ROOT', '/data'))
 LOCK = threading.Lock()
@@ -142,6 +143,17 @@ def query_records(root, stand, collection, offset, limit, filters=None):
     if digest(ap.read_bytes()) != manifest['files']['analyse.json']:
         raise ValueError('Analyse-inganghash wijkt af')
     a = json.loads(ap.read_bytes())
+    if collection in ('model-views','model-records'):
+        if manifest['schema_version']!='3.1':raise ValueError('Oorspronkelijke modelscènes vereisen profiel 3.1')
+        identity=filters.get('id');index,_=model_service.catalog(root,manifest);model_service.check_manifest(index,path.read_bytes())
+        if collection=='model-views' and not identity:
+            rows=[v for v in index['views'] if (not filters.get('kind') or v['notation']==filters['kind']) and (not filters.get('subject') or v['model_path']==filters['subject'])]
+            return page_records(rows,stand,collection,offset,limit,{k:v for k,v in filters.items() if k in ('q',)})
+        graph,_=filter_graph(root,entry,path.parent,manifest,a)
+        with LOCK:
+            reader=READERS[str(root)]
+            value=model_service.frame(root,path.parent,reader,manifest,graph,identity) if collection=='model-views' else model_service.record(path.parent,reader,a,manifest,graph,identity)
+        return {'stand_id':stand,'collection':collection,'total':1,'records':[value],'offset':0,'limit':1}
     selection_raw = filters.pop('selection', None)
     if collection == 'filter-options' or selection_raw:
         selection = central.normalize(json.loads(selection_raw), stand, manifest['revision']) if selection_raw else None

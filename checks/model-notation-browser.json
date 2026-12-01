@@ -1,0 +1,13 @@
+{
+  "browser_checks": [
+    "ArchiMate type icons visible",
+    "BPMN circles, rounded task and native sequence/association connectors visible",
+    "Model language filter ArchiMate/BPMN",
+    "Fit, 100 percent zoom and fullscreen",
+    "Native BPMN record opens with original design decisions",
+    "Back returns to original view"
+  ],
+  "console_errors": [],
+  "unit_tests": 191,
+  "original_analysis_changes": false
+}
