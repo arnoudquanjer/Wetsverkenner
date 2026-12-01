@@ -28,3 +28,9 @@ Doorklikdoelen zijn exact: native element/relatie binnen model én view, of een
 bestaande expliciete exportbinding. Ambigue of onbekende doelen blijven statisch.
 Een native detailidentiteit bevat modelpad, recordsoort en native ID. Bronbewijs,
 modelkeuzes en expliciete analyseverwijzingen worden ongewijzigd gelezen.
+
+De expliciet geselecteerde exportbindings worden bewaard in
+`publications/model-scenes-v1/export-bindings.json` in Wetsanalyse. De compiler
+gebruikt dat register standaard; `--export-bindings PAD` vervangt het expliciet.
+Een ontbrekend expliciet opgegeven register blokkeert de bouw. Daarmee blijven
+Wmo- en SUWI-exportviews ook bij een volgende herbouw geselecteerd.

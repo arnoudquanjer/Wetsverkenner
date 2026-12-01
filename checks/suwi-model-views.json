@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "stand_id": "suwi-2026-07-01",
+  "analysis_sha256": "b4871791dc90699c951effce23f5e82466e4c40ad531d072f3a8589a9f350d90",
+  "manifest_sha256": "f45a99e4d60614d8c0e2e22ebd13ce688fe50bb6c0412b575218990178279552",
+  "cause": "Selected model.json declares zero views; original application selected-stand registry also exposes zero views. The existing self-contained export was not explicitly published.",
+  "original_app_register_sha256": "4862264b6331b45c003ab994fadd1f28b8432978f66b6d85aad600d9e8e8962d",
+  "original_app_selected_view_count": 0,
+  "restored_view_count": 243,
+  "native_nodes_with_original_bounds": 813,
+  "archimate_type_icons": 813,
+  "native_connections": 538,
+  "binding": {
+    "analysis_id": "ANA-suwi-20260701",
+    "analysis_sha256": "b4871791dc90699c951effce23f5e82466e4c40ad531d072f3a8589a9f350d90",
+    "exchange": "Wetsanalyse/Wet SUWI/Beheer/Versiebeheer/Werkstanden/suwi-2026-07-01/Bestanden/Wetsanalyse/Wet SUWI/Modellen/archimate/2026-11-20-121925/Wet structuur uitvoeringsorganisatie werk en inkomen.ameff.xml",
+    "exchange_sha256": "6faaab538f2a1e808d9c98bb0bc340836842ad059db868c8400d2151c4d81df7",
+    "mapping": "Wetsanalyse/Wet SUWI/Beheer/Versiebeheer/Werkstanden/suwi-2026-07-01/Bestanden/Wetsanalyse/Wet SUWI/Modellen/archimate/2026-11-20-121925/Exportmapping.json",
+    "mapping_sha256": "67800215f83649ca654e8d57e9c4d8bff9ab80a24480793af3112237e6c84730",
+    "model_id": "id-214ff90a218e3bba0da454bf0861",
+    "schema_version": "1.0",
+    "version_id": "suwi-2026-07-01"
+  },
+  "original_analysis_files_changed": false,
+  "original_sources_read_only": true,
+  "older_registers_not_rebound": true
+}

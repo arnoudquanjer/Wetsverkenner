@@ -266,5 +266,7 @@ openen. Modelviews hebben hun eigen volledige scope, los van centrale filters.
 De oorspronkelijke bestanden worden niet als actieve SVG/XML ingeladen; een
 begrensde JSON-tekenboom wordt met veilige DOM-elementen weergegeven.
 
-De geselecteerde SUWI-modelregistratie bevat geen views. Die registratie blijft
-leesbaar; de applicatie leidt daar geen nieuwe view of BPMN-proces uit af.
+Voor SUWI zijn 243 bestaande ArchiMate-exportviews apart gepubliceerd. Het
+model.json bevat zelf geen views; de presentatie gebruikt daarom de expliciet
+gecontroleerde exportbinding aan dezelfde analysestand. Oudere viewregisters
+met afwijkende analysehash worden niet automatisch gekoppeld.
