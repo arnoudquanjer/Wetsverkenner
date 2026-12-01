@@ -26,4 +26,19 @@ class AppTests(unittest.TestCase):
   d=page_records(rows,'chosen','elements',4,3,{'kind':'task'})
   self.assertEqual(d['stand_id'],'chosen');self.assertEqual(d['total'],10)
   self.assertEqual([r['id'] for r in d['records']],['4','5','6'])
+class ReadingRouteTests(unittest.TestCase):
+ def test_domains_keep_canonical_kind_and_basis(self):
+  rows=[{'id':'P','kind':'process','basis':'expliciet'},
+        {'id':'A','kind':'activity','basis':'expliciet'},
+        {'id':'C','kind':'capability','basis':'impliciet'}]
+  result=page_records(rows,'chosen','elements',0,30,{'kinds':'process,capability,function','basis':'expliciet'})
+  self.assertEqual(result['records'],[rows[0]])
+  self.assertEqual(rows[1]['kind'],'activity')
+ def test_summary_uses_same_selection(self):
+  rows=[{'kind':'service','basis':'expliciet'},{'kind':'goal','basis':'impliciet'},{'kind':'output','basis':'expliciet'}]
+  result=page_records(rows,'chosen','elements',0,1,{'_summary':True,'basis':'expliciet'})
+  self.assertEqual(result,{'stand_id':'chosen','collection':'summary','total':2,'kinds':{'service':1,'output':1},'bases':{'expliciet':2}})
+ def test_proxy_allows_only_declared_read_filters(self):
+  self.assertIn('kinds=service%2Coutput',upstream_path('/api/analyses/stand/elements?kinds=service,output&basis=expliciet'))
+
 if __name__=='__main__':unittest.main()

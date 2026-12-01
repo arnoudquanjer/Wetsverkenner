@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "stand_id": "jeugdwet-2027-01-01",
+  "routes": [
+    {
+      "route": "services",
+      "count": 130,
+      "passed": true
+    },
+    {
+      "route": "processes",
+      "count": 141,
+      "passed": true
+    },
+    {
+      "route": "people",
+      "count": 235,
+      "passed": true
+    },
+    {
+      "route": "information",
+      "count": 123,
+      "passed": true
+    },
+    {
+      "route": "goals",
+      "count": 0,
+      "passed": true
+    },
+    {
+      "route": "safeguards",
+      "count": 2104,
+      "passed": true
+    }
+  ],
+  "explicit_selection_total": 2742,
+  "source_data_modified": false
+}

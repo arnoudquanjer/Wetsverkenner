@@ -27,8 +27,18 @@ Er zijn geen Python- of JavaScript-pakketten nodig buiten de standaardbibliothee
 ## Applicatie
 
 - Zeven geselecteerde analysestanden met peildatum, revisie en conceptstatus.
-- Leesroutes voor elementen, begrippen, relaties, bronnen, documenten, modellen,
-  open punten, dekking en bewijsclaims.
+- Een vraaggericht startscherm in de opzet van de oorspronkelijke Wetsverkenner,
+  met horizontale navigatie, lichte leesvlakken en perspectiefkeuze.
+- Zes inhoudelijke ingangen: Diensten en Procesresultaten, Bedrijfsvoering,
+  Actoren en Rollen, Informatievoorziening, Beleidsdoelstellingen en Normenkader.
+- Aanvullende leesroutes voor alle elementen, begrippen, relaties, bronnen,
+  documenten, modellen, aandachtspunten, dekking en bewijsclaims.
+- Centrale selectie op bestaande elementbronbasis; de keuze blijft in de URL
+  bewaard. De zes routes en Alle elementen volgen dezelfde selectie.
+- Context-, actor- en instrumentfilters uit oude links worden niet automatisch
+  toegepast. De nieuwe API ontsluit die dimensies nog niet als centrale selectie.
+  De interface maakt dat zichtbaar; dit is geen volledige functiekopie van de
+  oude vault-app.
 - Zoeken binnen de gekozen leesroute, filteren op elementsoort en paginering.
 - Detailvensters met eigenschappen, bestaande afleidingsverantwoording,
   onzekerheden, bronpassages en expliciete relaties via IDs.
@@ -55,8 +65,10 @@ laadpoging, zonder terugval op lokale analysekopieën.
 
 De Wetsanalyse-API biedt `/api/analyses`, `/health` en
 `/api/analyses/{stand_id}/{collection}`. Collecties accepteren `offset`, `limit`
-(1–100), `q`, `kind`, `id` en `subject` (expliciet relatie-eindpunt/claimonderwerp).
-`manifest` levert de standmetadata; `models?id=...` levert de bestaande
+(1–100), `q`, `kind`, `kinds` (kommalijst), `basis`, `id` en `subject` (expliciet relatie-eindpunt/claimonderwerp).
+`summary` levert brongetrouwe aantallen per canonieke soort en bronbasis binnen
+de selectie. Modeltypen worden niet tot canonieke soorten hernoemd; handelingen
+verschijnen niet als bedrijfsprocessen. `manifest` levert de standmetadata; `models?id=...` levert de bestaande
 elementen/relaties/views van dat model. Alle vier payloadhashes en identiteiten
 worden per verzoek gecontroleerd. De service accepteert contract 3.0 en het
 expliciete migratieprofiel 3.1. Bij gewijzigde databundels: herstart Wetsanalyse

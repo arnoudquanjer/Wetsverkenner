@@ -1,5 +1,9 @@
 {
   "status": "passed",
+  "reference": {
+    "source": "Original local Wetsverkenner index.html, app.js, app.css and modern.css",
+    "method": "Read-only source inspection; file URL navigation blocked by browser policy"
+  },
   "desktop_viewport": [
     1280,
     720
@@ -10,17 +14,18 @@
   ],
   "mobile_document_width": 390,
   "checks": [
-    "analysis selection",
-    "stand-specific search",
-    "element detail and explicit relationships",
-    "exact source link and stored excerpt",
-    "existing model preview",
-    "Jeugdwet reference date 2027-01-01",
-    "mobile layout without horizontal page overflow",
-    "no browser console warnings/errors"
+    "Horizontal reading navigation",
+    "Question-oriented Jeugdwet homepage with six domain routes",
+    "Reference date 2027-01-01",
+    "Business operations selects registered process/capability/function kinds",
+    "Capability filter displays Capability labels",
+    "Central explicit basis selection persists across routes",
+    "Perspective selection changes the reading introduction and start route",
+    "No canonical activity reclassified as business process"
   ],
   "limits": [
-    "Model previews show at most 24 registered nodes.",
-    "No legal validation is implied."
+    "Context/actor/instrument selection from the old URL is not applied.",
+    "Canonical Jeugdwet goal count is zero; model representations are kept separate.",
+    "No pixel-by-pixel browser comparison with the blocked file URL."
   ]
 }

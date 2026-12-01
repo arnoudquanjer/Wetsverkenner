@@ -10,7 +10,7 @@ from urllib.request import urlopen
 
 STATIC = Path(__file__).parent / 'static'
 UPSTREAM = os.environ.get('WETSANALYSE_URL', 'http://localhost:8083').rstrip('/')
-COLLECTIONS = {'manifest', 'elements', 'concepts', 'relations', 'claims', 'sources',
+COLLECTIONS = {'summary', 'manifest', 'elements', 'concepts', 'relations', 'claims', 'sources',
                'issues', 'coverage', 'documents', 'models', 'registers', 'lineage'}
 MAX_BYTES = 16 * 1024 * 1024
 
@@ -23,7 +23,7 @@ def upstream_path(raw):
     if len(parts) != 4 or parts[:2] != ['api', 'analyses'] or parts[3] not in COLLECTIONS:
         raise ValueError('Onbekende API-route')
     query = parse_qs(route.query)
-    if set(query) - {'offset', 'limit', 'q', 'kind', 'id', 'subject'}:
+    if set(query) - {'offset', 'limit', 'q', 'kind', 'kinds', 'basis', 'id', 'subject'}:
         raise ValueError('Onbekende zoekparameter')
     if any(len(v) != 1 or len(v[0]) > 2000 for v in query.values()):
         raise ValueError('Ongeldige zoekparameter')

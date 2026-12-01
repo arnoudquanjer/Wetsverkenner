@@ -24,6 +24,8 @@ def get_catalog(root):
 
 def query_records(root, stand, collection, offset, limit, filters=None):
     filters = filters or {}
+    if collection == 'summary':
+        return query_records(root, stand, 'elements', 0, 1, {**filters, '_summary': True})
     c = get_catalog(root)
     entry = next((e for e in c['analyses'] if e['stand_id'] == stand), None)
     if entry is None:
@@ -118,6 +120,10 @@ def page_records(rows, stand, collection, offset, limit, filters):
     def matches(r):
         if filters.get('id') and str(r.get('id', r.get('uri', r.get('path', '')))) != filters['id']:
             return False
+        if filters.get('kinds') and r.get('kind') not in filters['kinds'].split(','):
+            return False
+        if filters.get('basis') and r.get('basis') != filters['basis']:
+            return False
         if filters.get('kind') and r.get('kind') != filters['kind']:
             return False
         subject = filters.get('subject')
@@ -125,12 +131,18 @@ def page_records(rows, stand, collection, offset, limit, filters):
             return False
         q = filters.get('q', '').casefold()
         return not q or q in json.dumps(r, ensure_ascii=False).casefold()
-    page, total = [], 0
+    page, total, kinds, bases = [], 0, {}, {}
     for row in rows:
         if matches(row):
+            if filters.get('_summary'):
+                kind, basis = row.get('kind', 'unknown'), row.get('basis', 'unknown')
+                kinds[kind] = kinds.get(kind, 0) + 1
+                bases[basis] = bases.get(basis, 0) + 1
             if offset <= total < offset + limit:
                 page.append(row)
             total += 1
+    if filters.get('_summary'):
+        return {'stand_id': stand, 'collection': 'summary', 'total': total, 'kinds': kinds, 'bases': bases}
     return {'stand_id': stand, 'collection': collection, 'offset': offset,
             'limit': limit, 'total': total, 'records': page}
 
@@ -165,7 +177,7 @@ class Handler(BaseHTTPRequestHandler):
                 offset, limit = int(q.get('offset', ['0'])[0]), int(q.get('limit', ['20'])[0])
                 if offset < 0 or not 1 <= limit <= 100:
                     raise ValueError('Gebruik offset >= 0 en limit tussen 1 en 100')
-                return self.send_json(200, query_records(DATA, parts[2], parts[3], offset, limit, {k: q[k][0] for k in ('q', 'kind', 'id', 'subject') if k in q and q[k][0]}))
+                return self.send_json(200, query_records(DATA, parts[2], parts[3], offset, limit, {k: q[k][0] for k in ('q', 'kind', 'kinds', 'basis', 'id', 'subject') if k in q and q[k][0]}))
             self.send_json(404, {'error': 'Onbekende route'})
         except LookupError as exc:
             self.send_json(404, {'error': str(exc)})
