@@ -1,0 +1,146 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "route": "/health",
+      "seconds": 0.14,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses",
+      "seconds": 0.03,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/inburgeringswet-2026-07-01/manifest",
+      "seconds": 0.01,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/inburgeringswet-2026-07-01/elements",
+      "seconds": 27.52,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/jeugdwet-2027-01-01/manifest",
+      "seconds": 0.02,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/jeugdwet-2027-01-01/elements",
+      "seconds": 4.48,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/participatiewet-2026-07-01/manifest",
+      "seconds": 0.01,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/participatiewet-2026-07-01/elements",
+      "seconds": 3.07,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/suwi-2026-07-01/manifest",
+      "seconds": 0.01,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/suwi-2026-07-01/elements",
+      "seconds": 1.67,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/schuldhulpverlening-2026-07-01/manifest",
+      "seconds": 0.01,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/schuldhulpverlening-2026-07-01/elements",
+      "seconds": 0.33,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/wmo-2026-07-01/manifest",
+      "seconds": 0.01,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/wmo-2026-07-01/elements",
+      "seconds": 1.16,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/wlb-begrippen-20261021/manifest",
+      "seconds": 0.01,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/wlb-begrippen-20261021/elements",
+      "seconds": 0.47,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/schuldhulpverlening-2026-07-01/elements",
+      "seconds": 0.01,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/schuldhulpverlening-2026-07-01/elements",
+      "seconds": 0.01,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/schuldhulpverlening-2026-07-01/elements",
+      "seconds": 0.01,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/schuldhulpverlening-2026-07-01/relations",
+      "seconds": 0.3,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/schuldhulpverlening-2026-07-01/sources",
+      "seconds": 0.44,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/schuldhulpverlening-2026-07-01/concepts",
+      "seconds": 0.01,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/schuldhulpverlening-2026-07-01/documents",
+      "seconds": 0.22,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/schuldhulpverlening-2026-07-01/models",
+      "seconds": 0.01,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/schuldhulpverlening-2026-07-01/models",
+      "seconds": 0.44,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/schuldhulpverlening-2026-07-01/issues",
+      "seconds": 0.08,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/schuldhulpverlening-2026-07-01/coverage",
+      "seconds": 0.03,
+      "passed": true
+    },
+    {
+      "route": "/api/analyses/schuldhulpverlening-2026-07-01/claims",
+      "seconds": 0.21,
+      "passed": true
+    }
+  ],
+  "scope": "HTTP integration, selected stands, exact ID evidence, explicit relationships, existing model JSON. No legal review."
+}

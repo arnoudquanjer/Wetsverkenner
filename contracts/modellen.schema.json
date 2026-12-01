@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "modellen",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "3.0"
+    },
+    "analysis_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stand_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/model"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "analysis_id",
+    "stand_id",
+    "revision",
+    "models"
+  ],
+  "additionalProperties": false
+}

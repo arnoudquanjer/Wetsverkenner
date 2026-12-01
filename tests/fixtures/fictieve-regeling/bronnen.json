@@ -1,0 +1,38 @@
+{
+  "schema_version": "3.0",
+  "analysis_id": "ANA-demo",
+  "stand_id": "demo-2026",
+  "revision": "r1",
+  "documents": [
+    {
+      "id": "LAW-demo",
+      "title": "Fictieve oefenregeling",
+      "document_kind": "oefentekst",
+      "official_url": null,
+      "version_date": null,
+      "retrieved_at": null,
+      "validity_status": "not_applicable",
+      "media_type": "text/plain; charset=utf-8",
+      "raw_base64": "SGV0IG9lZmVub3JnYWFuIGJlc2xpc3QgYmlubmVuIHZpZXIgd2VrZW4gbmEgb250dmFuZ3N0IG9wIGVlbiBhYW52cmFhZy4=",
+      "sha256": "a2e8a36115b7021fa157102e873e4e6cf62f0863ed49e047a72fdc51b9cc4059"
+    }
+  ],
+  "articles": [
+    {
+      "id": "ART-demo-1",
+      "document_id": "LAW-demo",
+      "number": "1",
+      "title": null,
+      "locator": "Artikel 1",
+      "text": "Het oefenorgaan beslist binnen vier weken na ontvangst op een aanvraag."
+    }
+  ],
+  "passages": [
+    {
+      "id": "SRC-demo-1",
+      "article_id": "ART-demo-1",
+      "locator": "Artikel 1",
+      "excerpt": "Het oefenorgaan beslist binnen vier weken na ontvangst op een aanvraag."
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "analyse",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "3.0"
+    },
+    "analysis_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stand_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "$ref": "common.schema.json#/$defs/scope"
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/element"
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/relation"
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/claim"
+      }
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/coverage"
+      }
+    },
+    "methods": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/method"
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/issue"
+      }
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/review"
+      }
+    },
+    "lineage": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/lineage"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "analysis_id",
+    "stand_id",
+    "revision",
+    "scope",
+    "elements",
+    "relations",
+    "claims",
+    "coverage",
+    "methods",
+    "issues",
+    "reviews",
+    "lineage"
+  ],
+  "additionalProperties": false
+}

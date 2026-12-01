@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "desktop_viewport": [
+    1280,
+    720
+  ],
+  "mobile_viewport": [
+    390,
+    844
+  ],
+  "mobile_document_width": 390,
+  "checks": [
+    "analysis selection",
+    "stand-specific search",
+    "element detail and explicit relationships",
+    "exact source link and stored excerpt",
+    "existing model preview",
+    "Jeugdwet reference date 2027-01-01",
+    "mobile layout without horizontal page overflow",
+    "no browser console warnings/errors"
+  ],
+  "limits": [
+    "Model previews show at most 24 registered nodes.",
+    "No legal validation is implied."
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gemigreerde analyse 3.1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "profile",
+    "analysis_id",
+    "stand_id",
+    "revision",
+    "status",
+    "files",
+    "origin",
+    "counts"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "3.1"
+    },
+    "profile": {
+      "const": "legacy-preserving-v1"
+    },
+    "status": {
+      "const": "draft"
+    },
+    "analysis_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stand_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "files": {
+      "type": "object",
+      "required": [
+        "analyse.json",
+        "bronnen.json",
+        "documenten.json",
+        "modellen.json"
+      ]
+    },
+    "origin": {
+      "type": "object"
+    },
+    "counts": {
+      "type": "object"
+    }
+  }
+}

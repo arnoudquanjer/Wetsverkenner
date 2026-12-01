@@ -1,0 +1,310 @@
+{
+  "grounds": [
+    {
+      "source": [
+        "legal_norm"
+      ],
+      "target": [
+        "*"
+      ]
+    }
+  ],
+  "part_of": [
+    {
+      "source": [
+        "*"
+      ],
+      "target": [
+        "*"
+      ]
+    }
+  ],
+  "performs": [
+    {
+      "source": [
+        "actor",
+        "role"
+      ],
+      "target": [
+        "process",
+        "activity"
+      ]
+    }
+  ],
+  "provides": [
+    {
+      "source": [
+        "actor",
+        "role"
+      ],
+      "target": [
+        "service"
+      ]
+    }
+  ],
+  "receives": [
+    {
+      "source": [
+        "actor",
+        "role"
+      ],
+      "target": [
+        "service"
+      ]
+    }
+  ],
+  "produces": [
+    {
+      "source": [
+        "process",
+        "activity"
+      ],
+      "target": [
+        "business_object",
+        "data_object",
+        "output",
+        "outcome"
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "source": [
+        "process",
+        "activity"
+      ],
+      "target": [
+        "business_object"
+      ]
+    }
+  ],
+  "accesses": [
+    {
+      "source": [
+        "process",
+        "activity"
+      ],
+      "target": [
+        "data_object"
+      ]
+    }
+  ],
+  "consumes": [
+    {
+      "source": [
+        "process",
+        "activity"
+      ],
+      "target": [
+        "output"
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "source": [
+        "event"
+      ],
+      "target": [
+        "process",
+        "activity"
+      ]
+    }
+  ],
+  "precedes": [
+    {
+      "source": [
+        "process",
+        "activity",
+        "event"
+      ],
+      "target": [
+        "process",
+        "activity",
+        "event"
+      ]
+    }
+  ],
+  "supports": [
+    {
+      "source": [
+        "process",
+        "activity",
+        "service"
+      ],
+      "target": [
+        "capability"
+      ]
+    }
+  ],
+  "realizes": [
+    {
+      "source": [
+        "process"
+      ],
+      "target": [
+        "capability",
+        "service"
+      ]
+    },
+    {
+      "source": [
+        "service"
+      ],
+      "target": [
+        "capability"
+      ]
+    },
+    {
+      "source": [
+        "data_object"
+      ],
+      "target": [
+        "business_object"
+      ]
+    }
+  ],
+  "assigned_to": [
+    {
+      "source": [
+        "actor"
+      ],
+      "target": [
+        "role"
+      ]
+    }
+  ],
+  "specializes": [
+    {
+      "source": [
+        "*"
+      ],
+      "target": [
+        "*"
+      ]
+    }
+  ],
+  "concerns": [
+    {
+      "source": [
+        "legal_norm",
+        "rule",
+        "event",
+        "assessment"
+      ],
+      "target": [
+        "*"
+      ]
+    }
+  ],
+  "associated_with": [
+    {
+      "source": [
+        "*"
+      ],
+      "target": [
+        "*"
+      ]
+    }
+  ],
+  "broader": [
+    {
+      "source": [
+        "concept"
+      ],
+      "target": [
+        "concept"
+      ]
+    }
+  ],
+  "related": [
+    {
+      "source": [
+        "concept"
+      ],
+      "target": [
+        "concept"
+      ]
+    }
+  ],
+  "member_of": [
+    {
+      "source": [
+        "*"
+      ],
+      "target": [
+        "group"
+      ]
+    }
+  ],
+  "denotes": [
+    {
+      "source": [
+        "concept"
+      ],
+      "target": [
+        "*"
+      ]
+    }
+  ],
+  "sends": [
+    {
+      "source": [
+        "actor",
+        "role"
+      ],
+      "target": [
+        "data_flow"
+      ]
+    }
+  ],
+  "receives_flow": [
+    {
+      "source": [
+        "actor",
+        "role"
+      ],
+      "target": [
+        "data_flow"
+      ]
+    }
+  ],
+  "carries": [
+    {
+      "source": [
+        "data_flow",
+        "message"
+      ],
+      "target": [
+        "data_category",
+        "data_object"
+      ]
+    }
+  ],
+  "governs": [
+    {
+      "source": [
+        "legal_norm",
+        "rule",
+        "constraint"
+      ],
+      "target": [
+        "data_flow",
+        "data_operation",
+        "process",
+        "activity",
+        "data_object"
+      ]
+    }
+  ],
+  "groups_concept": [
+    {
+      "source": [
+        "concept"
+      ],
+      "target": [
+        "concept_scheme"
+      ]
+    }
+  ]
+}

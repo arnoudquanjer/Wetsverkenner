@@ -1,0 +1,313 @@
+{
+  "schema_version": "3.0",
+  "analysis_id": "ANA-demo",
+  "stand_id": "demo-2026",
+  "revision": "r1",
+  "scope": {
+    "title": "Fictieve oefenregeling — geen geldend recht",
+    "reference_date": "2026-01-01",
+    "jurisdiction": "Fictief",
+    "organization": "Oefenorgaan",
+    "document_ids": [
+      "LAW-demo"
+    ],
+    "article_ids": [
+      "ART-demo-1"
+    ],
+    "exclusions": [
+      "Geen echte wet; uitsluitend contract- en validatorvoorbeeld."
+    ]
+  },
+  "elements": [
+    {
+      "id": "NORM-demo-1",
+      "kind": "legal_norm",
+      "name": "Beslissen op aanvraag",
+      "description": "Het oefenorgaan beslist binnen vier weken na ontvangst op een aanvraag.",
+      "basis": "expliciet",
+      "source_refs": [
+        "SRC-demo-1"
+      ],
+      "properties": {
+        "modality": "plicht",
+        "addressee": "Het oefenorgaan",
+        "action": "Beslissen op een aanvraag",
+        "conditions": [],
+        "exceptions": [],
+        "deadline": {
+          "duration": 4,
+          "unit": "weken",
+          "start": "ontvangst"
+        }
+      }
+    },
+    {
+      "id": "PROC-demo-1",
+      "kind": "process",
+      "name": "Aanvraag behandelen",
+      "description": "Analytisch afgebakend proces voor de beslissing op een aanvraag.",
+      "basis": "ontwerpkeuze",
+      "source_refs": [
+        "SRC-demo-1"
+      ],
+      "properties": {
+        "trigger": "Ontvangst aanvraag",
+        "direct_result": "Beslissing op aanvraag",
+        "conditions": [],
+        "exceptions": [],
+        "deadline": {
+          "duration": 4,
+          "unit": "weken",
+          "start": "ontvangst"
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "REL-demo-1",
+      "source_id": "NORM-demo-1",
+      "target_id": "PROC-demo-1",
+      "type": "grounds",
+      "meaning": "De beslisplicht onderbouwt het ontworpen proces; de procesinrichting is niet letterlijk voorgeschreven.",
+      "basis": "ontwerpkeuze",
+      "source_refs": [
+        "SRC-demo-1"
+      ],
+      "properties": {}
+    }
+  ],
+  "claims": [
+    {
+      "id": "CLM-demo-1",
+      "subject_id": "NORM-demo-1",
+      "field": "/name",
+      "value": "Beslissen op aanvraag",
+      "basis": "expliciet",
+      "source_refs": [
+        "SRC-demo-1"
+      ],
+      "premise_claim_ids": [],
+      "rule_ids": [
+        "R01"
+      ],
+      "reasoning": "Fictief oefenvoorbeeld: de uitspraak volgt uit de meegeleverde oefentekst.",
+      "status": "concept",
+      "uncertainty": null,
+      "alternative": null
+    },
+    {
+      "id": "CLM-demo-2",
+      "subject_id": "NORM-demo-1",
+      "field": "/description",
+      "value": "Het oefenorgaan beslist binnen vier weken na ontvangst op een aanvraag.",
+      "basis": "expliciet",
+      "source_refs": [
+        "SRC-demo-1"
+      ],
+      "premise_claim_ids": [],
+      "rule_ids": [
+        "R01"
+      ],
+      "reasoning": "Fictief oefenvoorbeeld: de uitspraak volgt uit de meegeleverde oefentekst.",
+      "status": "concept",
+      "uncertainty": null,
+      "alternative": null
+    },
+    {
+      "id": "CLM-demo-3",
+      "subject_id": "NORM-demo-1",
+      "field": "/properties",
+      "value": {
+        "modality": "plicht",
+        "addressee": "Het oefenorgaan",
+        "action": "Beslissen op een aanvraag",
+        "conditions": [],
+        "exceptions": [],
+        "deadline": {
+          "duration": 4,
+          "unit": "weken",
+          "start": "ontvangst"
+        }
+      },
+      "basis": "expliciet",
+      "source_refs": [
+        "SRC-demo-1"
+      ],
+      "premise_claim_ids": [],
+      "rule_ids": [
+        "R01"
+      ],
+      "reasoning": "Fictief oefenvoorbeeld: de uitspraak volgt uit de meegeleverde oefentekst.",
+      "status": "concept",
+      "uncertainty": null,
+      "alternative": null
+    },
+    {
+      "id": "CLM-demo-4",
+      "subject_id": "PROC-demo-1",
+      "field": "/name",
+      "value": "Aanvraag behandelen",
+      "basis": "ontwerpkeuze",
+      "source_refs": [
+        "SRC-demo-1"
+      ],
+      "premise_claim_ids": [],
+      "rule_ids": [
+        "R03"
+      ],
+      "reasoning": "Fictief oefenvoorbeeld: de gekozen procesgrens en naam ordenen de beslisplicht; dit is een ontwerpkeuze.",
+      "status": "concept",
+      "uncertainty": null,
+      "alternative": null
+    },
+    {
+      "id": "CLM-demo-5",
+      "subject_id": "PROC-demo-1",
+      "field": "/description",
+      "value": "Analytisch afgebakend proces voor de beslissing op een aanvraag.",
+      "basis": "ontwerpkeuze",
+      "source_refs": [
+        "SRC-demo-1"
+      ],
+      "premise_claim_ids": [],
+      "rule_ids": [
+        "R03"
+      ],
+      "reasoning": "Fictief oefenvoorbeeld: de gekozen procesgrens en naam ordenen de beslisplicht; dit is een ontwerpkeuze.",
+      "status": "concept",
+      "uncertainty": null,
+      "alternative": null
+    },
+    {
+      "id": "CLM-demo-6",
+      "subject_id": "PROC-demo-1",
+      "field": "/properties",
+      "value": {
+        "trigger": "Ontvangst aanvraag",
+        "direct_result": "Beslissing op aanvraag",
+        "conditions": [],
+        "exceptions": [],
+        "deadline": {
+          "duration": 4,
+          "unit": "weken",
+          "start": "ontvangst"
+        }
+      },
+      "basis": "ontwerpkeuze",
+      "source_refs": [
+        "SRC-demo-1"
+      ],
+      "premise_claim_ids": [],
+      "rule_ids": [
+        "R03"
+      ],
+      "reasoning": "Fictief oefenvoorbeeld: de gekozen procesgrens en naam ordenen de beslisplicht; dit is een ontwerpkeuze.",
+      "status": "concept",
+      "uncertainty": null,
+      "alternative": null
+    },
+    {
+      "id": "CLM-demo-7",
+      "subject_id": "REL-demo-1",
+      "field": "/source_id",
+      "value": "NORM-demo-1",
+      "basis": "ontwerpkeuze",
+      "source_refs": [
+        "SRC-demo-1"
+      ],
+      "premise_claim_ids": [],
+      "rule_ids": [
+        "R03"
+      ],
+      "reasoning": "Fictief oefenvoorbeeld: de gekozen procesgrens en naam ordenen de beslisplicht; dit is een ontwerpkeuze.",
+      "status": "concept",
+      "uncertainty": null,
+      "alternative": null
+    },
+    {
+      "id": "CLM-demo-8",
+      "subject_id": "REL-demo-1",
+      "field": "/target_id",
+      "value": "PROC-demo-1",
+      "basis": "ontwerpkeuze",
+      "source_refs": [
+        "SRC-demo-1"
+      ],
+      "premise_claim_ids": [],
+      "rule_ids": [
+        "R03"
+      ],
+      "reasoning": "Fictief oefenvoorbeeld: de gekozen procesgrens en naam ordenen de beslisplicht; dit is een ontwerpkeuze.",
+      "status": "concept",
+      "uncertainty": null,
+      "alternative": null
+    },
+    {
+      "id": "CLM-demo-9",
+      "subject_id": "REL-demo-1",
+      "field": "/type",
+      "value": "grounds",
+      "basis": "ontwerpkeuze",
+      "source_refs": [
+        "SRC-demo-1"
+      ],
+      "premise_claim_ids": [],
+      "rule_ids": [
+        "R03"
+      ],
+      "reasoning": "Fictief oefenvoorbeeld: de gekozen procesgrens en naam ordenen de beslisplicht; dit is een ontwerpkeuze.",
+      "status": "concept",
+      "uncertainty": null,
+      "alternative": null
+    },
+    {
+      "id": "CLM-demo-10",
+      "subject_id": "REL-demo-1",
+      "field": "/meaning",
+      "value": "De beslisplicht onderbouwt het ontworpen proces; de procesinrichting is niet letterlijk voorgeschreven.",
+      "basis": "ontwerpkeuze",
+      "source_refs": [
+        "SRC-demo-1"
+      ],
+      "premise_claim_ids": [],
+      "rule_ids": [
+        "R03"
+      ],
+      "reasoning": "Fictief oefenvoorbeeld: de gekozen procesgrens en naam ordenen de beslisplicht; dit is een ontwerpkeuze.",
+      "status": "concept",
+      "uncertainty": null,
+      "alternative": null
+    }
+  ],
+  "coverage": [
+    {
+      "article_id": "ART-demo-1",
+      "status": "modeled",
+      "reasoning": "Alleen deze ene fictieve bepaling is geselecteerd.",
+      "claim_refs": [
+        "CLM-demo-1"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "id": "normen-en-processen",
+      "status": "partial",
+      "reasoning": "Klein fictief voorbeeld zonder juridische review."
+    }
+  ],
+  "issues": [
+    {
+      "id": "ISS-demo-1",
+      "subject_id": null,
+      "category": "voorbeeld",
+      "description": "Fictieve invoer; niet voor juridische toepassing.",
+      "source_refs": [],
+      "status": "open",
+      "resolution": null
+    }
+  ],
+  "reviews": [],
+  "lineage": []
+}

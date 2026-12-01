@@ -1,0 +1,23 @@
+services:
+  wetsverkenner:
+    build: .
+    image: wetsverkenner-local:latest
+    container_name: wetsverkenner
+    ports:
+      - "127.0.0.1:8082:8080"
+    environment:
+      WETSANALYSE_URL: http://wetsanalyse:8080
+    networks:
+      - wetsanalyse
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+networks:
+  wetsanalyse:
+    external: true
+    name: wetsanalyse_default

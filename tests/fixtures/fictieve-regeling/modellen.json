@@ -1,0 +1,49 @@
+{
+  "schema_version": "3.0",
+  "analysis_id": "ANA-demo",
+  "stand_id": "demo-2026",
+  "revision": "r1",
+  "models": [
+    {
+      "id": "MODEL-demo-1",
+      "name": "Norm en proces",
+      "notation": "Wetsverkenner graph",
+      "notation_version": "1",
+      "purpose": "Alleen de vastgelegde onderbouwingsrelatie laten zien.",
+      "nodes": [
+        {
+          "id": "n1",
+          "element_id": "NORM-demo-1",
+          "model_type": "legal_norm",
+          "claim_refs": [
+            "CLM-demo-1"
+          ],
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "n2",
+          "element_id": "PROC-demo-1",
+          "model_type": "process",
+          "claim_refs": [
+            "CLM-demo-4"
+          ],
+          "x": 200,
+          "y": 0
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source_node_id": "n1",
+          "target_node_id": "n2",
+          "relation_id": "REL-demo-1",
+          "model_type": "grounds",
+          "claim_refs": [
+            "CLM-demo-10"
+          ]
+        }
+      ]
+    }
+  ]
+}

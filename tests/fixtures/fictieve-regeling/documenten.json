@@ -1,0 +1,28 @@
+{
+  "schema_version": "3.0",
+  "analysis_id": "ANA-demo",
+  "stand_id": "demo-2026",
+  "revision": "r1",
+  "documents": [
+    {
+      "id": "DOC-demo-1",
+      "title": "Toelichting bij het oefenvoorbeeld",
+      "sections": [
+        {
+          "id": "SEC-demo-1",
+          "title": "Procesgrens",
+          "body": "Analytisch afgebakend proces voor de beslissing op een aanvraag.",
+          "element_refs": [
+            "PROC-demo-1"
+          ],
+          "claim_refs": [
+            "CLM-demo-5"
+          ],
+          "source_refs": [
+            "SRC-demo-1"
+          ]
+        }
+      ]
+    }
+  ]
+}

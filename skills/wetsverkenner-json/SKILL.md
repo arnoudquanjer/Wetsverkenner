@@ -1,0 +1,38 @@
+---
+name: wetsverkenner-json
+description: Valideer en ontsluit zelfstandige JSON-analysebundels voor de nieuwe Wetsverkenner-applicatie. Gebruik voor de gegevensinvoer en leeslaag, zonder nieuwe juridische afleiding.
+---
+
+# JSON-invoer voor Wetsverkenner
+
+Afgeleid van `wetsverkenner`; oude vaultbouw, interfacevoorschriften en generators
+zijn geen afhankelijkheid van deze projectvariant. Lees het
+[contract](../../contracts/CONTRACT.md). Analyse-inhoud blijft alleen-lezen.
+
+1. Selecteer expliciet analyse-ID, stand-ID en revisie uit `manifest.json`.
+   Controleer bestandshashes en het gehele contract met de projectvalidator.
+   Lees voor gemigreerde bestaande gegevens het expliciete
+   [profiel 3.1](../../contracts/MIGRATIEPROFIEL.md) met de projectlezer. Contract
+   2.x zonder migratieprofiel en onbekende versies worden afgewezen met een gerichte melding;
+   voer geen automatische migratie of fallback naar een andere stand uit.
+2. Lees uitsluitend de vier in het manifest vastgelegde payloadbestanden.
+   Gebruik `analyse.json` als enige inhoudelijke registratie, `bronnen.json` voor
+   bronbewijs, `documenten.json` voor uitleg en `modellen.json` voor projecties.
+   Een ontbrekende benodigde registratie is geen bewijs dat iets niet bestaat.
+3. Volg IDs en expliciete relaties. Geen matching op naam, automatische
+   graafsluiting, nieuwe actorcontext of juridische interpretatie tijdens lezen.
+   Behoud claimbasis, onzekerheid, scope en open issues in iedere leeslaag.
+4. Maak afgeleide zoek-/filter-/navigatiegegevens uitsluitend als JSON in een
+   aparte uitvoerlocatie wanneer gevraagd. Houd per record de eigen revisie en
+   canonieke ID vast; deze gegevens zijn herbouwbaar en geen tweede waarheid.
+5. Houd `not_in_scope`, `not_reviewed`, `reviewed_no_findings`, `partial` en
+   `reviewed` uiteen. Maak draft/reviewstatus zichtbaar; aantallen zijn geen
+   juridische volledigheids- of actualiteitsmaat.
+6. De toekomstige applicatie rendert tekst veilig en diagrammen uit de JSON-graaf.
+   Gebruik geen willekeurige HTML, actieve SVG of uitvoerbare broninhoud; decodeer
+   bronbytes alleen op verzoek voor download of een gecontroleerde parser.
+
+Deze skill genereert alleen JSON-gegevens. HTML/CSS/JavaScript voor de applicatie,
+Dockerconfiguratie en uitrol vallen onder een afzonderlijke ontwikkelopdracht.
+Een geslaagde bundelcontrole is geen browsertest, formele modelvalidatie of
+juridische review. Bestaande analyses migreren uitsluitend op expliciete opdracht.

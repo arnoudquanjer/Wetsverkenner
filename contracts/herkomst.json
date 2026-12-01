@@ -1,0 +1,45 @@
+{
+  "adapted_on": "2026-12-01",
+  "strategy": "Zelfstandige inhoudelijk vereenvoudigde projectvarianten; originele skills blijven ongewijzigd. Geen volledige kopie van oude generators of UI-regressies.",
+  "sources": [
+    {
+      "original_skill": "wetsanalyse",
+      "source_path": "/Users/arnoudquanjer/.codex/skills/wetsanalyse/SKILL.md",
+      "sha256": "dd4569f520b2ac2115fb4f05c51cbab26d3f9501aa895417e58ce565bbafa35f",
+      "project_skill": "wetsanalyse-json"
+    },
+    {
+      "original_skill": "wetsverkenner",
+      "source_path": "/Users/arnoudquanjer/.codex/skills/wetsverkenner/SKILL.md",
+      "sha256": "1346ad0b88e885b0991cd36fc9f5b9510a85aa8a796e8024ba21b423d831241d",
+      "project_skill": "wetsverkenner-json"
+    },
+    {
+      "original_skill": "taken-uit-wetsteksten",
+      "source_path": "/Users/arnoudquanjer/.codex/skills/taken-uit-wetsteksten/SKILL.md",
+      "sha256": "838f329e45a560c9d8de565ffc7c8f69442365a584ee69689c5a2712068452c9",
+      "project_skill": "taken-uit-wetsteksten-json"
+    },
+    {
+      "original_skill": "wetten-nl-artikelen",
+      "source_path": "/Users/arnoudquanjer/.codex/skills/wetten-nl-artikelen/SKILL.md",
+      "sha256": "fa4b80542a174212e100e58092a42586fbef1a7f678dcf020087f77d2ebb26fe",
+      "project_skill": "wetten-nl-artikelen-json"
+    }
+  ],
+  "omitted_outputs": [
+    "Obsidian Markdown en YAML",
+    "Turtle/SKOS-bestanden",
+    "SVG en XML-modelexports",
+    "statische HTML-appbouw"
+  ],
+  "preserved_principles": [
+    "Bronversie en scope",
+    "Claimbewijs en afleidingsbasis",
+    "Identiteit en typegrenzen",
+    "Relatie- en organisatieafbakening",
+    "Versie-isolatie en bronbehoud",
+    "Eerlijke reviewstatus"
+  ],
+  "legacy_migration_performed": false
+}

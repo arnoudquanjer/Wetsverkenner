@@ -1,0 +1,141 @@
+# Wetsverkenner
+
+Een lokale, alleen-lezen applicatie voor wetsanalyses. De interface leest via HTTP
+uit de afzonderlijke [Wetsanalyse-service](https://github.com/arnoudquanjer/Wetsanalyse).
+De oorspronkelijke skills en uitgevoerde Obsidian-analyses blijven ongewijzigd.
+
+## Lokaal starten
+
+Vereist: Docker Desktop met Compose en de aparte Wetsanalyse-repository naast deze
+repository. Start eerst de gegevensservice en daarna de verkenner:
+
+```sh
+docker compose -f ../Wetsanalyse/compose.yaml up -d --build
+docker compose up -d --build
+```
+
+Open [Wetsverkenner](http://localhost:8082). De gegevensservice blijft afzonderlijk
+bereikbaar op [poort 8083](http://localhost:8083/health). Beide containers delen
+uitsluitend het Docker-netwerk `wetsanalyse_default`. De verkenner heeft geen
+data- of vaultmounts; zijn image bevat alleen `app/`. Beide poorten zijn gebonden
+aan 127.0.0.1. Stop de verkenner met `docker compose down`; dit stopt Wetsanalyse
+niet.
+
+Zonder Docker: `PORT=8082 WETSANALYSE_URL=http://localhost:8083 python3 -B app/server.py`.
+Er zijn geen Python- of JavaScript-pakketten nodig buiten de standaardbibliotheek.
+
+## Applicatie
+
+- Zeven geselecteerde analysestanden met peildatum, revisie en conceptstatus.
+- Leesroutes voor elementen, begrippen, relaties, bronnen, documenten, modellen,
+  open punten, dekking en bewijsclaims.
+- Zoeken binnen de gekozen leesroute, filteren op elementsoort en paginering.
+- Detailvensters met eigenschappen, bestaande afleidingsverantwoording,
+  onzekerheden, bronpassages en expliciete relaties via IDs.
+- Visuele selectie van expliciete relaties en bestaande modelregistraties
+  (maximaal 24 elementen; geen nieuwe juridische relaties of formele modelvalidatie).
+- JSON-download van een registratie of de huidige selectiepagina, inclusief stand
+  en revisie. Een selectiedownload is geen volledige analyse-export.
+- Responsieve interface, toetsenbordbediening en veilige tekstweergave.
+
+De grote gedeelde JSON-index wordt bij het eerste inhoudelijke verzoek geladen;
+dat kan ongeveer een minuut duren. Zoeken in grote bewijsclaimcollecties kan
+langer duren. De service houdt maximaal zes veelgebruikte leescollecties in een
+herbouwbare geheugencache; de analysebestanden blijven onveranderd.
+Modelpreviews zijn begrensde leesweergaven. AMEFF/BPMN-XML-export, juridische
+bewerking en vergelijking met niet-geselecteerde historische standen zijn geen
+onderdeel van deze versie.
+
+## Servicecontract
+
+De verkenner gebruikt uitsluitend GET-verzoeken via zijn vaste same-origin proxy.
+`WETSANALYSE_URL` bepaalt de serververbinding; bezoekers kunnen geen andere
+upstream kiezen. Een onbereikbare service geeft een foutmelding en een nieuwe
+laadpoging, zonder terugval op lokale analysekopieën.
+
+De Wetsanalyse-API biedt `/api/analyses`, `/health` en
+`/api/analyses/{stand_id}/{collection}`. Collecties accepteren `offset`, `limit`
+(1–100), `q`, `kind`, `id` en `subject` (expliciet relatie-eindpunt/claimonderwerp).
+`manifest` levert de standmetadata; `models?id=...` levert de bestaande
+elementen/relaties/views van dat model. Alle vier payloadhashes en identiteiten
+worden per verzoek gecontroleerd. De service accepteert contract 3.0 en het
+expliciete migratieprofiel 3.1. Bij gewijzigde databundels: herstart Wetsanalyse
+om zijn gedeelde poollezer en afgeleide caches opnieuw op te bouwen.
+
+De gezaghebbende servicecode en Docker-inrichting staan in Wetsanalyse. Kopieën
+van migratie-/leeshulpmiddelen in `scripts/` ondersteunen de projectskills en
+tests; de verkennercontainer voert ze niet uit.
+
+## Ontwikkeling en publicatie
+
+`python3 -B -m unittest discover -s tests -v` en `node --check app/static/app.js`.
+GitHub Actions voert de Python-tests, JavaScript-syntaxcontrole en Docker-build
+uit bij een push of pull request. Een GitHub-push bouwt niet automatisch een
+container op je Mac; lokale updates verlopen met `git pull --ff-only` gevolgd door
+`docker compose up -d --build`.
+
+
+## Projectskills
+
+| Skill | Gebruik |
+|---|---|
+| [wetsanalyse-json](skills/wetsanalyse-json/SKILL.md) | Brongebonden juridische analyse, inclusief begrippen, processen, capabilities, objecten, gegevensstromen en beoordelingen. |
+| [taken-uit-wetsteksten-json](skills/taken-uit-wetsteksten-json/SKILL.md) | Gerichte taak- en subtaakafleiding met dezelfde registratie. |
+| [wetten-nl-artikelen-json](skills/wetten-nl-artikelen-json/SKILL.md) | Instructies voor bronextractie naar artikel-/passagerecords; nog geen nieuwe XML-extractor. |
+| [wetsverkenner-json](skills/wetsverkenner-json/SKILL.md) | Alleen-lezen validatie en ontsluiting van bundels; geen juridische afleiding. |
+
+`AGENTS.md` routeert projectwerk naar deze bestanden. De mappen staan bewust in
+`skills/`; ze zijn niet globaal geïnstalleerd en wijzigen de oorspronkelijke
+skillregistratie niet. Een concrete opdracht kan naar het betreffende `SKILL.md`
+verwijzen. Herkomst en hashes van de vier oorspronkelijke ingangen staan in
+[herkomst.json](contracts/herkomst.json).
+
+## Inhoudelijke afspraken
+
+- [Guardrails G01–G12](skills/wetsanalyse-json/references/guardrails.md): grenzen,
+  acceptatiecriteria en eerlijke reviewstatus.
+- [Afleidingsregels R01–R16](skills/wetsanalyse-json/references/afleidingsregels.md):
+  inhoudelijke criteria per analysemethode.
+- [Contract 3.0](contracts/CONTRACT.md): vijf JSON-bestanden met één canonieke
+  inhoudelijke registratie en expliciet bronbewijs.
+
+Per analyse/stand/revisie bevat een zelfstandige map `manifest.json`,
+`analyse.json`, `bronnen.json`, `documenten.json` en `modellen.json`. Begrippen,
+gegevensstromen en beoordelingen horen nu bij de elementen in `analyse.json`.
+Bronbytes zijn base64 in JSON; tekst en artikelstructuur blijven apart leesbaar.
+Diagrammen worden uitsluitend door de applicatie uit bestaande JSON opgebouwd. Analyseopdrachten
+maken geen Markdown, YAML, Turtle, SVG of XML-uitvoer. De Markdownbestanden in
+dit project zijn skill- en ontwikkelinstructies.
+
+## Controleren
+
+Alleen Python 3.9+ en de standaardbibliotheek zijn nodig:
+
+```sh
+python3 -B scripts/validate_bundle.py tests/fixtures/fictieve-regeling
+python3 -B -m unittest discover -s tests -v
+```
+
+De voorbeeldbundel is fictief en heeft status `draft`. Hij is geen wetsanalyse.
+Een controle schrijft niets naar de bundel en geeft een JSON-resultaat en exitcode.
+
+Nieuwe bundel afronden nadat de vier payloads zijn geschreven:
+
+```sh
+python3 -B scripts/seal_bundle.py /absoluut/pad/naar/nieuwe-revisie \
+  --metadata /absoluut/pad/buiten-de-bundel/metadata.json
+```
+
+De metadata heeft de manifestvelden behalve `files`; zie het manifest van de
+fixture. Het script vult hashes in, weigert een bestaand manifest en controleert
+de bundel. Het werkt geen bestaande revisie bij en repareert geen brongegevens.
+
+Contract 3.0 is nog niet leesbaar door de oude Wetsverkenner. Voor de gevraagde
+migratie zijn `migrate_legacy.py`, een gedeelde JSON-pool en een onafhankelijke
+behoudscontrole toegevoegd. Het expliciete [migratieprofiel 3.1](contracts/MIGRATIEPROFIEL.md)
+bewaart oudere bewijsvelden en de gekozen peildatumstand zonder nieuwe juridische
+claims te verzinnen. De aparte lokale repository staat in de naastliggende map
+`../Wetsanalyse/` en heeft een eigen Docker-gegevensservice. Analysegegevens worden
+niet in de Wetsverkenner-image opgenomen. De vervangende verkennerapplicatie leest uitsluitend deze gegevensservice.
+Schema-/referentiecontrole bewijst geen juridische juistheid, volledigheid,
+actualiteit, volledige bronextractie of menselijke accordering.
