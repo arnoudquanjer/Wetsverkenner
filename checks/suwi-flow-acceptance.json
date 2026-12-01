@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "stand_id": "suwi-2026-07-01",
+      "status": "passed",
+      "format": "register-json-v1",
+      "counts": {
+        "flows": 243,
+        "species": 44,
+        "operations": 21,
+        "restrictions": 26,
+        "issues": 12,
+        "relations": 538,
+        "standards": 8
+      },
+      "default_selected_counts": {
+        "flows": 150,
+        "species": 30,
+        "operations": 13,
+        "restrictions": 17,
+        "issues": 0,
+        "relations": 96,
+        "standards": 0
+      },
+      "unmodified_original_report": true
+    }
+  ],
+  "scope": "Technical reader and HTTP acceptance only; no new legal review."
+}

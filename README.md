@@ -209,11 +209,18 @@ rapport zijn afzonderlijk en ongefilterd leesbaar. Een technisch document is gee
 juridisch verplichtingsbewijs. Ontbrekende standaardregistraties betekenen niet
 dat er geen standaard bestaat.
 
-Zes geselecteerde standen hebben een geaccepteerd rapport. Wmo bevat vijf
-standaardregistraties. Het oorspronkelijke SUWI-register verwijst naar een andere
-analysehash dan de gekozen stand. Zowel de oude als de nieuwe lezer blokkeren
-daarom de actuele projectie. Het volledige oorspronkelijke register blijft met
-deze waarschuwing leesbaar en downloadbaar; de binding wordt niet gerepareerd.
+Alle zeven geselecteerde standen hebben een geaccepteerd rapport. Wmo bevat vijf
+standaardregistraties; SUWI bevat 243 stromen en acht standaarden. Het SUWI-rapport
+bewaart een oudere volledige analysehash. Een afzonderlijk, hashgebonden bewijs in
+de Wetsanalyse-map `publications/suwi-2026-07-01` valideert de koppeling aan de
+huidige geselecteerde stand: scope, alle 1.601 bronrecords en alle 375 gebruikte
+normen, processen en modeldoelen zijn exact gelijk aan een bewaarde export.
+De oorspronkelijke cd1a-analysebytes zijn niet teruggevonden; volledige gelijkheid
+met die eerdere versie wordt niet geclaimd. Latere wijzigingen in capabilities en
+dataobjecten veranderen de volledige analysehash. De herbinding wijzigt geen analyse,
+rapportveld, modelmatch, juridische status of bronbewijs. De interface toont de
+herkomst en grenzen. Iedere gewijzigde afhankelijkheid of identiteit blokkeert de
+koppeling opnieuw. Het oude blokkaderapport in `checks` blijft historisch bewijs.
 
 Migratieprofiel 3.1 bewaart JSON-waarden en de geregistreerde oorspronkelijke
 SHA/omvang, maar niet de oorspronkelijke witruimte of sleutelvolgorde. De

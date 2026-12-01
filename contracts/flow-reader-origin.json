@@ -3,7 +3,7 @@
   "files": {
     "data_flows_register.py": {
       "original_sha256": "f5210d4a9086601dec12ffc0cb3e49a740b13932c85d79044099334b6580346e",
-      "ported_sha256": "c14eeba3ddee01841dd6587be968366db24db57d4314929e91619cbe6ca5b943"
+      "ported_sha256": "403b5aa585165e5010671d85d32dd043a11304dcb535828aaa98fa91978a742d"
     },
     "data_flows_fieldproof.py": {
       "original_sha256": "15663c344f79c5b9861155dadc729203b02b616ac6c8613343e198baecf3672c",
@@ -30,7 +30,8 @@
     "Package-local imports; no runtime dependency on original skills or vault.",
     "Archived JSON provider validates pooled values and recorded original source identity; original formatting bytes cannot be reconstructed. Text and binary bytes are hash-checked.",
     "SVG generation disabled; browser renders safe diagrams from JSON.",
-    "Source size/identity checks use explicit migration identity adapter."
+    "Source size/identity checks use explicit migration identity adapter.",
+    "An exact separately hash-pinned dependency revalidation certificate may bind an unchanged original register to one selected later analysis. Full scope, source register and all report norm/process/model dependencies must equal a preserved comparison snapshot. Original report hash remains intact."
   ],
   "unchanged_inputs": true
 }

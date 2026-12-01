@@ -54,3 +54,11 @@ oorspronkelijke analysehash. Houd ontbrekende/afwijkende bindingen geblokkeerd;
 bied het oorspronkelijke rapport afzonderlijk aan met de foutmelding. Maak geen
 nieuwe identiteit op naam. Scheid juridisch bewijs, technische specificatie en
 feitelijk gebruik. Een ongefilterd archief is geen geaccepteerde actuele projectie.
+
+Na een expliciete herstelopdracht mag een aparte, hashgebonden publicatie de
+koppeling van een ongewijzigd rapport aan precies één geselecteerde stand opnieuw
+valideren. Controleer het volledige bronregister, scope en alle gebruikte
+norm-/proces-/modelrecords tegen een bewaarde vergelijkingssnapshot. Houd de oude
+rapporthash intact, vermeld ontbrekende oorspronkelijke versies en claim geen
+volledige analyse-equivalentie. Onbekende of gewijzigde afhankelijkheden blokkeren.
+Bewaar dit bewijs uitsluitend in Wetsanalyse buiten de oorspronkelijke bundels.

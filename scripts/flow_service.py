@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from flow_readers.archive import Archive, source_identity
 from flow_readers import data_flows as reader_module
+from flow_readers import revalidation
 
 GROUPS = ('flows','species','operations','restrictions','issues','relations')
 COLLECTIONS = {'flows':'flows','flow-species':'species','flow-operations':'operations',
@@ -11,14 +12,17 @@ COLLECTIONS = {'flows':'flows','flow-species':'species','flow-operations':'opera
  'standards':'standards','flow-sources':'flow_sources','flow-archive':'archive_records'}
 
 
+def publication_entry(manifest):
+    p=Path(__file__).with_name('flow_publications.json')
+    return (json.loads(p.read_text()) if p.exists() else {}).get(manifest['analysis_id']+'@'+manifest['stand_id'])
+
+
 def configured_report(archive, manifest):
     settings = archive.files.get('Werkstandinstellingen.json')
     config = json.loads(archive.bytes('Werkstandinstellingen.json')).get('gegevensstromen') if settings else None
     if config is not None:
         return config, 'preserved-workspace-settings'
-    p = Path(__file__).with_name('flow_publications.json')
-    publications = json.loads(p.read_text()) if p.exists() else {}
-    entry = publications.get(manifest['analysis_id']+'@'+manifest['stand_id'])
+    entry = publication_entry(manifest)
     if entry is None:
         return None, 'not-configured'
     if entry['analysis_sha256'] != manifest['origin']['analysis_sha256']:
@@ -70,7 +74,11 @@ def load(reader, folder, analysis, manifest, graph):
     view = {'id':manifest['analysis_id'],'folder':manifest['origin']['folder'],
         'reference_date':manifest['reference_date'],'elements':elements,'relations':graph['relations'],
         'sources':sources,'input_hashes':{ap:manifest['origin']['analysis_sha256']}}
+    binding=revalidation.prepare(archive,reader.root,publication_entry(manifest) or {},manifest)
     data, inputs = reader_module.load(archive.root(),view,config,{})
+    if binding:
+        data['dependency_revalidation']={k:binding[k] for k in ('profile','original_report_analysis_sha256','target_analysis_sha256','report_sha256','limits','reason')}
+        data['dependency_revalidation']['verified_element_count']=len(binding['dependencies']['elements'])
     if data.get('reference_date') and data['reference_date'] != manifest['reference_date']:
         raise ValueError('Gegevensstromenrapport heeft een andere peildatum')
     for route in data['routes']:route.pop('sheets',None)
@@ -99,7 +107,7 @@ def load(reader, folder, analysis, manifest, graph):
     raw=archive.bytes(config['report'])
     data['original_report']={'id':'original-report','name':'Oorspronkelijk bewaard rapport',
         'description':'Bewaarde bronregistratie; geen filtering of nieuwe juridische duiding.',
-        'binding_status':'profile-validated','source_path':config['report'],'original_sha256':source_identity(raw),
+        'binding_status':'dependency-revalidated' if binding else 'profile-validated','source_path':config['report'],'original_sha256':source_identity(raw),
         **({'native_record':json.loads(raw)} if config.get('format') in reader_module.contract.JSON_FORMATS else {'source_text':raw.decode('utf-8')})}
     return data
 
@@ -168,7 +176,7 @@ def describe(data, selected, manifest):
         'counts':{key:len(data.get(key,[])) for key in (*GROUPS,'standards')},
         'selected_counts':{key:len(selected.get(key,[])) for key in (*GROUPS,'standards')},
         'routes':selected['routes'],'scope_text':data.get('scope_text'),
-        'evidence_text':data.get('evidence_text'),'verification_profile':data.get('verification_profile')}
+        'evidence_text':data.get('evidence_text'),'dependency_revalidation':data.get('dependency_revalidation'),'verification_profile':data.get('verification_profile')}
 
 
 def enrich(row, category, data, graph, model_paths):

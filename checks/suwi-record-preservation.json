@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "counts": {
+    "flows": 243,
+    "species": 44,
+    "operations": 21,
+    "restrictions": 26,
+    "issues": 12,
+    "relations": 538,
+    "standards": 8
+  },
+  "all_native_records_equal_original": true,
+  "all_field_evidence_equal_original": true,
+  "original_full_register_preserved": true,
+  "original_analysis_and_report_hashes_unchanged": true,
+  "all_migrated_payload_hashes_valid": true,
+  "revalidation": {
+    "profile": "explicit-report-dependency-revalidation-v1",
+    "original_report_analysis_sha256": "cd1a064c7fcc75f9f69d577285d42875da0835c641fb4e2761c6f572e7bc6642",
+    "target_analysis_sha256": "b4871791dc90699c951effce23f5e82466e4c40ad531d072f3a8589a9f350d90",
+    "report_sha256": "df75029031dcb7fa0d46672470b36e2490b0a12f7f92193a9b1fe6b962bcfeb6",
+    "limits": [
+      "Exact original analysis bytes with cd1a hash were not found. No full-analysis equivalence claimed.",
+      "Revalidation covers existing report references and exact preserved source/norm/process/model identities; no new legal acceptance."
+    ],
+    "reason": "Het register en de Index behouden een eerdere volledige analysehash. In de bewaarde export zijn scope, alle 1601 bronrecords en alle 375 door het register gebruikte normen, processen en modeldoelen exact gelijk aan de geselecteerde stand. Latere wijzigingen betreffen 35 capabilities, een vervallen capability, negen toegevoegde dataobjecten en bijbehorende relaties, claims en issues. Geen gelijkheid met de niet teruggevonden oorspronkelijke cd1a-analysebytes geclaimd.",
+    "verified_element_count": 375
+  }
+}

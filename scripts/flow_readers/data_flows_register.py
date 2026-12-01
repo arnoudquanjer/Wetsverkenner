@@ -5,6 +5,7 @@ model identity; only the register's explicit relation and source IDs do.
 """
 import json
 import re
+from .revalidation import accepts
 
 
 def load(v, analysis, config, media, shared):
@@ -15,7 +16,7 @@ def load(v, analysis, config, media, shared):
     actual_hash = shared['source_identity_at'](v, analysis_path)
     if (d.get('schema_version') != '1.0' or scope.get('analysis_id') != analysis['id']
             or scope.get('reference_date') != analysis['reference_date']
-            or scope.get('analysis_sha256') != actual_hash
+            or (scope.get('analysis_sha256') != actual_hash and not accepts(v,scope,raw,actual_hash))
             or analysis.get('input_hashes', {}).get(analysis_path) != actual_hash):
         raise ValueError('Gegevensstromenregister hoort niet bij exacte analysestand/hash')
     note = safe(v, config['report_note'])
