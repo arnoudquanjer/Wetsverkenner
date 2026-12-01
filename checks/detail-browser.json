@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "checks": {
+    "element_tabs": [
+      "Overzicht",
+      "Relaties",
+      "Bronnen",
+      "Modellen"
+    ],
+    "process_detail_and_norm_drilldown": true,
+    "back_restores_tab": true,
+    "model_preview_and_back": true,
+    "human_source_labels_and_original_status": true,
+    "source_namespace_http_checked": true,
+    "flow_characteristics_evidence_and_model_sections": true,
+    "standard_message_table_rows": 21,
+    "deep_link_and_reload": true,
+    "desktop_heading_no_overlap": {
+      "heading_bottom": 571.37,
+      "tabs_top": 595.37
+    },
+    "mobile": {
+      "viewport": 390,
+      "dialog_width": 390,
+      "content_scroll_width": 390
+    },
+    "console_errors": []
+  }
+}

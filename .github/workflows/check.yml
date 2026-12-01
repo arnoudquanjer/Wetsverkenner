@@ -17,5 +17,7 @@ jobs:
       - run: node --check app/static/app.js
       - run: node --check app/static/selection.js
       - run: node --check app/static/flow-ui.js
+      - run: node --check app/static/detail-ui.js
+      - run: node --check app/static/element-reading.js
       - run: node tests/test_filter_url.cjs
       - run: docker build -t wetsverkenner-check .

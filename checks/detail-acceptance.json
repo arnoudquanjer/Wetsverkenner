@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "id": "PROC-suwi-001",
+      "claims": 63,
+      "sources": 38,
+      "relations": 23,
+      "models": 1,
+      "original_fields_equal": true
+    },
+    {
+      "id": "NORM-suwi-w-004",
+      "claims": 47,
+      "sources": 5,
+      "relations": 9,
+      "models": 0,
+      "original_fields_equal": true
+    },
+    {
+      "id": "DO-SUWI-20260701-001",
+      "claims": 13,
+      "sources": 8,
+      "relations": 4,
+      "models": 0,
+      "original_fields_equal": true
+    }
+  ]
+}

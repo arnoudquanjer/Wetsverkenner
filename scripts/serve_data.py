@@ -12,6 +12,7 @@ from migration_store import Reader, safe, digest
 from read_analysis import native_collection
 import central_selection as central
 import flow_service
+import detail_service
 
 DATA = Path(os.environ.get('WETSANALYSE_ROOT', '/data'))
 LOCK = threading.Lock()
@@ -150,6 +151,12 @@ def query_records(root, stand, collection, offset, limit, filters=None):
         allowed, unknown = central.allowed_ids(graph, selection)
         filters = {**filters, '_allowed': allowed, '_central_collection': collection,
                    '_selection': selection, '_unknown': unknown, '_graph': graph}
+    if collection == 'details':
+        identity=filters.get('id')
+        if not identity:raise ValueError('Detail-ID vereist')
+        graph,_=filter_graph(root,entry,path.parent,manifest,a)
+        with LOCK:
+            return detail_service.load(READERS.get(str(root)),path.parent,a,manifest,graph,identity,filters.get('kind','elements'))
     if collection in flow_service.COLLECTIONS or collection == 'flow-overview':
         if manifest['schema_version'] != '3.1':
             raise ValueError('Deze aanvullende rapportlezer vereist migratieprofiel 3.1')

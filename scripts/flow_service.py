@@ -230,6 +230,12 @@ def enrich(row, category, data, graph, model_paths):
         if ref in by_id:references.append({'id':ref,'collection':by_id[ref],
             'name':next(r['name'] for group in GROUPS for r in data[group] if r['id']==ref)})
     if category=='standards':
+        for link in data.get('standards_model_links',[]):
+            if link['standard_id']!=row['id']:continue
+            target=graph['elements'].get(link['entity_id'])
+            if not target:continue
+            model=next((m for m in target.get('model_refs',[]) if m['model'] in model_paths),None)
+            references.append({'id':target['id'],'name':target['name'],'kind':target['kind'],'layer':target['layer'],'model_path':model_paths.get(model['model']) if model else None})
         legal=data.get('standards_register',{}).get('legal_evidence',[])
         for evidence in legal:
             if evidence.get('key') in row.get('legal_chain',[]):source(evidence['canonical_source_id'])

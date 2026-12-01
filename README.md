@@ -231,3 +231,26 @@ gereconstrueerd en gecontroleerd. Zie `contracts/flow-reader-origin.json` en
 `checks/original-flow-reader-gates.json`. Presentatievelden met geserialiseerde
 JSON kunnen een andere sleutelvolgorde tonen; alle inhoudelijke waarden blijven
 gelijk. De leeslaag maakt geen actieve bron-SVG beschikbaar.
+
+
+## Detailschermen
+
+De detaillezer volgt de oorspronkelijke Wetsverkenner: een breed zijpaneel met
+Vorige, onderdelen, soort en bewijsbasis, leeswijzer en de tabbladen Overzicht,
+Relaties, Bronnen en Modellen. Proces- en dienstkenmerken, wettelijke toelichting,
+afleiding, normstructuur, objectkenmerken, termijnen en bewijsuitspraken staan in
+leeskaarten en tabellen. De oorspronkelijke `element-reading.js` is ongewijzigd
+overgenomen; de herkomst staat in `contracts/detail-reader-origin.json`.
+
+Doorklikken bewaart het vorige detail, tabblad en de scrollpositie. Detail-ID en
+tabblad staan in de URL binnen de geselecteerde analysestand. Bronnen tonen wet,
+artikel, lid, het exacte citaat en de eigen bronstatus. Rapportdetails gebruiken
+de oorspronkelijke indeling voor gegevensstromen en uitwisselstandaarden, met
+een berichtentabel, modelkoppelingen, bronbewijs en onzekerheden.
+
+De aparte `details`-route leest uitsluitend exacte IDs en bestaande relaties.
+Volledige claims en modelbeslissingen worden op de eigen subject-ID opgehaald;
+bronrecords volgen hun expliciete bronrefs. De lezer controleert collectie- en
+poolhashes en vouwt andere claimwaarden niet uit. Modellen volgen de bestaande
+gecontroleerde representatie-identiteiten. Details behouden ook bewijs buiten
+de centrale selectie en wijzigen geen analysegegevens.

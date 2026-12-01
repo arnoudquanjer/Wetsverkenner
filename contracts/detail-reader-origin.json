@@ -1,0 +1,16 @@
+{
+  "metadata_source": "Original Wetsverkenner element-reading.js, as present in the original published application and skill assets",
+  "original_sha256": "c9f9896949aaf15787b0e9850bab3edd2fe8e21bd3319f57be738612adb801db",
+  "copied_unchanged": true,
+  "layout_reference": [
+    "renderDetailBase",
+    "detailContent",
+    "processSummaryHTML",
+    "serviceSummaryHTML",
+    "sourceHTML",
+    "relationHTML",
+    "data-flows.detail",
+    "exchange-standards.render"
+  ],
+  "adaptation": "Safe DOM rendering and lazy exact-ID JSON detail bundles; no original analysis or source writes."
+}
