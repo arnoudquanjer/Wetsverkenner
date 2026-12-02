@@ -119,11 +119,11 @@ class Pool:
 
 
 class PoolReader:
-    def __init__(self, root):
+    def __init__(self, root, progress=None):
         self.root = Path(root)
         d = json.loads((self.root / 'pool/index.json').read_bytes())
         if 'index_parts' in d:
-            mappings={}
+            mappings={};done=0;total=sum(len(refs) for refs in d['index_parts'].values())
             for label, refs in d['index_parts'].items():
                 values={}
                 for ref in refs:
@@ -131,6 +131,8 @@ class PoolReader:
                     part=json.loads(raw)
                     if set(values)&set(part):raise ValueError('Dubbele poolindex-ID')
                     values.update(part)
+                    done+=1
+                    if progress:progress(done,total)
                 mappings[label]=values
             self.entries,self.schemas=mappings['entries'],mappings['fieldsets']
         else:

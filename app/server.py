@@ -10,7 +10,7 @@ from urllib.request import urlopen
 
 STATIC = Path(__file__).parent / 'static'
 UPSTREAM = os.environ.get('WETSANALYSE_URL', 'http://localhost:8083').rstrip('/')
-COLLECTIONS = {'model-views','model-records','details','flow-archive','flow-overview','flows','flow-species','flow-operations','flow-restrictions','flow-issues','flow-relations','standards','flow-sources','filter-options', 'summary', 'manifest', 'elements', 'concepts', 'relations', 'claims', 'sources',
+COLLECTIONS = {'load-progress','model-views','model-records','details','flow-archive','flow-overview','flows','flow-species','flow-operations','flow-restrictions','flow-issues','flow-relations','standards','flow-sources','filter-options', 'summary', 'manifest', 'elements', 'concepts', 'relations', 'claims', 'sources',
                'issues', 'coverage', 'documents', 'models', 'registers', 'lineage'}
 MAX_BYTES = 16 * 1024 * 1024
 

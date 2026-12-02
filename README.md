@@ -270,3 +270,9 @@ Voor SUWI zijn 243 bestaande ArchiMate-exportviews apart gepubliceerd. Het
 model.json bevat zelf geen views; de presentatie gebruikt daarom de expliciet
 gecontroleerde exportbinding aan dezelfde analysestand. Oudere viewregisters
 met afwijkende analysehash worden niet automatisch gekoppeld.
+
+Bij het laden van bron-, actor- en bestuurscontextregistraties toont de app een
+percentage en voortgangsbalk. De service meldt afgeronde indexdelen en laadfasen;
+het percentage is geen tijdschatting. De statusroute gebruikt een afzonderlijke
+kleine lock, zodat voortgang zichtbaar blijft tijdens de dure gegevensinlezing.
+De app toont pas 100% wanneer registratieopties én manifest zijn ontvangen.

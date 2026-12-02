@@ -14,6 +14,7 @@ import central_selection as central
 import flow_service
 import detail_service
 import model_service
+from load_progress import RegistryProgress
 
 DATA = Path(os.environ.get('WETSANALYSE_ROOT', '/data'))
 LOCK = threading.Lock()
@@ -21,6 +22,7 @@ READERS = {}
 COLLECTION_CACHE = OrderedDict()
 CENTRAL_CACHE = OrderedDict()
 FLOW_CACHE = OrderedDict()
+LOAD_PROGRESS = RegistryProgress()
 
 
 
@@ -34,6 +36,8 @@ def filter_graph(root, entry, folder, manifest, analysis):
         if key in CENTRAL_CACHE:
             CENTRAL_CACHE.move_to_end(key)
             return CENTRAL_CACHE[key]
+        report=lambda percent,label:LOAD_PROGRESS.update(key,percent,label)
+        report(0,'Gedeelde gegevensregistraties laden')
         if manifest['schema_version'] == '3.0':
             elements = native_collection(folder, manifest, 'elements')
             relations = native_collection(folder, manifest, 'relations')
@@ -43,12 +47,15 @@ def filter_graph(root, entry, folder, manifest, analysis):
             profile, models = None, []
         else:
             if str(root) not in READERS or READERS[str(root)] is None:
-                READERS[str(root)] = Reader(root)
+                READERS[str(root)] = Reader(root,progress=lambda done,total:report(50*done/max(1,total),'Gedeelde gegevensregistraties laden'))
+            report(50,'Bron- en actorregistraties lezen')
             reader = READERS[str(root)]
             metadata = reader.obj(analysis['metadata'])
             elements = reader.records(analysis['collections']['elements'])
             relations = list(reader.records(analysis['collections']['relations']))
+            report(55,'Bronregistraties lezen')
             sources = list(reader.records(analysis['collections']['sources']))
+            report(60,'Bewijs en bestuurscontext lezen')
             claims = central.projected_records(reader,analysis['collections']['claims'],{'id','subject_id','source_refs','status'})
             target = manifest['origin']['folder'] + '/Organisatiecontext.json'
             candidates = [r for r in reader.records(analysis['registers'])
@@ -71,7 +78,9 @@ def filter_graph(root, entry, folder, manifest, analysis):
                             return (central.projected_records(reader,descriptor,{'id','subject_id','source_refs','status'}) if name == 'decisions' else reader.records(descriptor)) if descriptor else iter(())
                         yield meta, records
             models = models_iter()
+        report(70,'Actoren, modellen en bestuurscontext controleren')
         graph = central.build_graph(elements, relations, sources, claims, models, profile, manifest)
+        report(90,'Bron- en begripskoppelingen controleren')
         laws = metadata.get('scope', {}).get('laws', [])
         graph['known_laws'] = {law['id'] for law in laws}
         graph['concept_sources'], graph['concept_links'] = {}, {}
@@ -104,10 +113,12 @@ def filter_graph(root, entry, folder, manifest, analysis):
                         raise ValueError('Begripskoppeling mist eigen geregistreerd doel')
                     graph['concept_links'].setdefault(link['concept_uri'],set()).add(target_id)
 
+        report(95,'Selectieopties voorbereiden')
         value = (graph, central.options(graph, laws, manifest))
         CENTRAL_CACHE[key] = value
         while len(CENTRAL_CACHE) > 2:
             CENTRAL_CACHE.popitem(last=False)
+        report(100,'Registraties geladen')
         return value
 
 
@@ -129,6 +140,9 @@ def query_records(root, stand, collection, offset, limit, filters=None):
         raise ValueError('Stand of revisie wijkt af')
     if manifest['schema_version'] == '3.1' and manifest.get('profile') != 'legacy-preserving-v1':
         raise ValueError('Niet-ondersteund migratieprofiel')
+    if collection == 'load-progress':
+        key=(str(root),entry['sha256'])
+        return {'stand_id':stand,'revision':manifest['revision'],**LOAD_PROGRESS.snapshot(key,key in CENTRAL_CACHE)}
     for name in ('analyse.json', 'bronnen.json', 'documenten.json', 'modellen.json'):
         payload = path.parent / name
         if payload.is_symlink() or digest(payload.read_bytes()) != manifest['files'][name]:

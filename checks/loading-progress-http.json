@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "snapshots": [
+    {
+      "stand_id": "suwi-2026-07-01",
+      "revision": "migratie-1",
+      "percent": 100,
+      "phase": "Registraties geladen",
+      "response_seconds": 0.054
+    }
+  ],
+  "browser": {
+    "observed_loading_percentages": [
+      0,
+      7
+    ],
+    "completed_aria_value": "100% · Registraties geladen",
+    "loading_visible_after_completion": false,
+    "console_errors": []
+  }
+}

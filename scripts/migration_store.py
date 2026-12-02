@@ -137,10 +137,10 @@ class Store:
 
 
 class Reader:
-    def __init__(self, root):
+    def __init__(self, root, progress=None):
         from json_pool import PoolReader
         self.root = Path(root)
-        self.pool = PoolReader(root)
+        self.pool = PoolReader(root, progress=progress)
         self.block_index = None
         self.pack_path = None
         self.pack = None
