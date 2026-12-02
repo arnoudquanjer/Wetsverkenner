@@ -29,6 +29,15 @@ def icon(kind):
  'Driver':[circle(12,12,10),path('M12 2V22M2 12H22')],
  'Stakeholder':[circle(12,5,3),path('M12 8V16M6 11H18M12 16L6 23M12 16L18 23'),circle(12,12,11)],
  'Meaning':[path('M5 9C-2 4 8 -2 12 4C18 -2 27 5 21 10C29 17 20 26 14 21C7 29 -2 20 4 15C0 13 1 10 5 9Z')],
+ 'ApplicationComponent':[rect(5,3,18,19),rect(1,7,8,4),rect(1,15,8,4)],
+ 'Node':[path('M2 7L8 2H23V18L17 23H2ZM2 7H17V23M17 7L23 2')],
+ 'Device':[rect(2,2,21,15),path('M12 17V22M6 22H18')],
+ 'Artifact':[path('M4 2H16L22 8V23H4ZM16 2V8H22')],
+ 'BusinessFunction':[path('M2 2H22V22L12 16L2 22Z')],
+ 'BusinessCollaboration':[circle(9,12,8),circle(16,12,8)],
+ 'ApplicationService':[rect(2,7,21,11,rx=6)],
+ 'ApplicationProcess':[path('M2 7H14V2L23 12L14 22V17H2Z')],
+ 'TechnologyService':[rect(2,7,21,11,rx=6)],
  'Grouping':[rect(1,3,22,19,**{'stroke-dasharray':'4 2'}),path('M1 8H12V3')],
  }
  return symbols.get(kind)

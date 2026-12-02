@@ -20,7 +20,7 @@ def seal(folder, metadata):
         if p.is_symlink() or not p.is_file():
             raise ValueError('Onveilige payload: ' + name)
         manifest['files'][name] = hashlib.sha256(p.read_bytes()).hexdigest()
-    check_schema(manifest, read(CONTRACTS / 'manifest.schema.json'))
+    check_schema(manifest, read(CONTRACTS / ('v4-manifest.schema.json' if manifest.get('schema_version')=='4.0' else 'manifest.schema.json')))
     target = folder / 'manifest.json'
     # Exclusive creation also guards a competing writer between listing and write.
     with target.open('x', encoding='utf-8') as stream:

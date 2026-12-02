@@ -1,0 +1,651 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "scope": {
+      "$ref": "common.schema.json#/$defs/scope"
+    },
+    "element": {
+      "$ref": "common.schema.json#/$defs/element"
+    },
+    "relation": {
+      "$ref": "common.schema.json#/$defs/relation"
+    },
+    "claim": {
+      "$ref": "common.schema.json#/$defs/claim"
+    },
+    "issue": {
+      "$ref": "common.schema.json#/$defs/issue"
+    },
+    "coverage": {
+      "$ref": "common.schema.json#/$defs/coverage"
+    },
+    "method": {
+      "$ref": "common.schema.json#/$defs/method"
+    },
+    "review": {
+      "$ref": "common.schema.json#/$defs/review"
+    },
+    "lineage": {
+      "$ref": "common.schema.json#/$defs/lineage"
+    },
+    "document_source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "document_kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "official_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retrieved_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "validity_status": {
+          "enum": [
+            "confirmed",
+            "unconfirmed",
+            "not_applicable"
+          ]
+        },
+        "media_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raw_base64": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "raw_ref": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "bytes": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "sha256",
+            "bytes"
+          ],
+          "additionalProperties": false
+        },
+        "origin": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "identifiers": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "document_kind",
+        "official_url",
+        "version_date",
+        "retrieved_at",
+        "validity_status",
+        "media_type",
+        "raw_base64",
+        "sha256",
+        "raw_ref"
+      ],
+      "additionalProperties": false
+    },
+    "article": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "number": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "context": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "document_id",
+        "number",
+        "title",
+        "locator",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "passage": {
+      "$ref": "common.schema.json#/$defs/passage"
+    },
+    "section": {
+      "$ref": "common.schema.json#/$defs/section"
+    },
+    "reading_document": {
+      "$ref": "common.schema.json#/$defs/reading_document"
+    },
+    "model_node": {
+      "$ref": "common.schema.json#/$defs/model_node"
+    },
+    "model_edge": {
+      "$ref": "common.schema.json#/$defs/model_edge"
+    },
+    "model": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notation": {
+          "enum": [
+            "ArchiMate",
+            "BPMN"
+          ]
+        },
+        "notation_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "v4-common.schema.json#/$defs/model_element4"
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "v4-common.schema.json#/$defs/model_relation4"
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "$ref": "v4-common.schema.json#/$defs/model_decision4"
+          }
+        },
+        "views": {
+          "type": "array",
+          "items": {
+            "$ref": "v4-common.schema.json#/$defs/view4"
+          }
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/issue"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "notation",
+        "notation_version",
+        "purpose",
+        "elements",
+        "relations",
+        "decisions",
+        "views",
+        "issues"
+      ],
+      "additionalProperties": false
+    },
+    "model_element4": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "documentation": {
+          "type": "string"
+        },
+        "properties": {
+          "type": "object"
+        },
+        "analysis_element_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "analysis_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "decision_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "model_type",
+        "name",
+        "documentation",
+        "properties",
+        "analysis_element_id",
+        "analysis_refs",
+        "source_refs",
+        "decision_refs"
+      ],
+      "additionalProperties": false
+    },
+    "model_relation4": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "properties": {
+          "type": "object"
+        },
+        "analysis_relation_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mapping_direction": {
+          "enum": [
+            "independent",
+            "same",
+            "reversed"
+          ]
+        },
+        "analysis_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "decision_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "model_type",
+        "name",
+        "source_id",
+        "target_id",
+        "properties",
+        "analysis_relation_id",
+        "mapping_direction",
+        "analysis_refs",
+        "source_refs",
+        "decision_refs"
+      ],
+      "additionalProperties": false
+    },
+    "bounds4": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    },
+    "point4": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    "view_node4": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_element_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_node_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bounds": {
+          "$ref": "v4-common.schema.json#/$defs/bounds4"
+        }
+      },
+      "required": [
+        "id",
+        "model_element_id",
+        "parent_node_id",
+        "bounds"
+      ],
+      "additionalProperties": false
+    },
+    "view_edge4": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_relation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_node_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_node_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "waypoints": {
+          "type": "array",
+          "items": {
+            "$ref": "v4-common.schema.json#/$defs/point4"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "model_relation_id",
+        "source_node_id",
+        "target_node_id",
+        "waypoints"
+      ],
+      "additionalProperties": false
+    },
+    "view4": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "v4-common.schema.json#/$defs/view_node4"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "v4-common.schema.json#/$defs/view_edge4"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "purpose",
+        "nodes",
+        "edges"
+      ],
+      "additionalProperties": false
+    },
+    "model_decision4": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "field": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "value": {},
+        "basis": {
+          "enum": [
+            "expliciet",
+            "impliciet",
+            "ontwerpkeuze"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "premise_claim_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rule_ids": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "R01",
+              "R02",
+              "R03",
+              "R04",
+              "R05",
+              "R06",
+              "R07",
+              "R08",
+              "R09",
+              "R10",
+              "R11",
+              "R12",
+              "R13",
+              "R14",
+              "R15",
+              "R16"
+            ]
+          }
+        },
+        "reasoning": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "concept",
+            "tekstgecontroleerd",
+            "onopgelost"
+          ]
+        },
+        "uncertainty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "alternative": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "premise_decision_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "subject_id",
+        "field",
+        "value",
+        "basis",
+        "source_refs",
+        "premise_claim_ids",
+        "rule_ids",
+        "reasoning",
+        "status",
+        "uncertainty",
+        "alternative",
+        "premise_decision_ids"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -27,7 +27,8 @@ LOAD_PROGRESS = RegistryProgress()
 
 
 def get_catalog(root):
-    return json.loads((root / 'catalogus.json').read_bytes())
+    path=root/'registry/catalogus.json'
+    return json.loads((path if path.exists() else root/'catalogus.json').read_bytes())
 
 
 def filter_graph(root, entry, folder, manifest, analysis):
@@ -38,12 +39,12 @@ def filter_graph(root, entry, folder, manifest, analysis):
             return CENTRAL_CACHE[key]
         report=lambda percent,label:LOAD_PROGRESS.update(key,percent,label)
         report(0,'Gedeelde gegevensregistraties laden')
-        if manifest['schema_version'] == '3.0':
+        if manifest['schema_version'] in ('3.0','4.0'):
             elements = native_collection(folder, manifest, 'elements')
             relations = native_collection(folder, manifest, 'relations')
             sources = native_collection(folder, manifest, 'sources')
             claims = native_collection(folder, manifest, 'claims')
-            metadata = analysis
+            metadata = {**analysis,'scope':{**analysis['scope'],'laws':[{'id':d['id'],'title':d['title'],'version_date':d['version_date'],'source_status':d['validity_status']} for d in json.loads((folder/'bronnen.json').read_bytes())['documents']]}}
             profile, models = None, []
         else:
             if str(root) not in READERS or READERS[str(root)] is None:
@@ -115,6 +116,8 @@ def filter_graph(root, entry, folder, manifest, analysis):
 
         report(95,'Selectieopties voorbereiden')
         value = (graph, central.options(graph, laws, manifest))
+        if manifest['schema_version'] in ('3.0','4.0'):
+            for dimension in ('instruments','contexts'):value[1]['defaults'][dimension]={'mode':'all','ids':[]}
         CENTRAL_CACHE[key] = value
         while len(CENTRAL_CACHE) > 2:
             CENTRAL_CACHE.popitem(last=False)
@@ -134,7 +137,7 @@ def query_records(root, stand, collection, offset, limit, filters=None):
     if digest(path.read_bytes()) != entry['sha256']:
         raise ValueError('Catalogushash wijkt af')
     manifest = json.loads(path.read_bytes())
-    if manifest.get('schema_version') not in ('3.0', '3.1'):
+    if manifest.get('schema_version') not in ('3.0', '3.1','4.0'):
         raise ValueError('Niet-ondersteund JSON-contract')
     if manifest['stand_id'] != stand or manifest['revision'] != entry.get('revision', manifest['revision']):
         raise ValueError('Stand of revisie wijkt af')
@@ -158,6 +161,15 @@ def query_records(root, stand, collection, offset, limit, filters=None):
         raise ValueError('Analyse-inganghash wijkt af')
     a = json.loads(ap.read_bytes())
     if collection in ('model-views','model-records'):
+        if manifest['schema_version']=='4.0':
+            import native_models
+            identity=filters.get('id')
+            if collection=='model-records':value=native_models.record(path.parent,manifest,identity,a)
+            elif identity:value=native_models.frame(path.parent,manifest,identity)
+            else:
+                rows=[r for r in native_models.catalog(path.parent,manifest)['views'] if (not filters.get('kind') or r['notation']==filters['kind']) and (not filters.get('subject') or r['model_path']==filters['subject'])]
+                return page_records(rows,stand,collection,offset,limit,{k:v for k,v in filters.items() if k=='q'})
+            return {'stand_id':stand,'collection':collection,'total':1,'records':[value],'offset':0,'limit':1}
         if manifest['schema_version']!='3.1':raise ValueError('Oorspronkelijke modelscènes vereisen profiel 3.1')
         identity=filters.get('id');index,_=model_service.catalog(root,manifest);model_service.check_manifest(index,path.read_bytes())
         if collection=='model-views' and not identity:
@@ -184,6 +196,9 @@ def query_records(root, stand, collection, offset, limit, filters=None):
         with LOCK:
             return detail_service.load(READERS.get(str(root)),path.parent,a,manifest,graph,identity,filters.get('kind','elements'))
     if collection in flow_service.COLLECTIONS or collection == 'flow-overview':
+        if manifest['schema_version']=='4.0':
+            import native_flows
+            return native_flows.query(path.parent,manifest,a,collection,offset,limit,filters)
         if manifest['schema_version'] != '3.1':
             raise ValueError('Deze aanvullende rapportlezer vereist migratieprofiel 3.1')
         graph, choices = filter_graph(root, entry, path.parent, manifest, a)
@@ -223,8 +238,10 @@ def query_records(root, stand, collection, offset, limit, filters=None):
         result['unfiltered_total'] = 1 if category=='archive_records' and data.get('original_report') else len(data.get(category,[]))
         result['routes'] = selected['routes'] if collection == 'flows' else []
         return result
-    if manifest['schema_version']=='3.0':
+    if manifest['schema_version'] in ('3.0','4.0'):
         native=native_collection(path.parent,manifest,collection)
+        if collection=='models' and manifest['schema_version']=='4.0' and not filters.get('id'):
+            native=[{'id':m['id'],'name':m['name'],'notation':m['notation'],'metadata':{'notation':m['notation']},'counts':{k:len(m[k]) for k in ('elements','relations','views')}} for m in native]
         return {'stand_id':stand,'collection':collection,'offset':offset,'limit':limit,
                 'total':len(native),'records':native[offset:offset+limit]} if not filters else page_records(native, stand, collection, offset, limit, filters)
     if collection in a['collections']:

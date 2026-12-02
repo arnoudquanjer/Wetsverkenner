@@ -1,0 +1,98 @@
+{
+  "checked_at": "2026-12-02",
+  "scope": "Projectskills, native JSON-contract 4.0 en efficiënte toekomstige administratie. Geen uitvoering of migratie van een echte wetsanalyse.",
+  "source_skill_inventory": {
+    "files": 80,
+    "headings": 669,
+    "original_hashes_verified": true,
+    "semantic_equivalence_claim": false,
+    "matrix": "skill-dekking.json"
+  },
+  "native_contract": {
+    "version": "4.0",
+    "new_models": [
+      "Zelfstandige architectuurelementen zonder canonieke schijndrager",
+      "BPMN-controlnodes, containment en expliciete geometrie",
+      "Canonieke relatiemapping same/reversed met exacte eindpuntcontrole",
+      "Eigen modelbeslissingen, bronrefs en issues"
+    ],
+    "previous_versions_readable": [
+      "3.0",
+      "3.1"
+    ],
+    "automatic_migration": false
+  },
+  "administration": {
+    "source_intake": "Lokale XML naar draft; originele bytes, artikel-/lid-/lijsttekst en niet-artikelcontext; bronstatus onbevestigd.",
+    "source_storage": "Exacte bytes één keer per SHA-256 in JSON-blobs; aparte herkomstmetadata per document/revisie.",
+    "revision_storage": "Compacte JSON, onveranderbare revisiemappen, bestandlock en atomaire cataloguswissel.",
+    "commands": [
+      "register",
+      "list",
+      "select",
+      "verify",
+      "export"
+    ],
+    "safety_cases_passed": [
+      "Dubbele stand/revisie geweigerd",
+      "Volgende revisie alleen expliciet geselecteerd",
+      "Oude revisie byte-identiek na registratie",
+      "Identieke bronnen over twee revisies: één bronblob",
+      "Portable export herstelt bronbytes met dezelfde SHA-256",
+      "Catalogusfout rolt ongepubliceerde revisie terug; retry slaagt",
+      "Onderbroken bronblobschrijfactie publiceert geen gedeeltelijke hashblob",
+      "BPMN-boundary-event kan geen gateway of zichzelf als activiteit gebruiken",
+      "Onjuiste omgekeerde mapping, dangling refs en premissecycli geweigerd"
+    ]
+  },
+  "verification": {
+    "wetsverkenner_tests": 214,
+    "wetsanalyse_tests": 161,
+    "all_passed": true,
+    "skill_quick_validation": 4,
+    "javascript_syntax_and_url_checks": "passed",
+    "isolated_browser_probe": {
+      "fictional": true,
+      "views": 2,
+      "notations": [
+        "ArchiMate",
+        "BPMN"
+      ],
+      "own_application_component_detail": "passed",
+      "own_parallel_gateway_detail": "passed",
+      "browser_console_errors": 0
+    },
+    "isolated_docker_probe": {
+      "fictional": true,
+      "views": 2,
+      "source_blob_integrity": "passed",
+      "archimate_icons": 3
+    },
+    "existing_docker_catalog": {
+      "stands": 7,
+      "model_views": 4507,
+      "suwi_model_views": 243,
+      "original_analysis_data_git_diff": "empty"
+    },
+    "mounts": {
+      "data_service": "readonly; includes separate registry and blob directory mounts",
+      "explorer": [],
+      "obsidian_vault_mounted": false
+    },
+    "existing_browser_probe": {
+      "stand_id": "suwi-2026-07-01",
+      "catalogue_records": 243,
+      "opened_view": "Capability model view",
+      "archimate_type_symbols": "visible",
+      "browser_console_errors": 0
+    }
+  },
+  "limits": [
+    "Geen juridische volledigheids-, actualiteits- of menselijke accorderingsverklaring.",
+    "Inventarisdekking is geen woordelijke of gedragsmatige gelijkwaardigheid.",
+    "Projectnotatieprofielen zijn geen volledige ArchiMate-metamodel-, BPMN-engine-, XSD- of RDF/SHACL-validatie.",
+    "Gespecialiseerde oude semantische helpers zijn niet allemaal geautomatiseerd overgenomen.",
+    "Niet iedere nieuwe context-/kwaliteits-/know-flowbeoordeling heeft een eigen UI.",
+    "Geen automatische opschoning van oude revisies of bronblobs."
+  ]
+}

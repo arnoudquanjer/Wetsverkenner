@@ -44,3 +44,12 @@ andere domeinelementen horen in `relations`; herhaal geen tweede onafhankelijk
 wijzigbare actor-/ouder-/object-ID-lijst. Groeps- en beoordelingsrecords zijn eigen
 `group` respectievelijk `assessment` elementen met bewijsclaims. Een beoordeling
 benoemt onderwerp, vraag, uitkomst en grenzen; een generiek 'positief' is te vaag.
+
+
+## Verplichte methodeverdieping
+
+Gebruik bij R01–R09 de [inhoudelijke toelatingstoetsen](domeinafleiding.md), bij
+R06/R10–R12 [informatie en begrippen](informatie-en-begrippen.md), bij R09/R12/R15
+[tijd, review en vergelijking](review-en-vergelijking.md), en bij R13/R14
+[modellen en context](modellen-en-context.md). De korte regel hierboven vervangt
+geen kandidaat-, objectgrens-, type-, tijd-, scope- of dekkingsbeoordeling.

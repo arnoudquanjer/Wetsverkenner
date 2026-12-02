@@ -8,7 +8,7 @@ from migration_store import Reader, safe, digest
 
 
 def catalog(root):
- return json.loads((root/'catalogus.json').read_bytes())
+ path=root/'registry/catalogus.json';return json.loads((path if path.exists() else root/'catalogus.json').read_bytes())
 
 
 def native_collection(folder,manifest,collection):
@@ -19,6 +19,9 @@ def native_collection(folder,manifest,collection):
  data=json.loads(p.read_bytes())
  for field in ('schema_version','analysis_id','stand_id','revision'):
   if data[field]!=manifest[field]:raise ValueError('Native stand/revisie wijkt af')
+ if collection=='sources':
+  docs={d['id']:d for d in data['documents']};articles={a['id']:a for a in data['articles']}
+  return [{**p,'law_id':articles[p['article_id']]['document_id'],'article':articles[p['article_id']]['number'],'excerpt_kind':'quote','source_status':docs[articles[p['article_id']]['document_id']]['validity_status'],'official_url':docs[articles[p['article_id']]['document_id']]['official_url']} for p in data['passages']]
  if collection=='concepts':return [x for x in data['elements'] if x['kind']=='concept']
  if key not in data or not isinstance(data[key],list):raise ValueError('Onbekende native collectie')
  return data[key]
@@ -33,7 +36,7 @@ def records(root,stand,collection):
  m=json.loads(mp.read_bytes());p=mp.parent/'analyse.json'
  if digest(p.read_bytes())!=m['files']['analyse.json']:raise ValueError('Analyse-inganghash wijkt af')
  a=json.loads(p.read_bytes())
- if m['schema_version']=='3.0':
+ if m['schema_version'] in ('3.0','4.0'):
   yield from native_collection(mp.parent,m,collection)
   return
  r=Reader(root)

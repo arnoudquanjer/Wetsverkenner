@@ -101,7 +101,7 @@ def check_schema(value, schema, location='$'):
     """Only the keywords used by our checked-in schemas, without remote lookup."""
     if '$ref' in schema:
         file, fragment = schema['$ref'].split('#', 1)
-        if file != 'common.schema.json':
+        if file not in ('common.schema.json','v4-common.schema.json'):
             fail('Onbekende schemareferentie')
         return check_schema(value, pointer(schema_file(file), fragment), location)
     if 'const' in schema and not equal(value, schema['const']):
@@ -183,10 +183,11 @@ def leaves(value, path):
         yield path
 
 
-def validate(folder):
+def validate(folder,repository=None):
     folder = Path(folder)
     if folder.is_symlink() or not folder.is_dir():
         fail('Bundelmap ontbreekt of is een symlink')
+    candidate={}
     manifest_path = folder / 'manifest.json'
     if manifest_path.is_file() and not manifest_path.is_symlink():
         candidate = read(manifest_path)
@@ -200,20 +201,23 @@ def validate(folder):
     wanted = {'manifest.json', *FILES}
     if {p.name for p in folder.iterdir()} != wanted:
         fail('Bundel vereist precies vijf vaste JSON-bestanden')
+    version=candidate.get('schema_version') if manifest_path.is_file() else None
+    if version not in ('3.0','4.0'):fail('Onbekende native contractversie')
+    prefix='v4-' if version=='4.0' else ''
     data = {}
     for name in sorted(wanted):
         p = folder / name
         if p.is_symlink() or not p.is_file():
             fail('Onveilig/ontbrekend bestand: ' + name)
         data[name] = read(p)
-        check_schema(data[name], read(CONTRACTS / (p.stem + '.schema.json')), name)
+        check_schema(data[name], read(CONTRACTS / (prefix+p.stem + '.schema.json')), name)
     m = data['manifest.json']
     check_time(m['reference_date'], 'peildatum')
     check_time(m['created_at'], 'aanmaakmoment', timestamp=True)
     for name in FILES:
         if hashlib.sha256((folder / name).read_bytes()).hexdigest() != m['files'][name]:
             fail('Hash wijkt af: ' + name)
-        for key in ('analysis_id', 'stand_id', 'revision'):
+        for key in ('schema_version','analysis_id', 'stand_id', 'revision'):
             if data[name][key] != m[key]:
                 fail('Verkeerde stand/revisie: ' + name + '/' + key)
     a, b, d, models = [data[n] for n in FILES]
@@ -232,7 +236,8 @@ def validate(folder):
         check_time(doc['version_date'], doc['id'] + '/version_date')
         check_time(doc['retrieved_at'], doc['id'] + '/retrieved_at', timestamp=True)
         try:
-            raw = base64.b64decode(doc['raw_base64'], validate=True)
+            from source_store import source_bytes
+            raw = source_bytes(doc,folder=folder,repository=repository)
         except (ValueError, TypeError) as exc:
             fail('Ongeldige base64: ' + doc['id'] + ': ' + str(exc))
         if hashlib.sha256(raw).hexdigest() != doc['sha256']:
@@ -270,7 +275,7 @@ def validate(folder):
             fail('Geheel-deel/specialisatie tussen ongelijke soorten: ' + rel['id'])
         if rel['type'] in graphs:
             graphs[rel['type']].setdefault(rel['source_id'], []).append(rel['target_id'])
-        if rel['type'] == 'accesses' and rel['properties'].get('access_type') not in ('read', 'write', 'read_write'):
+        if rel['type'] == 'accesses' and rel['properties'].get('access_type') not in (('read','write','read_write','unspecified') if version=='4.0' else ('read','write','read_write')):
             fail('Dataobjecttoegang mist access_type: ' + rel['id'])
     for label, graph in graphs.items():
         acyclic(graph, label)
@@ -345,6 +350,7 @@ def validate(folder):
             fail('Uitgevoerde review mist tijdstip: ' + review['criterion_id'])
     if m['status'] == 'reviewed':
         required = {'G%02d' % i for i in range(1, 13)} | {r for c in claims.values() for r in c['rule_ids']}
+        if version=='4.0':required|={r for model in models['models'] for d in model['decisions'] for r in d['rule_ids']}
         passed = {r['criterion_id'] for r in a['reviews'] if r['status'] in ('passed', 'not_applicable') and r['reviewed_at']}
         if not required <= passed or any(r['status'] == 'failed' for r in a['reviews']):
             fail('Reviewed vereist guardrail- en regelreviews')
@@ -359,33 +365,37 @@ def validate(folder):
             refs(section['element_refs'], elements, section['id'])
             refs(section['claim_refs'], claims, section['id'])
             refs(section['source_refs'], passages, section['id'])
-    model_index = index(models['models'], seen, 'modellen')
-    for model in model_index.values():
-        local = set()
-        nodes = index(model['nodes'], local, 'modelnodes')
-        edges = index(model['edges'], local, 'modeledges')
-        for node in nodes.values():
-            refs([node['element_id']], elements, node['id'])
-            refs(node['claim_refs'], claims, node['id'])
-            if not node['claim_refs'] or any(claims[c]['subject_id'] != node['element_id'] for c in node['claim_refs']):
-                fail('Modelnode mist eigen elementbewijs: ' + node['id'])
-            if node['model_type'] != elements[node['element_id']]['kind'] and not any(
-                    claims[c]['basis'] == 'ontwerpkeuze' and 'R14' in claims[c]['rule_ids'] for c in node['claim_refs']):
-                fail('Afwijkend modeltype mist expliciete R14-modelkeuze: ' + node['id'])
-        for edge in edges.values():
-            refs([edge['source_node_id']], nodes, edge['id'])
-            refs([edge['target_node_id']], nodes, edge['id'])
-            refs([edge['relation_id']], relations, edge['id'])
-            refs(edge['claim_refs'], claims, edge['id'])
-            rel = relations[edge['relation_id']]
-            if not edge['claim_refs'] or any(claims[c]['subject_id'] != rel['id'] for c in edge['claim_refs']):
-                fail('Modeledge mist eigen relatiebewijs: ' + edge['id'])
-            if edge['model_type'] != rel['type'] and not any(
-                    claims[c]['basis'] == 'ontwerpkeuze' and 'R14' in claims[c]['rule_ids'] for c in edge['claim_refs']):
-                fail('Afwijkend modelrelatietype mist expliciete R14-modelkeuze: ' + edge['id'])
-            if (nodes[edge['source_node_id']]['element_id'], nodes[edge['target_node_id']]['element_id']) != (rel['source_id'], rel['target_id']):
-                fail('Modeledge wijkt af van canonieke richting: ' + edge['id'])
-    return {'status': 'passed', 'schema_version': '3.0', 'analysis_id': m['analysis_id'],
+    if version=='4.0':
+        from model_contract4 import validate_models
+        validate_models(models['models'],elements,relations,claims,passages,scope,m['status']=='reviewed')
+    else:
+        model_index = index(models['models'], seen, 'modellen')
+        for model in model_index.values():
+            local = set()
+            nodes = index(model['nodes'], local, 'modelnodes')
+            edges = index(model['edges'], local, 'modeledges')
+            for node in nodes.values():
+                refs([node['element_id']], elements, node['id'])
+                refs(node['claim_refs'], claims, node['id'])
+                if not node['claim_refs'] or any(claims[c]['subject_id'] != node['element_id'] for c in node['claim_refs']):
+                    fail('Modelnode mist eigen elementbewijs: ' + node['id'])
+                if node['model_type'] != elements[node['element_id']]['kind'] and not any(
+                        claims[c]['basis'] == 'ontwerpkeuze' and 'R14' in claims[c]['rule_ids'] for c in node['claim_refs']):
+                    fail('Afwijkend modeltype mist expliciete R14-modelkeuze: ' + node['id'])
+            for edge in edges.values():
+                refs([edge['source_node_id']], nodes, edge['id'])
+                refs([edge['target_node_id']], nodes, edge['id'])
+                refs([edge['relation_id']], relations, edge['id'])
+                refs(edge['claim_refs'], claims, edge['id'])
+                rel = relations[edge['relation_id']]
+                if not edge['claim_refs'] or any(claims[c]['subject_id'] != rel['id'] for c in edge['claim_refs']):
+                    fail('Modeledge mist eigen relatiebewijs: ' + edge['id'])
+                if edge['model_type'] != rel['type'] and not any(
+                        claims[c]['basis'] == 'ontwerpkeuze' and 'R14' in claims[c]['rule_ids'] for c in edge['claim_refs']):
+                    fail('Afwijkend modelrelatietype mist expliciete R14-modelkeuze: ' + edge['id'])
+                if (nodes[edge['source_node_id']]['element_id'], nodes[edge['target_node_id']]['element_id']) != (rel['source_id'], rel['target_id']):
+                    fail('Modeledge wijkt af van canonieke richting: ' + edge['id'])
+    return {'status': 'passed', 'schema_version': version, 'analysis_id': m['analysis_id'],
             'stand_id': m['stand_id'], 'revision': m['revision'], 'bundle_status': m['status'],
             'counts': {'elements': len(elements), 'relations': len(relations), 'claims': len(claims),
                        'sources': len(passages), 'issues': len(issues)},

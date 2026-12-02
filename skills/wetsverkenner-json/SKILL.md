@@ -72,3 +72,12 @@ statisch. Houd geometrie, tekst, routes en bestaande relatietekens intact. Een
 ArchiMate-typesymbool is uitsluitend een presentatie van het geregistreerde type;
 BPMN-vormen worden niet naar ArchiMate omgezet. Gebruik uitsluitend inerte,
 begrensde tekenprimitieven, zonder scripts, HTML of externe inhoud.
+
+
+Nieuwe native bundels gebruiken [contract 4.0](../../contracts/CONTRACT4.md).
+De service leest `registry/catalogus.json` indien aanwezig, anders de bewaarde
+legacy-catalogus. Lees 3.0, gemigreerde 3.1 en 4.0 op hun eigen contract; geen
+stilzwijgende upgrade. 4.0-bronrefs hebben een vaste CAS-locatie en gecontroleerde
+hash/grootte; volg geen vrije paden of externe fetches. Model-only records blijven
+in hun eigen modelnaamruimte en worden geen canonieke filterleden door alleen
+een modelverwijzing. Iedere modelview behoudt zijn eigen richting en bewijs.

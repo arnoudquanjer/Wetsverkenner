@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "bronnen",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "4.0"
+    },
+    "analysis_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stand_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "$ref": "v4-common.schema.json#/$defs/document_source"
+      }
+    },
+    "articles": {
+      "type": "array",
+      "items": {
+        "$ref": "v4-common.schema.json#/$defs/article"
+      }
+    },
+    "passages": {
+      "type": "array",
+      "items": {
+        "$ref": "v4-common.schema.json#/$defs/passage"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "analysis_id",
+    "stand_id",
+    "revision",
+    "documents",
+    "articles",
+    "passages"
+  ],
+  "additionalProperties": false
+}

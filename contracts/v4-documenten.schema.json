@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "documenten",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "4.0"
+    },
+    "analysis_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stand_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "$ref": "v4-common.schema.json#/$defs/reading_document"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "analysis_id",
+    "stand_id",
+    "revision",
+    "documents"
+  ],
+  "additionalProperties": false
+}

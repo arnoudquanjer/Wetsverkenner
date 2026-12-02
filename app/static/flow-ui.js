@@ -8,6 +8,7 @@ window.WetsFlowUI = (() => {
  const button = (label, action, cls='secondary') => {const b=e('button',cls,label);b.type='button';b.addEventListener('click',action);return b;};
  function ctxlessValue(value){const d=e('details','proof-card');d.append(e('summary','','Herkomst en grenzen van de koppeling'),e('pre','',JSON.stringify(value,null,2)));return d;}
  function toolbar(root,collection,overview,navigate,route,onRoute,view,onView) {
+  if(overview?.native_contract){root.append(e('p','detail-meta','Canonieke JSON-analyse · bronbewijs en onzekerheden zijn bij ieder element beschikbaar.'));const nav=e('div','flow-tabs');for(const [key,title] of [...groups,['standards','Uitwisselstandaarden'],['flow-sources','Bronnen']])nav.append(button(title,()=>navigate(key),collection===key?'primary':'secondary'));root.append(nav);return;}
   root.replaceChildren();if(!isFlow(collection))return;
   if(collection!=='standards'&&collection!=='flow-sources'&&collection!=='flow-archive'){
    const tabs=e('nav','flow-tabs');tabs.setAttribute('aria-label','Onderdelen gegevensstromen');

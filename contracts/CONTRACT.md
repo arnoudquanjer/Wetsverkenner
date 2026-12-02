@@ -1,3 +1,6 @@
+Nieuwe analyses gebruiken [native contract 4.0](CONTRACT4.md). Dit document blijft
+de ongewijzigde betekenis van native 3.0 beschrijven. Migratie gebruikt 3.1.
+
 # Wetsverkenner JSON-bundel 3.0
 
 Bestaande analyses worden uitsluitend volgens het expliciete
@@ -124,12 +127,12 @@ reviewregistraties, geen onopgeloste claims of open issues en tekstgecontroleerd
 inhoudelijke claims. Een geregistreerde agentreview blijft een agentreview.
 Dit is een inhoudelijk beoordeelde beperkte selectie, geen 'volledige geldende wet'.
 
-Migratie is uitsluitend op opdracht en schrijft een nieuwe 3.0-bundel. Selecteer
+Migratie is uitsluitend op opdracht en schrijft een nieuwe 3.1-migratiebundel. Selecteer
 de echte geregistreerde werkstand; directe 2.x-bestanden kunnen leeg zijn.
 Inventariseer ook aanvullende registers, Markdown, bronbestanden, modellen,
 bindingshashes en vergelijkingen. Bewaar originele bestanden als bronpayloads
 met media type, herkomst en hash; breng inhoud over naar canonieke records.
 Leg iedere ID-/URI-/typeomzetting en ieder niet overgenomen onderdeel vast in
 `lineage`, assessments en issues. Claim geen verliesvrije migratie zolang er
-ontbrekende of ongecontroleerde onderdelen zijn. Er is nog geen automatische
-legacy-migrator, XML-extractor of nieuwe applicatie meegeleverd.
+ontbrekende of ongecontroleerde onderdelen zijn. De actuele beheer-, bronintake- en applicatieroutes staan bij contract 4.0;
+deze hulpmiddelen wijzigen een bestaande bundel niet automatisch.

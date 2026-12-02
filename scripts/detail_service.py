@@ -46,6 +46,9 @@ def source_refs(value):
 
 def load(reader,folder,analysis,manifest,graph,identity,kind='elements'):
     if kind not in ('elements','relations','sources'):raise ValueError('Onbekende detailsoort')
+    if manifest['schema_version'] in ('3.0','4.0'):
+        docs=json.loads((folder/'bronnen.json').read_bytes())['documents']
+        analysis={**analysis,'scope':{**analysis['scope'],'laws':[{'id':d['id'],'title':d['title'],'official_url':d['official_url'],'version_date':d['version_date'],'source_status':d['validity_status']} for d in docs]}}
     if kind=='sources':
         if manifest['schema_version']=='3.1':
             rows=list(selected_records(reader,analysis['collections']['sources'],'id',{identity}));metadata=reader.obj(analysis['metadata'])
@@ -87,6 +90,9 @@ def load(reader,folder,analysis,manifest,graph,identity,kind='elements'):
     metadata=reader.obj(analysis['metadata']) if manifest['schema_version']=='3.1' else analysis
     from model_service import catalog
     view_catalog,_=catalog(reader.root,manifest) if reader and manifest.get('schema_version')=='3.1' else ({'views':[]},None)
+    if manifest.get('schema_version')=='4.0':
+        import native_models
+        view_catalog=native_models.catalog(folder,manifest)
     model_views=[v for v in view_catalog['views'] if identity in v.get('analysis_refs',[])]
     row.pop('claims',None)
     return {'stand_id':manifest['stand_id'],'revision':manifest['revision'],'id':identity,'record':row,

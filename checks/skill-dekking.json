@@ -1,0 +1,4185 @@
+{
+  "profile": "skill-method-coverage-v1",
+  "review_date": "2026-12-02",
+  "scope": "Normatieve skillteksten, controlehandleiding en referenties/schema’s van de drie oorspronkelijke analyseskills; voorbeelden, broncode en assets niet als overgenomen automatisering beoordeeld.",
+  "review_method": "Volledige bestands-/sectie-inventaris met hashes; thematische inhoudelijke vergelijking en expliciete JSON-adaptatie. Een sectieverwijzing bewijst geen woordelijke of formele semantische gelijkwaardigheid.",
+  "originals_modified": false,
+  "analysis_data_modified": false,
+  "formal_equivalence_claim": false,
+  "sources": [
+    {
+      "source": "wetsanalyse/SKILL.md",
+      "sha256": "dd4569f520b2ac2115fb4f05c51cbab26d3f9501aa895417e58ce565bbafa35f",
+      "bytes": 62836,
+      "target": "skills/wetsanalyse-json/SKILL.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Methodekeuze en verwijzingen naar inhoudelijke profielen; bronprioriteit en contractgrenzen expliciet.",
+      "sections": [
+        {
+          "line": 6,
+          "heading": "Wetsanalyse",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 8,
+          "heading": "Skillonderhoud zonder wijzigingshistorie",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 16,
+          "heading": "ArchiMate-omzettingsprofiel — 13 november 2026",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 28,
+          "heading": "Alleen de analysenaam in de Wetsverkenner wijzigen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 32,
+          "heading": "UPL-mapping vanuit gemeentelijke bedrijfsprocessen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 36,
+          "heading": "Iedere export is zelfstandig",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 42,
+          "heading": "ArchiMate-diagramstandaard — zes viewsoorten (10 november 2026)",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 48,
+          "heading": "SDG-capabilitygroepering in ArchiMate",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 52,
+          "heading": "Organisatiegrenzen van capabilities",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 58,
+          "heading": "Overkoepelende bestuurscontext: uitsluitend directe gemeentelijke verantwoordelijkheid",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 76,
+          "heading": "Wetsoverstijgende actoren en rollen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 86,
+          "heading": "Hoofdvermogens en deelvermogens",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 90,
+          "heading": "Schone herbouw en wetsoverstijgende capabilities",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 96,
+          "heading": "Namen en typeaanduidingen behouden",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 102,
+          "heading": "Zuinig uitvoeren",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 110,
+          "heading": "Selecteer de methode",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 151,
+          "heading": "Directe capabilityrealisatie; diensten blijven behouden",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 155,
+          "heading": "Methode: requirements",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 159,
+          "heading": "Standaard: inhoudelijke verdieping en verbreding",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 165,
+          "heading": "Standaard: uitgebreidere, brongebonden beschrijvingen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 177,
+          "heading": "Beheeractie: afzonderlijke werkstand verwijderen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 181,
+          "heading": "Onderhoudsactie: versievergelijking en impact",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 191,
+          "heading": "Onderhoudsactie: workflowvisualisatie",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 197,
+          "heading": "Onderhoudsactie: inhoudelijke kwaliteitsronde",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 203,
+          "heading": "Onderhoudsactie: samenhangend verbeterprogramma",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 207,
+          "heading": "Onderhoudsactie: Obsidian-verwijzingen verrijken",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 213,
+          "heading": "Gemeentelijke lokale context naast landelijke wetgeving",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 217,
+          "heading": "Gemeenschappelijke voorbereiding",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 239,
+          "heading": "Eén samenhangende analyse",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 255,
+          "heading": "Volledigheid van gemeentelijke ArchiMate-views",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 259,
+          "heading": "Leesbare wetsverwijzingen in exports",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 263,
+          "heading": "Zichtbare ArchiMate-elementbeschrijving",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 267,
+          "heading": "Oplevering en controle",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/CONTROLE.md",
+      "sha256": "844400193ec209fca066f537b4ccb42f9c983b6a12662d17e867d5fd0c276995",
+      "bytes": 47433,
+      "target": "skills/wetsanalyse-json/references/review-en-vergelijking.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Technische en inhoudelijke beoordeling gescheiden; bron-/veld-/methode-/reviewdekking en lacunes expliciet.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Controle van de gecombineerde skill",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 3,
+          "heading": "Historische bundelingscontrole — versie 3.1",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 22,
+          "heading": "Uitbreiding producten en actorrollen — 11 oktober 2026",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 26,
+          "heading": "Producten als zelfstandige methode — versie 3.3",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 32,
+          "heading": "Standaard gebeurteniscontextviews — versie 3.4",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 38,
+          "heading": "Functionele viewnamen — versie 3.5",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 44,
+          "heading": "Standaard Product Viewpoint — versie 3.6",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 50,
+          "heading": "Functionele namen voor alle uitvoer — versie 3.7",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 56,
+          "heading": "Volledige en actuele modellenindex — versie 3.8",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 62,
+          "heading": "Rolgerichte ingangen — versie 3.9",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 68,
+          "heading": "Stakeholderpakket en gemeentelijke aandachtspunten — versie 3.10",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 74,
+          "heading": "Privacy en informatiebeveiliging — versie 3.11",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 82,
+          "heading": "Inhoudelijke stakeholderdoorwerking en gemeentelijke PO/CISO — versie 3.12",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 90,
+          "heading": "Vindbare stakeholderlocatie — versie 3.13",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 94,
+          "heading": "Generieke gemeentelijke rolnamen — versie 3.14",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 98,
+          "heading": "Generieke stakeholders expliciet in de hoofdinstructie — versie 3.15",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 102,
+          "heading": "Privacy- en beveiligingsperspectieven in ArchiMate — versie 3.16",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 110,
+          "heading": "Actueel — Output en Outcome, 12 oktober 2026",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 114,
+          "heading": "Herbruikbare gegevensstroomcontroles — 14 oktober 2026",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 130,
+          "heading": "2026-10-14 — Objectgrenstoets en attribuutmappings",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 140,
+          "heading": "2026-10-15 — AMEFF-documentatie voor alle elementtypen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 148,
+          "heading": "2026-10-15 — Bedrijfsobjectenanalyse geconsolideerd — versie 3.18",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 170,
+          "heading": "2026-10-15 — Versievergelijking en gemeentelijke impact — versie 3.19",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 184,
+          "heading": "2026-10-15 — Gegevensstromenanalyse geïntegreerd — versie 3.20",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 209,
+          "heading": "Archivering resterende gegevensstromenmap — 2026-10-15T11:37:08+0200",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 217,
+          "heading": "v3.21 — Verplichte afzonderlijke werkstanden — 2026-10-15T13:34:33+0200",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 230,
+          "heading": "Standaard afgeleide procesordening",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 238,
+          "heading": "Afzonderlijke methode Dataobjecten en gedeelde ontsluiting — 19 november 2026",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/README.md",
+      "sha256": "62ca6c68286beb9f93c2f584742f85327c692b224696e32735b16ade96e23012",
+      "bytes": 19578,
+      "target": "skills/wetsanalyse-json/references/dekking.md",
+      "disposition": "format_replaced",
+      "assessment": "Oude installatie/generators/uitvoer zijn geen runtime-afhankelijkheid van de projectskills.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Wetsanalyse — één Codex-skill",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 9,
+          "heading": "Wat je kunt aanroepen",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 30,
+          "heading": "Installatie en Obsidian",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 46,
+          "heading": "Voorbeeldopdrachten",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 165,
+          "heading": "Ondersteuning en voorbeelden",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 186,
+          "heading": "Privacy en informatiebeveiliging",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 201,
+          "heading": "Privacy en beveiliging in ArchiMate",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 217,
+          "heading": "Output en Outcome",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 221,
+          "heading": "Versievergelijking en impact",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 235,
+          "heading": "Historische en conceptanalyses gescheiden uitvoeren",
+          "disposition": "format_replaced"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/afleidingsoverwegingen.md",
+      "sha256": "64f4b36a2b7a5a60e286fe1d812d0c6aaf33ca56786c38d93047761036726158",
+      "bytes": 8805,
+      "target": "skills/wetsanalyse-json/references/domeinafleiding.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke toelatings-, identiteit-, grens- en relatietoetsen uitgewerkt.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Afleidingsoverwegingen bij ieder element",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "Inhoudelijke afweging",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 13,
+          "heading": "Leesbare type- en alternatievenafweging",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 23,
+          "heading": "Vastleggen in dezelfde records",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 45,
+          "heading": "Controle en app",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/ameff-gemeentelijke-bestuurscontext.md",
+      "sha256": "fa7d520359c2c1c7126708c1c38af7099955f0a702d565cc9f1c7b301c4c53f7",
+      "bytes": 17646,
+      "target": "skills/wetsanalyse-json/references/modellen-en-context.md",
+      "disposition": "contract_boundary",
+      "assessment": "Model- en scopecriteria uitgewerkt; native 4.0 ondersteunt zelfstandige modelrecords en omgekeerde mapping. Formele uitwisseling blijft afzonderlijk.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "AMEFF — Gemeentelijke bestuurscontext",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 5,
+          "heading": "Aanroep en scope",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 11,
+          "heading": "Exacte selectie: direct én indirect",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 19,
+          "heading": "Complete relevante context van meegenomen views",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 34,
+          "heading": "Oplevering en controles",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 49,
+          "heading": "Herbruikbare uitvoering",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 84,
+          "heading": "Meerdere bronanalyses in één export",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 88,
+          "heading": "Elementbeschrijvingen in afgeleide export",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 92,
+          "heading": "Gemeentelijke gebeurteniscontext en eisenrealisatie compleet tekenen",
+          "disposition": "contract_boundary"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/ameff-organisatie.md",
+      "sha256": "34db0ec225be280fb318381a10f89515b7977f49ab991ae906cf5d0123e1ab6b",
+      "bytes": 26090,
+      "target": "skills/wetsanalyse-json/references/modellen-en-context.md",
+      "disposition": "contract_boundary",
+      "assessment": "Model- en scopecriteria uitgewerkt; native 4.0 ondersteunt zelfstandige modelrecords en omgekeerde mapping. Formele uitwisseling blijft afzonderlijk.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "AMEFF-export: typen en onderwerpgerichte viewmappen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 9,
+          "heading": "Indeling",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 17,
+          "heading": "Eén exportfoldernaam per beoordeelde wetidentiteit",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 38,
+          "heading": "Vastlegging en herbouw",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 72,
+          "heading": "Oplevercontrole",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 79,
+          "heading": "Documentatie voor alle ArchiMate-elementen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 108,
+          "heading": "Verplichte documentatiepoort",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 120,
+          "heading": "Ontbrekende toelichting of artikelbron",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 126,
+          "heading": "Review van overige elementtypen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 138,
+          "heading": "BusinessObject-documentation uit de objectbeoordeling",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 142,
+          "heading": "Ontbrekende wettelijke toelichting",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 146,
+          "heading": "Bestaande reviewbasis en legacy-herbouw",
+          "disposition": "contract_boundary"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/ameff-overkoepelende-bestuurscontext.md",
+      "sha256": "4d94a5ec552f156b7aa756e689fce000110d80eb27625b8aaf6d312d675c1efb",
+      "bytes": 81322,
+      "target": "skills/wetsanalyse-json/references/modellen-en-context.md",
+      "disposition": "contract_boundary",
+      "assessment": "Model- en scopecriteria uitgewerkt; native 4.0 ondersteunt zelfstandige modelrecords en omgekeerde mapping. Formele uitwisseling blijft afzonderlijk.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Overkoepelende AMEFF — gemeentelijke bestuurscontext",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 9,
+          "heading": "Verplichte omzettings- en dekkingscontrole voor het overkoepelende model",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 21,
+          "heading": "Relationele contextpoort voor Meanings",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 39,
+          "heading": "Bronstandselectie: nieuwste analyserevisie per wet en peildatum",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 51,
+          "heading": "Actuele hoofdregel: uitsluitend direct gemeentelijk eigenaarschap of verantwoordelijkheid — 10 november 2026",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 55,
+          "heading": "Positief toelatingsbewijs per element en bronvariant",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 65,
+          "heading": "Gemeentelijke bijdrage binnen een proces met externe deelnemers",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 75,
+          "heading": "Export, views en controle",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 86,
+          "heading": "Actuele modelinhoud: alle architectuurelementen binnen scope — 10 november 2026",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 100,
+          "heading": "Bronselectie op één peildatum",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 112,
+          "heading": "Presentatieprofiel gemeentelijke bestuurscontext — afspraak 9 november 2026",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 124,
+          "heading": "Beperkte capabilityviews en overall procesfamilies — aanvullende afspraak 9 november 2026",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 134,
+          "heading": "Gemeentelijke selectie en views",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 140,
+          "heading": "Procesfamilies en thema’s standaard meenemen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 150,
+          "heading": "SDG-capabilitygroepering standaard meenemen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 154,
+          "heading": "Gezamenlijke AMEFF én native Archi",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 175,
+          "heading": "Samenvoegen zonder betekenisverlies",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 184,
+          "heading": "Uitvoer en controle",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 192,
+          "heading": "Herhaalbare uitvoering",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 217,
+          "heading": "Elementbeschrijvingen in afgeleide export",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 221,
+          "heading": "Geïntegreerde herbouwcontrole",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 232,
+          "heading": "Capability-eigenaarschap vóór ketenrelevantie",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 236,
+          "heading": "Afzonderlijke kennismodelview — afspraak 9 november 2026",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 245,
+          "heading": "Wetsoverstijgende actoren en rollen ontdubbelen — 10 november 2026",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 257,
+          "heading": "Purpose, uniforme exportdatum en wetsprincipes — 10 november 2026",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 266,
+          "heading": "Leesbare bronartikelen en uitgeschreven wetsnamen — 10 november 2026",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 275,
+          "heading": "Identieke korte en uitgebreide beschrijving",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 280,
+          "heading": "Handelingen in de gemeentelijke export",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 291,
+          "heading": "Strakke diagramopmaak bij herbouw",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 298,
+          "heading": "Motivatie, bedrijfsobjecten en kennismodel binnen gemeentelijke scope — 10 november 2026",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 304,
+          "heading": "Rollen aan bedrijfsprocessen koppelen en zichtbaar maken — 11 november 2026",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 321,
+          "heading": "Procescontext van gemeentelijke bedrijfsobjecten — 11 november 2026",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 333,
+          "heading": "Constraintcontext na gemeentelijke selectie — 11 november 2026",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 349,
+          "heading": "Eén relatiedrager per bron–type–doel — 11 november 2026",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 362,
+          "heading": "Afzonderlijk verklarend metamodel en opruimbare exports — 11 november 2026",
+          "disposition": "contract_boundary"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/archimate-omzettingsprofiel.md",
+      "sha256": "a33bd0d394945eaa7f1b93910aa49d5634d5ac47557e204b314c2a40c4fc4f57",
+      "bytes": 20462,
+      "target": "skills/wetsanalyse-json/references/modellen-en-context.md",
+      "disposition": "contract_boundary",
+      "assessment": "Model- en scopecriteria uitgewerkt; native 4.0 ondersteunt zelfstandige modelrecords en omgekeerde mapping. Formele uitwisseling blijft afzonderlijk.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Analyse-elementen naar ArchiMate — omzettingsprofiel 13 november 2026",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 5,
+          "heading": "Voorrang en reikwijdte",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 11,
+          "heading": "Verplichte begrippeninvoer en dekkingspoort",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 27,
+          "heading": "Namen van de exportbestanden en het model",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 40,
+          "heading": "Elementtypen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 65,
+          "heading": "Afzonderlijke elementproperties",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 83,
+          "heading": "Elementfolders naar analyse-type",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 93,
+          "heading": "Relaties en richting",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 109,
+          "heading": "Controle bij een volgende export",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 113,
+          "heading": "Aanleidingskaarten — aanvullende groepering",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 117,
+          "heading": "Canonieke dataobjecten (contract 2.2)",
+          "disposition": "contract_boundary"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/archimate-schone-herbouw.md",
+      "sha256": "9a1068c0a5119daaaa9bb0a56e17d1ee6a29d2bfa46f2a0f30212d8ceaeac74c",
+      "bytes": 4625,
+      "target": "skills/wetsanalyse-json/references/modellen-en-context.md",
+      "disposition": "contract_boundary",
+      "assessment": "Model- en scopecriteria uitgewerkt; native 4.0 ondersteunt zelfstandige modelrecords en omgekeerde mapping. Formele uitwisseling blijft afzonderlijk.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Schone, wetsoverstijgende ArchiMate-herbouw",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 5,
+          "heading": "Eén gedeeld object, met afzonderlijke wettelijke bronvarianten",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 13,
+          "heading": "Nieuwe diagrammen en controles",
+          "disposition": "contract_boundary"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/archimate.md",
+      "sha256": "95bf1c0f79b51c0fc652b0e6ea34e25a36c9ccdfce84628baca2f37dac1d5c0f",
+      "bytes": 19684,
+      "target": "skills/wetsanalyse-json/references/modellen-en-context.md",
+      "disposition": "contract_boundary",
+      "assessment": "Model- en scopecriteria uitgewerkt; native 4.0 ondersteunt zelfstandige modelrecords en omgekeerde mapping. Formele uitwisseling blijft afzonderlijk.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "ArchiMate: semantiek, mapping en export",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 11,
+          "heading": "Mapping",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 48,
+          "heading": "Standaard architectuurverrijking",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 52,
+          "heading": "Standaard motivatie en eisenrealisatie",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 56,
+          "heading": "Vijf motivatieperspectieven",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 60,
+          "heading": "Standaard gebeurteniscontext",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 64,
+          "heading": "Leesbare SVG’s en verbindingen",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 68,
+          "heading": "Modellenindex actueel en volledig houden",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 79,
+          "heading": "Opslaglocatie en standaard procesgroepering",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 83,
+          "heading": "Bestanden",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 99,
+          "heading": "Functionele namen van viewnotities",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 111,
+          "heading": "Controle",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 121,
+          "heading": "Producten en resultaatperspectief",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 127,
+          "heading": "AMEFF van de gemeentelijke bestuurscontext",
+          "disposition": "contract_boundary"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/architectuurverrijking.md",
+      "sha256": "4f5fbfff653a95b858a08bcc373b8fb246c752243be13616ecff30dbbfe8fe77",
+      "bytes": 8634,
+      "target": "skills/wetsanalyse-json/references/modellen-en-context.md",
+      "disposition": "contract_boundary",
+      "assessment": "Model- en scopecriteria uitgewerkt; native 4.0 ondersteunt zelfstandige modelrecords en omgekeerde mapping. Formele uitwisseling blijft afzonderlijk.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Architectuurverrijking uit bestaande analyse",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 5,
+          "heading": "Selectie vóór generatie",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 11,
+          "heading": "1. Normen, eisen en beperkingen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 23,
+          "heading": "2. Informatie en documentvormen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 34,
+          "heading": "3. Geselecteerde deelprocessen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 44,
+          "heading": "Motivatie en eisen als standaardperspectief",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 48,
+          "heading": "Oplevering, behoud en controle",
+          "disposition": "contract_boundary"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/bedrijfsobjecten-samenhang.md",
+      "sha256": "7b56bcc612f89425b75ca761381c4f6fd671df83a0e14af787d0a71307c0de76",
+      "bytes": 7778,
+      "target": "skills/wetsanalyse-json/references/domeinafleiding.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke toelatings-, identiteit-, grens- en relatietoetsen uitgewerkt.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Bedrijfsobjecten en hun directe/indirecte samenhang",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "Scope en betekenis",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 15,
+          "heading": "Oplevering",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 26,
+          "heading": "Herhaalbare uitvoering",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 40,
+          "heading": "Acceptatie",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 47,
+          "heading": "Voorbeeld",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/begrip-elementkoppelingen.md",
+      "sha256": "5fe5daabe35821b8ea61664ef4c26b5bcf17f4603341b7e2ba3b633274ae0d19",
+      "bytes": 6163,
+      "target": "skills/wetsanalyse-json/references/informatie-en-begrippen.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke selectie, gegevensgrenzen, betekenis, bron-/releasebinding en bewijs behouden in één JSON-registratie.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Betekenislinks tussen begrippen en analyse-/modelelementen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "ArchiMate-projectie is geen begripsidentiteit",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 9,
+          "heading": "Eén registratie, beide leesrichtingen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 22,
+          "heading": "Verbandstypen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 34,
+          "heading": "Beoordeling en dekking",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 40,
+          "heading": "Alleen-lezen appinvoer en controles",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/bpmn.md",
+      "sha256": "7bf9f1cf5f95ea30e778428fb832a668ff9b50a51df88a53a045288842ac3d72",
+      "bytes": 22938,
+      "target": "skills/wetsanalyse-json/references/modellen-en-context.md",
+      "disposition": "contract_boundary",
+      "assessment": "Model- en scopecriteria uitgewerkt; native 4.0 ondersteunt zelfstandige modelrecords en omgekeerde mapping. Formele uitwisseling blijft afzonderlijk.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "BPMN 2.0.2: gedrag, mapping en export",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 9,
+          "heading": "Gedrag en scope",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 21,
+          "heading": "Rolgerichte deelnemersweergave",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 33,
+          "heading": "Brongebonden routes, geen generieke ad-hocvervanging",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 44,
+          "heading": "Leesbare diagrammen zonder onderste legenda",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 54,
+          "heading": "Compacte opmaak, kleuren en elementdetails",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 66,
+          "heading": "Verbindingsidentiteit voor detailschermen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 72,
+          "heading": "Zichtbare verbindingen in previews",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 80,
+          "heading": "Termijnen en juridische procesvolgorde",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 84,
+          "heading": "Gesloten mapping",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 100,
+          "heading": "XML en oplevering",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 108,
+          "heading": "Gegevensstromenanalyse als aanvullende invoer",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 112,
+          "heading": "Gedeelde BPMN-voorvertoning en deelviews",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 118,
+          "heading": "Modelannotaties zijn onderdeel van de spatiëringscontrole",
+          "disposition": "contract_boundary"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/brongebonden-beschrijvingen.md",
+      "sha256": "12a5e0707ceff658106c6c6ee810536f394872833d7a9367b548a452ec22bf06",
+      "bytes": 21030,
+      "target": "skills/wetsanalyse-json/references/domeinafleiding.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke toelatings-, identiteit-, grens- en relatietoetsen uitgewerkt.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Uitgebreide, brongebonden elementbeschrijvingen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "Doel en grens",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 19,
+          "heading": "Ontwerpkeuzes inhoudelijk toelichten",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 33,
+          "heading": "Bewijs en opslag voor ontwerpcontext",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 44,
+          "heading": "Inhoudelijke acceptatie voor ontwerpkeuzes",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 48,
+          "heading": "Verdieping per elementsoort",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 69,
+          "heading": "Vastlegging en weergave",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 92,
+          "heading": "Werkwijze en acceptatie",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 103,
+          "heading": "Fictieve grensgevallen voor review",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 111,
+          "heading": "Fictieve ontwerpkeuze als toetsgeval",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/capability-hierarchie.md",
+      "sha256": "3a98f4154d02b0b716b6c17ae4701bea90aea563f1a2be62b8b426e1c84f911b",
+      "bytes": 3895,
+      "target": "skills/wetsanalyse-json/references/domeinafleiding.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke toelatings-, identiteit-, grens- en relatietoetsen uitgewerkt.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Hoofdvermogens en deelvermogens",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 10,
+          "heading": "Register en controles",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 16,
+          "heading": "ArchiMate",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/conventies.md",
+      "sha256": "49113ba72da3cdce7e2d578faa9592d553397e8e2b1458e165bb7355facc0754",
+      "bytes": 23195,
+      "target": "skills/wetsanalyse-json/references/domeinafleiding.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke toelatings-, identiteit-, grens- en relatietoetsen uitgewerkt.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Conventies voor wetsanalyse — analysecontract 2.2 (2.0/2.1 leesbaar)",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 7,
+          "heading": "1. Afbakening en bronnen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 21,
+          "heading": "Diepgang en bredere context",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 25,
+          "heading": "2. Bewijs per uitspraak",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 43,
+          "heading": "3. Canoniek analysebestand",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 62,
+          "heading": "Aanvullend gegevensstromenregister",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 66,
+          "heading": "Aanvullend begrippenregister",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 70,
+          "heading": "4. Relaties en richting",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 98,
+          "heading": "5. IDs, samenvoegen en behoud van wijzigingen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 106,
+          "heading": "6. Obsidian",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 108,
+          "heading": "Vaste mapstructuur voor deze Vault",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 134,
+          "heading": "7. Controle",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 151,
+          "heading": "Dataobjecten — expliciete contractuitbreiding 2.2",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/diensten-en-functies.md",
+      "sha256": "2c4b57cb2d21e06f3d1f3cb8f24b319a13d7d5cb307dba9799c302e181a4aac5",
+      "bytes": 11800,
+      "target": "skills/wetsanalyse-json/references/domeinafleiding.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke toelatings-, identiteit-, grens- en relatietoetsen uitgewerkt.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Diensten, afnemersgerichtheid en bedrijfsfuncties",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "Twee onafhankelijke vragen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 17,
+          "heading": "Beoordeling van bestaande records",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 39,
+          "heading": "Functiegrenstoets: eigen functioneel perspectief",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 52,
+          "heading": "Bestaande functies beoordelen of laten vervallen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 58,
+          "heading": "Vertaling naar ArchiMate",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 66,
+          "heading": "Oplevering en controles",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/functionele-namen.md",
+      "sha256": "00e4cdfe979853f344bc0fd921332d168d83bfab92c9d854627dc208a9ce8256",
+      "bytes": 4379,
+      "target": "skills/wetsanalyse-json/references/domeinafleiding.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke toelatings-, identiteit-, grens- en relatietoetsen uitgewerkt.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Functionele namen in alle uitvoer",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "Naambron en behoud",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 12,
+          "heading": "Bestandsnamen en links",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 20,
+          "heading": "Diagrammen en acceptatie",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/gegevensstromen/bronpassagecontrole.md",
+      "sha256": "3385983af16a347915af30100489b3475aa83ca387b4b6f73da6876bcb76dd55",
+      "bytes": 4624,
+      "target": "skills/wetsanalyse-json/references/informatie-en-begrippen.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke selectie, gegevensgrenzen, betekenis, bron-/releasebinding en bewijs behouden in één JSON-registratie.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Volledige lokale bronpassages controleren",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "Uitvoering",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 21,
+          "heading": "Selectie en vergelijking",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 31,
+          "heading": "Status en vervolg",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/gegevensstromen/bronverwijzingen.md",
+      "sha256": "9a1c5e9284cb33fc1775695da58953979af9e8c6420c6928ab335479e704b0e4",
+      "bytes": 3088,
+      "target": "skills/wetsanalyse-json/references/informatie-en-begrippen.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke selectie, gegevensgrenzen, betekenis, bron-/releasebinding en bewijs behouden in één JSON-registratie.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Bronverwijzingen volgens de wetsanalyse",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 11,
+          "heading": "Behoud en controle",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/gegevensstromen/invoercontract.md",
+      "sha256": "ebb657d7fb1d1e16f2049e157758bb449052e48a947beac8686de21a6912ff0d",
+      "bytes": 8191,
+      "target": "skills/wetsanalyse-json/references/informatie-en-begrippen.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke selectie, gegevensgrenzen, betekenis, bron-/releasebinding en bewijs behouden in één JSON-registratie.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Gedeeld gegevensstromen-invoercontract",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "Contract en behoud",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 13,
+          "heading": "Verplichte opleverpoort",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 28,
+          "heading": "Regressies bij contractonderhoud",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 34,
+          "heading": "Expliciete dataobjectkoppelingen bij contract 2.2",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 40,
+          "heading": "Expliciete modelrevisiebinding bij uitsluitend toegevoegde dataobjectkoppelingen",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/gegevensstromen/uitvoerschema.md",
+      "sha256": "61570ba57dcb26548705569fa187ba04b315a7b2eb398b6439487803c2be1f38",
+      "bytes": 7013,
+      "target": "skills/wetsanalyse-json/references/informatie-en-begrippen.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke selectie, gegevensgrenzen, betekenis, bron-/releasebinding en bewijs behouden in één JSON-registratie.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Uitvoerschema en controle voor gegevensstromen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 7,
+          "heading": "Scope en bronnen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 11,
+          "heading": "Gegevenssoortencatalogus",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 25,
+          "heading": "Gegevensstromenmatrix",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 49,
+          "heading": "Onzekerhedenoverzicht",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 53,
+          "heading": "Relatietabel naar bestaande modellen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 66,
+          "heading": "Uitwisselstandaarden als aanvullende uitwerking",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 70,
+          "heading": "Oplevercontrole",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/gegevensstromen-archimate.md",
+      "sha256": "5f6e0e93bed72497a2e994125621b0755e36691a51b5f91d094619dc4f70d37b",
+      "bytes": 14681,
+      "target": "skills/wetsanalyse-json/references/modellen-en-context.md",
+      "disposition": "contract_boundary",
+      "assessment": "Model- en scopecriteria uitgewerkt; native 4.0 ondersteunt zelfstandige modelrecords en omgekeerde mapping. Formele uitwisseling blijft afzonderlijk.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Gegevensstromen vertalen naar ArchiMate",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 5,
+          "heading": "Standaarden en technische berichten",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 9,
+          "heading": "Semantische keuzes",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 33,
+          "heading": "Gesloten referenties en behoud",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 47,
+          "heading": "Viewpoints en views",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 59,
+          "heading": "Herhaalbare compiler voor beoordeelde plannen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 90,
+          "heading": "Acceptatie",
+          "disposition": "contract_boundary"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/gegevensstromen-bpmn.md",
+      "sha256": "6ab7b4e4c46e54ef7203809efa6dd9b8dfd7d31407714589e122c8c66a3ea9ce",
+      "bytes": 8808,
+      "target": "skills/wetsanalyse-json/references/modellen-en-context.md",
+      "disposition": "contract_boundary",
+      "assessment": "Model- en scopecriteria uitgewerkt; native 4.0 ondersteunt zelfstandige modelrecords en omgekeerde mapping. Formele uitwisseling blijft afzonderlijk.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Gegevensstromen vertalen naar BPMN",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 5,
+          "heading": "Selectie en betekenis",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 18,
+          "heading": "Herleidbaarheid en behoud",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 26,
+          "heading": "Beoordeeld plan en helper",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 46,
+          "heading": "Controle en publicatie",
+          "disposition": "contract_boundary"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/inhoudelijke-oplevercontrole.md",
+      "sha256": "b91f6b869bfcca77f72b9d09be3c1fa5380b88625fa2937b472fffb47c7868e5",
+      "bytes": 6873,
+      "target": "skills/wetsanalyse-json/references/review-en-vergelijking.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Reviewvragen en toepasselijke verdieping naar canonieke assessments/claims vertaald; geen gelijkstelling aan oude helperuitvoering.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Inhoudelijke oplevercontrole",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "Opdracht en resultaat bij elkaar houden",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 18,
+          "heading": "Inhoudelijke deelresultaten die niet mogen verdwijnen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 39,
+          "heading": "Bij expliciet gevraagde know–flow-verdieping",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 43,
+          "heading": "Voltooiing eerlijk rapporteren",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/kennismodel.md",
+      "sha256": "4009ad160902e7f322e89a2b667a808b7c8cd0ca05876e57f7104a978a7bf87c",
+      "bytes": 6209,
+      "target": "skills/wetsanalyse-json/references/modellen-en-context.md",
+      "disposition": "contract_boundary",
+      "assessment": "Model- en scopecriteria uitgewerkt; native 4.0 ondersteunt zelfstandige modelrecords en omgekeerde mapping. Formele uitwisseling blijft afzonderlijk.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Kennismodel — één overzicht van daadwerkelijk gebruikte typen en relaties",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 11,
+          "heading": "Bron en betekenis",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 19,
+          "heading": "Oplevering en layout",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 25,
+          "heading": "Helper",
+          "disposition": "contract_boundary"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/know-flow.md",
+      "sha256": "5bcca8751d3aa7d3921327ee5cda2093725e3d431851f6ffa13c85f63882aaf6",
+      "bytes": 21127,
+      "target": "skills/wetsanalyse-json/references/modellen-en-context.md",
+      "disposition": "contract_boundary",
+      "assessment": "Model- en scopecriteria uitgewerkt; native 4.0 ondersteunt zelfstandige modelrecords en omgekeerde mapping. Formele uitwisseling blijft afzonderlijk.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Know–flow: verdieping van de procesanalyse",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 5,
+          "heading": "Kies de gevraagde ingang en het abstractieniveau",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 13,
+          "heading": "Abstractieniveau en betekenis",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 23,
+          "heading": "Afleiding op de gekozen analyse",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 34,
+          "heading": "Twee samenhangende leeslagen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 38,
+          "heading": "Opslag in analyse.json; geen losse leeslaagbestanden",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 53,
+          "heading": "Expliciet geautoriseerd onderwerpgericht leesmodel — profiel 1.0",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 63,
+          "heading": "Inhoudelijke afleiding van aanleidinggerichte clusters",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 74,
+          "heading": "Eventgerichte clusters — optionele uitbreiding van profiel 1.0",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 86,
+          "heading": "Twee projecties voor de lezer",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 96,
+          "heading": "Opleverpoort en grens met Wetsverkenner",
+          "disposition": "contract_boundary"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/kwaliteitsronde.md",
+      "sha256": "65ea86bb7ce2870e329e6f5a214e99e073971ecadea342a80a4780191904d9f9",
+      "bytes": 9112,
+      "target": "skills/wetsanalyse-json/references/review-en-vergelijking.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Reviewvragen en toepasselijke verdieping naar canonieke assessments/claims vertaald; geen gelijkstelling aan oude helperuitvoering.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Relatiehistorie, normstructuur en dekkingsbeoordeling",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "1. Tegenstrijdige en vervangen relaties",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 13,
+          "heading": "2. Uniforme normstructuur",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 26,
+          "heading": "Consistente normafbakening tussen analyses en peildata",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 39,
+          "heading": "3. Precieze artikeldekking",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 51,
+          "heading": "Verdieping en kwaliteitsprofiel",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 55,
+          "heading": "Controle",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/methoden/archimate.md",
+      "sha256": "1158c97c101a1599342239d234e6bafdf06153fbab70ffb978be314077201407",
+      "bytes": 51159,
+      "target": "skills/wetsanalyse-json/references/modellen-en-context.md",
+      "disposition": "contract_boundary",
+      "assessment": "Model- en scopecriteria uitgewerkt; native 4.0 ondersteunt zelfstandige modelrecords en omgekeerde mapping. Formele uitwisseling blijft afzonderlijk.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Methode: Geïntegreerde ArchiMate-views",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 11,
+          "heading": "Standaard diagramselectie — afspraak 8 november 2026",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 58,
+          "heading": "Namen en typen niet stilzwijgend veranderen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 62,
+          "heading": "Vaste opslaglocatie voor modellen en exports",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 68,
+          "heading": "Procesgroepering standaard in ArchiMate-export",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 81,
+          "heading": "Expliciete canonieke modelidentiteit",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 87,
+          "heading": "Bedrijfsobjecten en hun verbindingen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 91,
+          "heading": "Werkwijze",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 100,
+          "heading": "Rolgerichte selectie voor diagrammen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 112,
+          "heading": "Standaard uitvoeringscontext van bedrijfsprocessen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 119,
+          "heading": "Inhoud en relaties",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 131,
+          "heading": "Leesindeling, geen generiek raster",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 139,
+          "heading": "Oplevercontrole",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 146,
+          "heading": "Standaard: gebeurtenissen in architectuurcontext",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 152,
+          "heading": "Opbouw en betekenis",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 162,
+          "heading": "Bestanden en navigatie",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 168,
+          "heading": "Controle",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 176,
+          "heading": "Standaard: Product Viewpoint met productenoverzicht",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 180,
+          "heading": "Indeling en semantiek",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 188,
+          "heading": "Oplevering en controle",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 194,
+          "heading": "Domeinuitwerking",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 196,
+          "heading": "Eigenschappen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 208,
+          "heading": "Uitgewerkt denkvoorbeeld",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 212,
+          "heading": "Obsidian-weergave",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 218,
+          "heading": "Inhoudelijke acceptatiecriteria",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 228,
+          "heading": "Dienstresultaten, producten en actoren",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 232,
+          "heading": "AMEFF van de gemeentelijke bestuurscontext",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 236,
+          "heading": "Overkoepelende gemeentelijke AMEFF",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 240,
+          "heading": "Verplichte zichtbare elementdocumentatie",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 244,
+          "heading": "Zichtbare beperkingen in eisenrealisatie",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 249,
+          "heading": "Gemeentelijke capabilities versus ketencontext",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 254,
+          "heading": "Zes viewsoorten voor afzonderlijke wetsanalyses — 10 november 2026",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 267,
+          "heading": "Aanleidingskaarten als gebeurtenisgroeperingen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 271,
+          "heading": "Afbakening vóór omzetting",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 279,
+          "heading": "Modelvertaling en folder",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 287,
+          "heading": "Opleverpoort bij daadwerkelijke export",
+          "disposition": "contract_boundary"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/methoden/begrippen.md",
+      "sha256": "344a1b3c3111ae06e21bda9c134230c7e535dfe3e65b7d6db7114308a1c3d0e1",
+      "bytes": 21895,
+      "target": "skills/wetsanalyse-json/references/informatie-en-begrippen.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke selectie, gegevensgrenzen, betekenis, bron-/releasebinding en bewijs behouden in één JSON-registratie.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Methode: Begrippen volgens NL-SBB",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "Standaard en opdrachtprofiel",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 17,
+          "heading": "Selectie en betekenisafbakening",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 27,
+          "heading": "Begrijpelijkheid zonder verlies van rechtsscope",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 35,
+          "heading": "Begrippenkader en URI-beleid",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 43,
+          "heading": "Relaties en koppeling aan de analyse",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 51,
+          "heading": "Begrippen zijn onderdeel van de analyse en haar export",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 59,
+          "heading": "Vastlegging en oplevering",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 71,
+          "heading": "Generiek bronprofiel — register 1.1",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 95,
+          "heading": "Uitvoeren en controles",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 118,
+          "heading": "Voorbeeldprompts",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 138,
+          "heading": "Beoordeelde koppelingen naar elementen",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/methoden/bpmn.md",
+      "sha256": "dfb999e4cc2cac5f05d6653d065bb050a963efc63fd88794c54a3815eb996f9d",
+      "bytes": 10042,
+      "target": "skills/wetsanalyse-json/references/modellen-en-context.md",
+      "disposition": "contract_boundary",
+      "assessment": "Model- en scopecriteria uitgewerkt; native 4.0 ondersteunt zelfstandige modelrecords en omgekeerde mapping. Formele uitwisseling blijft afzonderlijk.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Methode: Bedrijfsprocessen in BPMN",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 13,
+          "heading": "Wettelijke chronologie zichtbaar maken",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 17,
+          "heading": "Routes en presentatie",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 27,
+          "heading": "Werkwijze",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 37,
+          "heading": "Procesdekking: ieder proces verantwoorden",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 52,
+          "heading": "Domeinuitwerking",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 54,
+          "heading": "Eigenschappen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 66,
+          "heading": "Uitgewerkt denkvoorbeeld",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 70,
+          "heading": "Obsidian-weergave",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 74,
+          "heading": "Inhoudelijke acceptatiecriteria",
+          "disposition": "contract_boundary"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/methoden/capabilities.md",
+      "sha256": "0f48851ce71f50d2d7eddb5a08be0834a39c2909d40f70036bc6b4c52ee929c6",
+      "bytes": 14870,
+      "target": "skills/wetsanalyse-json/references/domeinafleiding.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke toelatings-, identiteit-, grens- en relatietoetsen uitgewerkt.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Methode: Capabilities",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 7,
+          "heading": "Werkwijze",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 18,
+          "heading": "Bestaande analyses inhoudelijk verfijnen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 30,
+          "heading": "Actuele beoordeling naast oorspronkelijke afleiding",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 36,
+          "heading": "Domeinuitwerking",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 38,
+          "heading": "Eigenschappen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 50,
+          "heading": "Uitgewerkt denkvoorbeeld",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 60,
+          "heading": "Obsidian-weergave",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 64,
+          "heading": "Inhoudelijke acceptatiecriteria",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 74,
+          "heading": "Gemeentelijke scope en externe ketenpartners",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/methoden/capability-map.md",
+      "sha256": "6dcb58ff5602b35f009298ee7565a5fd3a8b04ab04179bde3b3e9c7d810a9e49",
+      "bytes": 4841,
+      "target": "skills/wetsanalyse-json/references/modellen-en-context.md",
+      "disposition": "contract_boundary",
+      "assessment": "Model- en scopecriteria uitgewerkt; native 4.0 ondersteunt zelfstandige modelrecords en omgekeerde mapping. Formele uitwisseling blijft afzonderlijk.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Methode: Capability map in ArchiMate",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 9,
+          "heading": "Werkwijze",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 17,
+          "heading": "Domeinuitwerking",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 19,
+          "heading": "Eigenschappen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 31,
+          "heading": "Uitgewerkt denkvoorbeeld",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 35,
+          "heading": "Obsidian-weergave",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 39,
+          "heading": "Inhoudelijke acceptatiecriteria",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 49,
+          "heading": "Hoofd- en deelvermogens",
+          "disposition": "contract_boundary"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/methoden/capability-procesrelaties.md",
+      "sha256": "567c5d281c39de499757807710a2396e4bc8c3166af448063038c9b3b306eedc",
+      "bytes": 456,
+      "target": "skills/wetsanalyse-json/references/domeinafleiding.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke toelatings-, identiteit-, grens- en relatietoetsen uitgewerkt.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Vervallen methode: directe capability-procesrelaties",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/methoden/capability-service-procesrelaties.md",
+      "sha256": "f03475fe4d0971fbc58a5bbee21565a9d1d219233ca0688e13a1faf12dfbfdb7",
+      "bytes": 5730,
+      "target": "skills/wetsanalyse-json/references/domeinafleiding.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke toelatings-, identiteit-, grens- en relatietoetsen uitgewerkt.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Methode: capabilities, processen, diensten en resultaten verbinden",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "Onafhankelijke relaties",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 18,
+          "heading": "Brongebonden beoordeling",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 27,
+          "heading": "ArchiMate en uitvoer",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 35,
+          "heading": "Controle",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/methoden/dataobjecten.md",
+      "sha256": "147288d984c2438f82b26f016b35a8d967d2a9eea2125fd6f7062bf81c987d3f",
+      "bytes": 10174,
+      "target": "skills/wetsanalyse-json/references/informatie-en-begrippen.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke selectie, gegevensgrenzen, betekenis, bron-/releasebinding en bewijs behouden in één JSON-registratie.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Methode Dataobjecten",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "Selectie en grenzen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 11,
+          "heading": "Werkwijze",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 21,
+          "heading": "Relaties en leesroutes",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 37,
+          "heading": "Canonieke opslag en compatibiliteit",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 47,
+          "heading": "Oplevering en controle",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/methoden/diensten.md",
+      "sha256": "94feaf650e5e2cecbe7181b037dad18b02037aa686816df87cfff46b32cb3851",
+      "bytes": 5626,
+      "target": "skills/wetsanalyse-json/references/domeinafleiding.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke toelatings-, identiteit-, grens- en relatietoetsen uitgewerkt.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Methode: Bedrijfsdiensten",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 7,
+          "heading": "Werkwijze",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 17,
+          "heading": "Domeinuitwerking",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 19,
+          "heading": "Eigenschappen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 33,
+          "heading": "Uitgewerkt denkvoorbeeld",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 37,
+          "heading": "Obsidian-weergave",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 41,
+          "heading": "Inhoudelijke acceptatiecriteria",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 51,
+          "heading": "Dienstresultaten, producten en actoren",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 55,
+          "heading": "Zelfstandige relaties naast capabilityrealisatie",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/methoden/events.md",
+      "sha256": "a285be91af4275caecb5a3fefbab37a71efc02947f84ecd7e5809f891b82346a",
+      "bytes": 5044,
+      "target": "skills/wetsanalyse-json/references/domeinafleiding.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke toelatings-, identiteit-, grens- en relatietoetsen uitgewerkt.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Methode: Business-events",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 7,
+          "heading": "Werkwijze",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 16,
+          "heading": "Eventgerichte Know–Flow-clusters",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 20,
+          "heading": "Domeinuitwerking",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 22,
+          "heading": "Eigenschappen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 34,
+          "heading": "Uitgewerkt denkvoorbeeld",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 38,
+          "heading": "Obsidian-weergave",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 42,
+          "heading": "Inhoudelijke acceptatiecriteria",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 52,
+          "heading": "Aansluiting op ArchiMate",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/methoden/gegevensstromen.md",
+      "sha256": "5031dcb35bcc717c42510b35612c96fc4e5c005ed472e2975d5c663ba78b1a26",
+      "bytes": 16920,
+      "target": "skills/wetsanalyse-json/references/informatie-en-begrippen.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke selectie, gegevensgrenzen, betekenis, bron-/releasebinding en bewijs behouden in één JSON-registratie.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Methode gegevensstromen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 13,
+          "heading": "Uitwisselstandaarden en berichten",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 17,
+          "heading": "Bronnen en bestaande modellen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 23,
+          "heading": "Analyse van gegevenssoorten",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 33,
+          "heading": "Analyse van gegevensstromen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 47,
+          "heading": "Verdiept gegevensgebruik",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 51,
+          "heading": "Bewijs en onzekerheden",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 59,
+          "heading": "Relateren aan uitgewerkte modellen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 76,
+          "heading": "Opleveren en actualiseren",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 88,
+          "heading": "Aansluiting op modellen en verkenner",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/methoden/objecten.md",
+      "sha256": "696ce1cef926ec131b6942b5cebb99f0221263b7733f1ddcce5f1e859de075a2",
+      "bytes": 27339,
+      "target": "skills/wetsanalyse-json/references/domeinafleiding.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke toelatings-, identiteit-, grens- en relatietoetsen uitgewerkt.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Methode: Bedrijfsobjecten en regels",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 9,
+          "heading": "Werkwijze",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 22,
+          "heading": "Bedrijfsregels afzonderlijk afleiden en verantwoorden",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 32,
+          "heading": "Domeinuitwerking",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 34,
+          "heading": "Objectgrenstoets",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 38,
+          "heading": "Vijf gezichtspunten bij de objectkeuze",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 66,
+          "heading": "Persoonsidentiteit, wettelijke categorie en relatie",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 76,
+          "heading": "Organisatie, kwalificatie, verlening en bewijsdocument",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 86,
+          "heading": "Herclassificatie in een bestaande analyse",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 92,
+          "heading": "Eigenschappen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 106,
+          "heading": "Uitgewerkt denkvoorbeeld",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 116,
+          "heading": "Obsidian-weergave",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 133,
+          "heading": "Inhoudelijke acceptatiecriteria",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 146,
+          "heading": "Dienstresultaten, producten en actoren",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/methoden/processen.md",
+      "sha256": "f5ef10ffd843dd96b627d440a623aad2cf669ec76b93a4f32eb651959480eb25",
+      "bytes": 13277,
+      "target": "skills/wetsanalyse-json/references/domeinafleiding.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke toelatings-, identiteit-, grens- en relatietoetsen uitgewerkt.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Methode: Bedrijfsprocessen en activiteiten",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 7,
+          "heading": "Werkwijze",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 17,
+          "heading": "Gerichte verdieping: know en flow",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 21,
+          "heading": "Standaard afgeleide ordeningslaag",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 29,
+          "heading": "Regellogica, tijd en overdrachten",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 35,
+          "heading": "Onderbouwde afleiding bij ontworpen processen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 48,
+          "heading": "Opslag op het juiste niveau",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 55,
+          "heading": "Volledigheidscontrole",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 67,
+          "heading": "Domeinuitwerking",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 69,
+          "heading": "Eigenschappen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 81,
+          "heading": "Uitgewerkt denkvoorbeeld",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 90,
+          "heading": "Obsidian-weergave",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 94,
+          "heading": "Inhoudelijke acceptatiecriteria",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/methoden/producten.md",
+      "sha256": "99f4e18dc5949ca10ab4717184d0f92882789af96d31edf42aa361f2756483a3",
+      "bytes": 4765,
+      "target": "skills/wetsanalyse-json/references/domeinafleiding.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke toelatings-, identiteit-, grens- en relatietoetsen uitgewerkt.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Methode: Producten",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "Doel en invoer",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 11,
+          "heading": "Werkwijze en begrenzing",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 19,
+          "heading": "Uitvoer",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 30,
+          "heading": "Aanroepen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 49,
+          "heading": "Acceptatiecriteria",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/methoden/requirements.md",
+      "sha256": "43f871895cb288a33ae0141f5a0c269abfea07e0278910f8c3ec7e4c1d3c02b2",
+      "bytes": 10043,
+      "target": "skills/wetsanalyse-json/references/domeinafleiding.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke toelatings-, identiteit-, grens- en relatietoetsen uitgewerkt.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Methode: Requirements uit wetsteksten",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "Vier toelatingscriteria",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 25,
+          "heading": "Brongebonden afleiding",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 34,
+          "heading": "Vastlegging zonder contractwijziging",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 42,
+          "heading": "ArchiMate-relaties bij gevraagde modeluitvoer",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 52,
+          "heading": "Oplevering en controle",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/methoden/rollen.md",
+      "sha256": "6d09ae0864938e86b2bed6b3ee709ab726ddd6bd1920c5a7056f8ac56335c21e",
+      "bytes": 19757,
+      "target": "skills/wetsanalyse-json/references/domeinafleiding.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke toelatings-, identiteit-, grens- en relatietoetsen uitgewerkt.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Methode: Bedrijfsrollen en actoren",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 7,
+          "heading": "Werkwijze",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 20,
+          "heading": "Identiteits- en hoedanigheidstoets bij personen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 34,
+          "heading": "Vastlegging en controle",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 42,
+          "heading": "Automatische actor–rolkoppeling",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 46,
+          "heading": "Kandidaten vinden en inhoudelijk toelaten",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 57,
+          "heading": "Canonieke vastlegging en herhaalbaarheid",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 65,
+          "heading": "Doorwerking en controle bij uitvoering",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 72,
+          "heading": "Domeinuitwerking",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 74,
+          "heading": "Eigenschappen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 86,
+          "heading": "Uitgewerkt denkvoorbeeld",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 90,
+          "heading": "Obsidian-weergave",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 94,
+          "heading": "Inhoudelijke acceptatiecriteria",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 104,
+          "heading": "Dienstresultaten, producten en actoren",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 108,
+          "heading": "Organisatiegerichte navigatie",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 112,
+          "heading": "Leesbare betekenis van norm-actorrelaties",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/modelexport-locatie.md",
+      "sha256": "6b519542d42471becf7967af3e06d0075d1cf1eb6d717ccc16a4487ed2535973",
+      "bytes": 3158,
+      "target": "skills/wetsanalyse-json/references/dekking.md",
+      "disposition": "format_replaced",
+      "assessment": "Obsidian-/export-/publicatiewerkwijze niet automatisch overgenomen; leesbare JSON-projecties en afzonderlijke app-/uitvoeropdracht.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Vaste locatie van modelexports — 13 november 2026",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 3,
+          "heading": "Verplichte bestemming",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 17,
+          "heading": "Reikwijdte en voorrang",
+          "disposition": "format_replaced"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/motivatie-en-eisen.md",
+      "sha256": "2a15b9f7769e4f85913ee0af10d125b7607be404e6db58e280fe5e779656fce9",
+      "bytes": 17467,
+      "target": "skills/wetsanalyse-json/references/domeinafleiding.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke toelatings-, identiteit-, grens- en relatietoetsen uitgewerkt.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Drivers, doelen, eisen en procesrealisatie",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 7,
+          "heading": "Afleiden en hergebruiken",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 17,
+          "heading": "Bovenliggende doelen en doelstructuur",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 28,
+          "heading": "Relaties: betekenis en richting",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 40,
+          "heading": "Standaardviews bij deze afleiding",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 52,
+          "heading": "Doelbijdragen en eisenimpact vanuit bestaande analyse",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 71,
+          "heading": "Oplevering en controle",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 80,
+          "heading": "Uitgebreide opname- en typeuitleg voor iedere Goal en Driver — 11 november 2026",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/motivatieviews.md",
+      "sha256": "252cea9de86cf27c21a0c747a39028084f0ddd11c10ee84b674a2183de5c57af",
+      "bytes": 8677,
+      "target": "skills/wetsanalyse-json/references/modellen-en-context.md",
+      "disposition": "contract_boundary",
+      "assessment": "Model- en scopecriteria uitgewerkt; native 4.0 ondersteunt zelfstandige modelrecords en omgekeerde mapping. Formele uitwisseling blijft afzonderlijk.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Vijf motivatieperspectieven in ArchiMate",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 7,
+          "heading": "1. Motivation View — Motivatieoverzicht",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 11,
+          "heading": "2. Stakeholder View — Belanghebbenden en belangen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 15,
+          "heading": "3. Goals View — Doelen en doelrealisatie",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 19,
+          "heading": "4. Objectives and Key Results — Doelen en toetsbare resultaten",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 27,
+          "heading": "5. Requirements View — Eisen en realisatie",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 31,
+          "heading": "Relatieherleidbaarheid van doelen en drivers",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 37,
+          "heading": "Opleveringsafspraken voor alle vijf",
+          "disposition": "contract_boundary"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/obsidian-bewijs.md",
+      "sha256": "11108c85ba59e7f611e992950eb66cb63c56df686d1b1c81d1bf4e01a68c5ee6",
+      "bytes": 3934,
+      "target": "skills/wetsanalyse-json/references/dekking.md",
+      "disposition": "format_replaced",
+      "assessment": "Obsidian-/export-/publicatiewerkwijze niet automatisch overgenomen; leesbare JSON-projecties en afzonderlijke app-/uitvoeropdracht.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Leesbaar bewijs in Obsidian",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 5,
+          "heading": "Opbouw",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 22,
+          "heading": "Onderbouwing per uitspraak",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 31,
+          "heading": "Behoud en controle",
+          "disposition": "format_replaced"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/obsidian-links.md",
+      "sha256": "87d3d0551843c8ece6546196973fe624c7d709fa150e435e893056df3f4daec1",
+      "bytes": 16923,
+      "target": "skills/wetsanalyse-json/references/dekking.md",
+      "disposition": "format_replaced",
+      "assessment": "Obsidian-/export-/publicatiewerkwijze niet automatisch overgenomen; leesbare JSON-projecties en afzonderlijke app-/uitvoeropdracht.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Actie: Obsidian-verwijzingen verrijken",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 7,
+          "heading": "Scope en bron van verwijzingen",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 14,
+          "heading": "Links in tekst en tabellen",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 36,
+          "heading": "Navigatie in eigenschappen",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 53,
+          "heading": "Relaties zonder eigen notitie",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 59,
+          "heading": "Controle en rapportage",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 66,
+          "heading": "Uniforme juridische verwijzingen bij generatie",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 78,
+          "heading": "Spatiëring en vastgeplakte vindplaatsen",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 90,
+          "heading": "Kader-, versie- en publicatieverwijzingen zijn ook inhoudelijke verwijzingen",
+          "disposition": "format_replaced"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/organisatiecontext.md",
+      "sha256": "fbee6f2b0dd88da07415e486f500ca56196cf7a11c88705a19afc958714a906a",
+      "bytes": 9299,
+      "target": "skills/wetsanalyse-json/references/modellen-en-context.md",
+      "disposition": "contract_boundary",
+      "assessment": "Model- en scopecriteria uitgewerkt; native 4.0 ondersteunt zelfstandige modelrecords en omgekeerde mapping. Formele uitwisseling blijft afzonderlijk.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Organisatiecontext: relevantie zonder extra juridische actor",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 5,
+          "heading": "Scheid juridische actoren en navigatie",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 16,
+          "heading": "Bestand en verwijzingen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 46,
+          "heading": "Relevantie en uitleg",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 58,
+          "heading": "Controle en onderhoud",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 67,
+          "heading": "Optionele brongebonden padgrenzen (invoerversie 1.1)",
+          "disposition": "contract_boundary"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/output-en-outcome.md",
+      "sha256": "567d102ee9dd020130eb1392b8fe5be0a9b5719df8e17b2c2e3c4d42f880f450",
+      "bytes": 4995,
+      "target": "skills/wetsanalyse-json/references/domeinafleiding.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke toelatings-, identiteit-, grens- en relatietoetsen uitgewerkt.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Output en Outcome — resultaat versus effect",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 3,
+          "heading": "Afbakening",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 11,
+          "heading": "Beslisregel en bewijs",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 19,
+          "heading": "Canonieke vastlegging en versie",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 25,
+          "heading": "ArchiMate en onderhoud",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 33,
+          "heading": "Acceptatievoorbeelden",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/privacy-en-informatiebeveiliging.md",
+      "sha256": "6f7dadd349645712b9f84d7edc3ac13532b2fceb3aef39c81bbc2997eaa19f9b",
+      "bytes": 13425,
+      "target": "skills/wetsanalyse-json/references/review-en-vergelijking.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Reviewvragen en toepasselijke verdieping naar canonieke assessments/claims vertaald; geen gelijkstelling aan oude helperuitvoering.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Privacy en informatiebeveiliging als standaardonderdeel",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 7,
+          "heading": "Bronnen en toepasselijkheid vóór maatregelen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 15,
+          "heading": "Drie expliciete bewijsniveaus",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 23,
+          "heading": "Inhoudelijke toets",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 31,
+          "heading": "Leesbare uitvoer en onderhoud",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 43,
+          "heading": "ArchiMate: governance en doelgebonden gegevensgebruik",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 47,
+          "heading": "Governanceperspectief",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 55,
+          "heading": "Gegevensgebruikperspectief",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 63,
+          "heading": "Bewijs, incidenten en onderhoud",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/procesordening.md",
+      "sha256": "783d3b1b471ee57c55c32252bac9279b954314e789f851bb3c146ced27ec2711",
+      "bytes": 12770,
+      "target": "skills/wetsanalyse-json/references/domeinafleiding.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke toelatings-, identiteit-, grens- en relatietoetsen uitgewerkt.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Afgeleide procesordening: procesfamilies en thematische clusters",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "Twee onafhankelijke indelingen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 16,
+          "heading": "Afbakening en invoer",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 24,
+          "heading": "Inhoudelijke vergelijking",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 40,
+          "heading": "Bewijs en identiteit",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 48,
+          "heading": "Opslag en leesbare uitvoer",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 71,
+          "heading": "Grens met processen, capabilities, diensten en modellen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 81,
+          "heading": "Oplevercontrole",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/procesrealisaties-bestuurscontext.md",
+      "sha256": "c33665a8a7fb4bdeafa40b75fa2d7d286806c949a7689c65858f52731643b5b7",
+      "bytes": 10403,
+      "target": "skills/wetsanalyse-json/references/domeinafleiding.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke toelatings-, identiteit-, grens- en relatietoetsen uitgewerkt.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Aanvullende procesrealisaties in de gemeentelijke bestuurscontext",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "Beoordelen, niet automatisch sluiten",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 11,
+          "heading": "Versiegebonden register",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 19,
+          "heading": "Export en oplevering",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 23,
+          "heading": "Hergebruik bij de zelfstandige directe koppelmethodiek",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 28,
+          "heading": "Herstel na strikte eigenaarschapselectie — 10 november 2026",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 36,
+          "heading": "Latere detailgrens: handelingen niet exporteren",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 41,
+          "heading": "Realisatie op procesniveau herstellen — 10 november 2026",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/procestermijnen-en-volgorde.md",
+      "sha256": "be95d10573b69c92f277955dfd8255c5241ccfe46032c5f6639b0596511cb866",
+      "bytes": 9213,
+      "target": "skills/wetsanalyse-json/references/review-en-vergelijking.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Reviewvragen en toepasselijke verdieping naar canonieke assessments/claims vertaald; geen gelijkstelling aan oude helperuitvoering.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Wettelijke procestermijnen, chronologie en volgorde",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "Broncontrole vóór de conclusie ‘onduidelijk’",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 11,
+          "heading": "Per termijn vastleggen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 22,
+          "heading": "Chronologie en procesketen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 33,
+          "heading": "Bestaande opslag en leesbare weergave",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 41,
+          "heading": "Zichtbaar maken in BPMN",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 53,
+          "heading": "Controle en voorbeeld als onderzoeksvraag",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/producten-en-resultaten.md",
+      "sha256": "39912f0c4e7e6654ba02560c7f8772642aec1f3570d1934dc74c22d628c7ca9b",
+      "bytes": 8817,
+      "target": "skills/wetsanalyse-json/references/domeinafleiding.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke toelatings-, identiteit-, grens- en relatietoetsen uitgewerkt.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Producten, dienstresultaten en actorrollen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "1. Scope en bewijs",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 17,
+          "heading": "2. Actorrollen per resultaat",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 28,
+          "heading": "3. Canonieke vastlegging — analysecontract 2.1",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 46,
+          "heading": "4. ArchiMate-vertaling",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 62,
+          "heading": "5. Oplevering en controle",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 71,
+          "heading": "Acceptatieproeven",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/rolgerichte-ingangen.md",
+      "sha256": "ae2c2b251d274e1dd47d6e98f1b159bca3d76c3198b016ee052136b4815c3bd9",
+      "bytes": 7389,
+      "target": "skills/wetsanalyse-json/references/modellen-en-context.md",
+      "disposition": "contract_boundary",
+      "assessment": "Model- en scopecriteria uitgewerkt; native 4.0 ondersteunt zelfstandige modelrecords en omgekeerde mapping. Formele uitwisseling blijft afzonderlijk.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Rolgerichte ingangen voor architectuur en informatiemanagement",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 5,
+          "heading": "Scope en bewijs",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 11,
+          "heading": "Basisroutes en aanvullende stakeholders",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 22,
+          "heading": "Betekenis zichtbaar onderscheiden",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 30,
+          "heading": "Onderhoud en acceptatie",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 38,
+          "heading": "Gemeentelijke PO en CISO",
+          "disposition": "contract_boundary"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/sdg-capabilitygroepering.md",
+      "sha256": "9ca63fdb7140f0388a7403bee2a1413afadf0705bf1981171e7b5b91cb606dfb",
+      "bytes": 7139,
+      "target": "skills/wetsanalyse-json/references/modellen-en-context.md",
+      "disposition": "contract_boundary",
+      "assessment": "Model- en scopecriteria uitgewerkt; native 4.0 ondersteunt zelfstandige modelrecords en omgekeerde mapping. Formele uitwisseling blijft afzonderlijk.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "SDG-groepering van capabilities in ArchiMate",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 5,
+          "heading": "Betekenis en selectie",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 11,
+          "heading": "Modelleerkeuze en views",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 19,
+          "heading": "Reden voor SDG-koppeling in de capabilityomschrijving",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 23,
+          "heading": "Overkoepelende gemeentelijke bestuurscontext",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 31,
+          "heading": "Opleverpoort",
+          "disposition": "contract_boundary"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/stakeholderpakket.md",
+      "sha256": "662a9e10217825e098b590d5b869e23b963e3741dca7aaae714a9cb1304e8998",
+      "bytes": 10774,
+      "target": "skills/wetsanalyse-json/references/review-en-vergelijking.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Reviewvragen en toepasselijke verdieping naar canonieke assessments/claims vertaald; geen gelijkstelling aan oude helperuitvoering.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Stakeholderpakket en organisatiespecifieke aandachtspunten",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "Bronbasis en onderscheid",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 16,
+          "heading": "Verdiepte uitvoeringscontext en betrokkenenperspectief",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 20,
+          "heading": "Compact pakket",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 33,
+          "heading": "Gemeentelijke en andere actorgerichte aandachtspunten",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 39,
+          "heading": "Eerlijke versievergelijking",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 45,
+          "heading": "Onderhoud en controle",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 53,
+          "heading": "Privacy en beveiliging inhoudelijk laten doorwerken",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 61,
+          "heading": "Volledige wetversies vergelijken",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/svg-layout.md",
+      "sha256": "170ceeebeff64bdfb1ea56a7c2923285e473e135d7efec9d4c5f182386825080",
+      "bytes": 13693,
+      "target": "skills/wetsanalyse-json/references/dekking.md",
+      "disposition": "format_replaced",
+      "assessment": "Obsidian-/export-/publicatiewerkwijze niet automatisch overgenomen; leesbare JSON-projecties en afzonderlijke app-/uitvoeropdracht.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Leesbare ArchiMate-SVG’s en consistente diagramgeometrie",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 9,
+          "heading": "Indeling en verbindingen",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 19,
+          "heading": "Herhaalbare helper",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 38,
+          "heading": "Verplichte controle: nul bendpoints",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 52,
+          "heading": "Acceptatie en oplevering",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 61,
+          "heading": "Relatie-identiteit voor interactieve publicatie",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 67,
+          "heading": "Technische migratie van bestaande werkstanden",
+          "disposition": "format_replaced"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/uitwisselstandaarden.md",
+      "sha256": "f907fc2328b250ce978b203df2c5a835cbdd69e3b596634f877accd881ab4036",
+      "bytes": 9214,
+      "target": "skills/wetsanalyse-json/references/informatie-en-begrippen.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Inhoudelijke selectie, gegevensgrenzen, betekenis, bron-/releasebinding en bewijs behouden in één JSON-registratie.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Uitwisselstandaarden en technische berichttypen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "Per wet onderzoeken",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 13,
+          "heading": "Beschrijving en berichteninventaris",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 23,
+          "heading": "Conceptueel versus technisch modelleren",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 35,
+          "heading": "Voorbeeld iJw: altijd versiegebonden",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 39,
+          "heading": "Modeluitvoer en acceptatie",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/upl-procesmapping.md",
+      "sha256": "54c89ce8f25868990af6c8803254a839ab0c63b78a353b693e2954df4caef41f",
+      "bytes": 8729,
+      "target": "skills/wetsanalyse-json/references/modellen-en-context.md",
+      "disposition": "contract_boundary",
+      "assessment": "Model- en scopecriteria uitgewerkt; native 4.0 ondersteunt zelfstandige modelrecords en omgekeerde mapping. Formele uitwisseling blijft afzonderlijk.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Gemeentelijke bedrijfsprocessen op UPL-producten mappen",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 3,
+          "heading": "Actuele gebruikerskeuze — 11 november 2026",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 11,
+          "heading": "Actuele catalogus en klantgerichte processelectie — latere keuze 11 november 2026",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 21,
+          "heading": "Inhoudelijke mapping",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 27,
+          "heading": "Nieuwe ArchiMate-elementen en properties",
+          "disposition": "contract_boundary"
+        },
+        {
+          "line": 35,
+          "heading": "Relaties, export en controle",
+          "disposition": "contract_boundary"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/veilige-publicatie.md",
+      "sha256": "7428713fd0cdd7aa196d7cd9fd6a61439b644a9cb5915e3196d3f7fdb14ac22b",
+      "bytes": 8453,
+      "target": "skills/wetsanalyse-json/references/dekking.md",
+      "disposition": "format_replaced",
+      "assessment": "Obsidian-/export-/publicatiewerkwijze niet automatisch overgenomen; leesbare JSON-projecties en afzonderlijke app-/uitvoeropdracht.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Linkveilige publicatie binnen een werkstand",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 5,
+          "heading": "Waarom een afgeronde CLI-oproep niet voldoende is",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 9,
+          "heading": "Voorbereiding en toestemming",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 22,
+          "heading": "Herbruikbare native guard",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 44,
+          "heading": "Per transactie en verplaatsing",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 54,
+          "heading": "Onderbreking, drift en hervatten",
+          "disposition": "format_replaced"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/verbeterprogramma.md",
+      "sha256": "1bf339733c859e32839dc9ca31f44e87f5d1d121397dbeb6da2f564da368c5b6",
+      "bytes": 9996,
+      "target": "skills/wetsanalyse-json/references/review-en-vergelijking.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Reviewvragen en toepasselijke verdieping naar canonieke assessments/claims vertaald; geen gelijkstelling aan oude helperuitvoering.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Bronactualiteit, onderbouwingsketens en wijzigingsreview",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "Werkwijze",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 17,
+          "heading": "Verdieping en verbreding toepassen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 21,
+          "heading": "Reproduceerbare inventaris",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 28,
+          "heading": "Na brongebonden wijzigingen en modelactualisatie; zonder --baseline-only:",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 40,
+          "heading": "Modellen en oplevering",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 51,
+          "heading": "Volledige wetversies vergelijken",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/verdieping-en-verbreding.md",
+      "sha256": "c2241121a6334c3c620da9070e70a23204fbac34fc96a7664f795fdb91dcb35f",
+      "bytes": 21011,
+      "target": "skills/wetsanalyse-json/references/review-en-vergelijking.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Reviewvragen en toepasselijke verdieping naar canonieke assessments/claims vertaald; geen gelijkstelling aan oude helperuitvoering.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Diepgang, ketendekking en uitvoeringscontext",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 7,
+          "heading": "Afbakening en volgorde",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 13,
+          "heading": "1. Normen precies uitwerken",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 21,
+          "heading": "2. Kruisverwijzingen inhoudelijk afronden",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 31,
+          "heading": "3. Regellogica en afhankelijkheden",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 55,
+          "heading": "4. Tijd, overgang en voorstellen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 71,
+          "heading": "5. Noodzakelijke juridische keten",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 77,
+          "heading": "6. Lokale uitvoeringslaag",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 85,
+          "heading": "7. Gegevensstromen verdiepen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 93,
+          "heading": "8. Perspectief van inwoner of andere betrokkene",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 101,
+          "heading": "Kwaliteitsprofiel: zes gescheiden dimensies",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 142,
+          "heading": "Acceptatie, presentatie en herhaling",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 150,
+          "heading": "Voorbeeldprompts",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/vergelijkingsduiding.md",
+      "sha256": "40fa77af48a5c10dcec7e32b59069510c4cfd7de74a1ec288a1a8628c4355ab3",
+      "bytes": 10383,
+      "target": "skills/wetsanalyse-json/references/review-en-vergelijking.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Reviewvragen en toepasselijke verdieping naar canonieke assessments/claims vertaald; geen gelijkstelling aan oude helperuitvoering.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Leesduiding van een vergelijking",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "Wat de lezer moet kunnen begrijpen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 19,
+          "heading": "Bewaren zonder bestaande inhoud te wijzigen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 34,
+          "heading": "Documentcontract 1.0",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 58,
+          "heading": "Uitvoeren en controleren",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/versievergelijking.md",
+      "sha256": "7abdb1e2be6121e8e6e1493a8de906d83b346f4f8de4044c98e12f56d2c7067a",
+      "bytes": 22524,
+      "target": "skills/wetsanalyse-json/references/review-en-vergelijking.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Reviewvragen en toepasselijke verdieping naar canonieke assessments/claims vertaald; geen gelijkstelling aan oude helperuitvoering.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Versievergelijking en gemeentelijke impact",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 7,
+          "heading": "Eén wetsdossier, drie onderscheiden identiteiten",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 33,
+          "heading": "Werkwijze",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 46,
+          "heading": "Artikelidentiteit is geen bijlage-identiteit",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 52,
+          "heading": "Afgeleide elementen en betekenis voor de uitvoering",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 62,
+          "heading": "Helper en aanroepen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 73,
+          "heading": "Na start-work, eigen bronanalyse en check-work (zie werkstandisolatie):",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 86,
+          "heading": "Register, vergelijking en review",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 114,
+          "heading": "Review gecontroleerd meenemen naar een herstelde revisie",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 142,
+          "heading": "Grenzen en controle",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/werkstand-verwijderen.md",
+      "sha256": "0135185ce730bcbcd351a6980cce0d263616684eb8dc17a94c1281fc785ef9c5",
+      "bytes": 6914,
+      "target": "skills/wetsanalyse-json/references/dekking.md",
+      "disposition": "format_replaced",
+      "assessment": "Obsidian-/export-/publicatiewerkwijze niet automatisch overgenomen; leesbare JSON-projecties en afzonderlijke app-/uitvoeropdracht.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Werkstand volledig verwijderen — delete-work",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 5,
+          "heading": "Plan → toestemming → prullenbak → registratie → app",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 13,
+          "heading": "Onderbreking en behoud",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 21,
+          "heading": "Appbediening",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 25,
+          "heading": "Regressiecontrole",
+          "disposition": "format_replaced"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/werkstandisolatie.md",
+      "sha256": "13f0b5eed1e01d76fc6cb5f62bd1efa265c4843cc5f5319e7f398fa2623e7813",
+      "bytes": 13129,
+      "target": "skills/wetsanalyse-json/references/review-en-vergelijking.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Reviewvragen en toepasselijke verdieping naar canonieke assessments/claims vertaald; geen gelijkstelling aan oude helperuitvoering.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Verplichte scheiding van huidige referentie en nieuwe analyses",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "Structuur en betekenis",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 29,
+          "heading": "Uitvoeren",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 56,
+          "heading": "Uitsluitend technische testclone buiten de geopende Vault",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 82,
+          "heading": "Een werkstand opruimen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 86,
+          "heading": "Afwijkingen en bewuste wijzigingen aan de referentie",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 93,
+          "heading": "Controle",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/workflowvisualisatie.md",
+      "sha256": "5c197ac3430cf4ad39bc66d2107b2e88d7a05594354f944241fd55b1701a1f68",
+      "bytes": 10859,
+      "target": "skills/wetsanalyse-json/references/dekking.md",
+      "disposition": "format_replaced",
+      "assessment": "Obsidian-/export-/publicatiewerkwijze niet automatisch overgenomen; leesbare JSON-projecties en afzonderlijke app-/uitvoeropdracht.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Workflowvisualisatie: Wetsanalyse Flow",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 5,
+          "heading": "Opdracht kiezen",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 13,
+          "heading": "Eén bron en een expliciete koppeling",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 25,
+          "heading": "Inhoud en samenhang onderhouden",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 34,
+          "heading": "Visueel contract",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 44,
+          "heading": "Herbouw en controle",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 79,
+          "heading": "Publiceren en rapporteren",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 92,
+          "heading": "Voorbeeldprompts",
+          "disposition": "format_replaced"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/zelfstandige-exports.md",
+      "sha256": "02610f8a0e790a68523eab658b6902c6b6f5459074221b1a0a6980f2a060f48a",
+      "bytes": 3690,
+      "target": "skills/wetsanalyse-json/references/dekking.md",
+      "disposition": "format_replaced",
+      "assessment": "Obsidian-/export-/publicatiewerkwijze niet automatisch overgenomen; leesbare JSON-projecties en afzonderlijke app-/uitvoeropdracht.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Iedere export staat op zichzelf",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 5,
+          "heading": "Doorlopende gebruikersafspraak — 11 november 2026",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 15,
+          "heading": "Verplichte oplevercontrole",
+          "disposition": "format_replaced"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/zuinig-uitvoeren.md",
+      "sha256": "5244bb652fdd5870ac0f3c16f7e5419ba97bb4ecfc5969f1b41162713c6a0d9d",
+      "bytes": 10335,
+      "target": "skills/wetsanalyse-json/references/review-en-vergelijking.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Reviewvragen en toepasselijke verdieping naar canonieke assessments/claims vertaald; geen gelijkstelling aan oude helperuitvoering.",
+      "sections": [
+        {
+          "line": 1,
+          "heading": "Zuinig uitvoeren: scripts, context en modelkeuze",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 5,
+          "heading": "Eerst bepalen welk werk nodig is",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 12,
+          "heading": "Drie modelprofielen en een script-route",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 23,
+          "heading": "Modelkeuze werkelijk uitvoeren",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 33,
+          "heading": "Installeren en controleren",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 46,
+          "heading": "Opschalen en stoppen",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 53,
+          "heading": "Proef, meten en rapporteren",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 61,
+          "heading": "Voorbeeldprompts",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 83,
+          "heading": "Technische onderbouwing",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetsanalyse/references/schemas/analyse.schema.json",
+      "sha256": "bcaa0ee8bb8e9d6d080e205a536e92452b2b04d55bfe3f73cd548ed60ea2e397",
+      "bytes": 61347,
+      "target": "contracts/CONTRACT4.md",
+      "disposition": "contract_boundary",
+      "assessment": "Oud schema 2.x/losse registers niet byte- of helpercompatibel met native 3.0; 3.1 alleen voor migratie. Geen automatische schemamigratie.",
+      "sections": []
+    },
+    {
+      "source": "wetsanalyse/references/schemas/begrippen.schema.json",
+      "sha256": "6815130d3329a85c549cc5909f379ce346c06c0a8b1a74578d2794fa3a19a129",
+      "bytes": 13117,
+      "target": "contracts/CONTRACT4.md",
+      "disposition": "contract_boundary",
+      "assessment": "Oud schema 2.x/losse registers niet byte- of helpercompatibel met native 3.0; 3.1 alleen voor migratie. Geen automatische schemamigratie.",
+      "sections": []
+    },
+    {
+      "source": "wetsanalyse/references/schemas/kwaliteitsprofiel.schema.json",
+      "sha256": "279df947fcf8b85f3f1a364d9cbcb94af76df48f5dce86e54b8ee44c339978e9",
+      "bytes": 19703,
+      "target": "contracts/CONTRACT4.md",
+      "disposition": "contract_boundary",
+      "assessment": "Oud schema 2.x/losse registers niet byte- of helpercompatibel met native 3.0; 3.1 alleen voor migratie. Geen automatische schemamigratie.",
+      "sections": []
+    },
+    {
+      "source": "wetsanalyse/references/schemas/model.schema.json",
+      "sha256": "01584205da8c87cc6152be6dd3663b1ecbcdbffa48d3ab0e3fbd87912163707c",
+      "bytes": 9306,
+      "target": "contracts/CONTRACT4.md",
+      "disposition": "contract_boundary",
+      "assessment": "Oud schema 2.x/losse registers niet byte- of helpercompatibel met native 3.0; 3.1 alleen voor migratie. Geen automatische schemamigratie.",
+      "sections": []
+    },
+    {
+      "source": "wetsanalyse/references/schemas/reading-models.schema.json",
+      "sha256": "6d69d021ce559eede39c88e2410c989375bf6e394e74c7b0658d8a12abf0f7b3",
+      "bytes": 11876,
+      "target": "contracts/CONTRACT4.md",
+      "disposition": "contract_boundary",
+      "assessment": "Oud schema 2.x/losse registers niet byte- of helpercompatibel met native 3.0; 3.1 alleen voor migratie. Geen automatische schemamigratie.",
+      "sections": []
+    },
+    {
+      "source": "taken-uit-wetsteksten/SKILL.md",
+      "sha256": "838f329e45a560c9d8de565ffc7c8f69442365a584ee69689c5a2712068452c9",
+      "bytes": 14488,
+      "target": "skills/taken-uit-wetsteksten-json/SKILL.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Bron-, taak-/decompositie- en identiteitstoetsen behouden; notities/wikilinks/bestandsuitvoer vervangen door JSON. Geen oude helpercompatibiliteit geclaimd.",
+      "sections": [
+        {
+          "line": 6,
+          "heading": "Taken en subtaken uit wetsteksten",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 10,
+          "heading": "Scope, bronnen en vault",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 17,
+          "heading": "Taken afleiden",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 26,
+          "heading": "Relaties naar actoren en bedrijfsobjecten",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 35,
+          "heading": "Bewijsniveaus",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 45,
+          "heading": "ArchiMate-classificatie",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 76,
+          "heading": "ArchiMate-view in het overzicht",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 87,
+          "heading": "Oplevering en notities",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 97,
+          "heading": "Controle",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    },
+    {
+      "source": "wetten-nl-artikelen/SKILL.md",
+      "sha256": "fa4b80542a174212e100e58092a42586fbef1a7f678dcf020087f77d2ebb26fe",
+      "bytes": 3104,
+      "target": "skills/wetten-nl-artikelen-json/SKILL.md",
+      "disposition": "adapted_instruction",
+      "assessment": "Bron-, taak-/decompositie- en identiteitstoetsen behouden; notities/wikilinks/bestandsuitvoer vervangen door JSON. Geen oude helpercompatibiliteit geclaimd.",
+      "sections": [
+        {
+          "line": 6,
+          "heading": "Nederlandse wetsteksten naar Obsidian-artikelen",
+          "disposition": "format_replaced"
+        },
+        {
+          "line": 10,
+          "heading": "Uitvoering",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 26,
+          "heading": "Vereiste uitvoer",
+          "disposition": "adapted_instruction"
+        },
+        {
+          "line": 36,
+          "heading": "Veiligheid en bestaande inhoud",
+          "disposition": "adapted_instruction"
+        }
+      ]
+    }
+  ],
+  "open_boundaries": [
+    {
+      "id": "B01",
+      "subject": "model_contract",
+      "reason": "Contract 4.0 heeft zelfstandige modelidentiteiten, eigen beslissingen/issues, BPMN-controlnodes/containment/routepunten en gecontroleerde same/reversed/independent-mappings. Bestaande 3.0/3.1 blijven leesbaar.",
+      "status": "resolved"
+    },
+    {
+      "id": "B02",
+      "subject": "formal_exchange",
+      "reason": "Geen AMEFF/native Archi/BPMN-XML/RDF/Turtle-generatie of formele notatie-/importvalidatie in de JSON-skills.",
+      "status": "explicit_boundary"
+    },
+    {
+      "id": "B03",
+      "subject": "concept_conformance",
+      "reason": "Lokaal NL-SBB/SKOS-inhoudsprofiel, ook oorspronkelijk; geen officiële volledige conformiteitsclaim.",
+      "status": "explicit_boundary"
+    },
+    {
+      "id": "B04",
+      "subject": "automation",
+      "reason": "Project heeft nu een bron-XML-intake, sealer, validator, atomaire registratie, revisiehistorie/selectie en portable export. Inhoudelijke semantische review blijft vereist; oude gespecialiseerde helpers zijn niet allemaal equivalente native automatisering.",
+      "status": "partial"
+    },
+    {
+      "id": "B05",
+      "subject": "native_reader",
+      "reason": "Bewaren van nieuwe assessments/context-/know-flowinhoud betekent niet dat alle native 3.0-velden al als specifieke filters of diagrammen in de app worden getoond.",
+      "status": "explicit_boundary"
+    }
+  ],
+  "native_contract_version": "4.0",
+  "contract_followup": "Gebruiker heeft contractuitbreiding en efficiënte toekomstige administratie expliciet gevraagd."
+}

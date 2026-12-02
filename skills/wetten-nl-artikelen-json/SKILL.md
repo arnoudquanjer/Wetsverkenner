@@ -6,7 +6,7 @@ description: Extraheer Nederlandse BWB-toestand-XML naar bron- en artikelrecords
 # Wetsartikelen naar JSON
 
 Afgeleid van `wetten-nl-artikelen`. Lees het
-[contract](../../contracts/CONTRACT.md), G01/G02/G10/G11 en R16 uit de
+[contract](../../contracts/CONTRACT4.md), G01/G02/G10/G11 en R16 uit de
 [guardrails](../wetsanalyse-json/references/guardrails.md) en
 [afleidingsregels](../wetsanalyse-json/references/afleidingsregels.md).
 Er worden geen Obsidian-notities, YAML of wikilinks aangemaakt.
@@ -31,5 +31,14 @@ Er worden geen Obsidian-notities, YAML of wikilinks aangemaakt.
    uit. Vul review niet automatisch in. Valideer de bundel.
 
 Gebruik voor nieuwe bronformaten een geteste extractor; pas de oude
-Markdown-generator niet toe. Deze skill levert instructies en het JSON-contract;
-er is nog geen nieuwe BWB-extractor meegeleverd.
+Markdown-generator niet toe. Gebruik de geteste projectintake `scripts/extract_sources.py --metadata PAD --output NIEUWE_MAP`
+vanuit de projectroot. Die levert een draft 4.0-bronbundel met oorspronkelijke
+bytes, artikelstructuur en niet-artikelcontext; bronstatus blijft onbevestigd.
+Controleer tekstbehoud apart vóór juridische afleiding.
+
+Behoud officiële intitule/citeertitel, BWB-ID, originele artikelnummering (ook
+ongenummerd), lid/onderdeel en relevante hiërarchische titels in de bronrecords.
+Los interne en kruiswetverwijzingen uitsluitend op tegen gecontroleerde documenten
+uit de gekozen versie-/batchscope; een niet-aangeleverde of ambigue doeltekst
+blijft expliciet onopgelost, zonder dummyartikel. Vergelijk tekst én aantallen;
+correcte parseruitvoer of nul gebroken verwijzingen bewijst geen juridische dekking.

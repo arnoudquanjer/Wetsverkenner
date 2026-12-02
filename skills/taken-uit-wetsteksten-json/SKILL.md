@@ -26,3 +26,12 @@ variant maakt geen taaknotities, wikilinks of diagram-/XML-bestanden.
   ArchiMate-classificatie als de taakopdracht die niet nodig heeft.
 - Lever en valideer de volledige vijfbestandenbundel. Registreer taakdekking en
   resterende vragen; geen losse taakwaarheid naast de canonieke elementen.
+
+Lees bij taakafleiding de [actor-, proces- en objecttoetsen](../wetsanalyse-json/references/domeinafleiding.md)
+en de [tijd-/volgordecontrole](../wetsanalyse-json/references/review-en-vergelijking.md#tijd-en-verwijzingen).
+Onderzoek ook taken van burgers/bedrijven binnen scope. Een verbod is meestal een
+randvoorwaarde, geen automatisch opgedragen controletaak. Bewaar modaliteit,
+beoordelingsruimte, rechtsgevolg, eventuele alternatieve actor-/objectmatches en
+het bewijs van iedere decompositie. ‘Beslist over’ of ‘ontvangt’ bewijst geen
+schrijftoegang. Een ArchiMate-classificatie staat los van wettelijke taakgrond;
+lees vóór een viewbelofte de [modelgrenzen](../wetsanalyse-json/references/modellen-en-context.md).

@@ -28,3 +28,10 @@ app niet automatisch tijdens een analyseopdracht.
 Technische controles: `python3 -B -m unittest discover -s tests -v`.
 Bundelcontrole: `python3 -B scripts/validate_bundle.py /absoluut/pad/naar/bundel`.
 Een technische uitslag is geen juridische volledigheids- of actualiteitsverklaring.
+
+
+Nieuwe native analyses gebruiken `contracts/CONTRACT4.md` en de 4.0-schemas.
+Bestaande 3.0 en gemigreerde 3.1 blijven ongewijzigd leesbaar. Beheer nieuwe
+revisies via `scripts/register_bundle.py`, niet door bestaande bundels te
+overschrijven. De aparte Wetsanalyse-service leest de nieuwe registry en
+bronblobs alleen-lezen; ook deze gegevens horen niet in de verkenner-image.

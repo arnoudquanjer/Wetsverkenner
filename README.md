@@ -82,9 +82,9 @@ het opbouwen van een filterindex.
 de selectie. Modeltypen worden niet tot canonieke soorten hernoemd; handelingen
 verschijnen niet als bedrijfsprocessen. `manifest` levert de standmetadata; `models?id=...` levert de bestaande
 elementen/relaties/views van dat model. Alle vier payloadhashes en identiteiten
-worden per verzoek gecontroleerd. De service accepteert contract 3.0 en het
-expliciete migratieprofiel 3.1. Bij gewijzigde databundels: herstart Wetsanalyse
-om zijn gedeelde poollezer en afgeleide caches opnieuw op te bouwen.
+worden per verzoek gecontroleerd. De service leest native contract 4.0, het eerdere 3.0 en migratieprofiel 3.1.
+Nieuwe 4.0-revisies worden via het register zichtbaar zonder Docker-herbouw.
+Herstart alleen bij wijzigingen aan de bestaande gedeelde legacy-pool.
 
 De gezaghebbende servicecode en Docker-inrichting staan in Wetsanalyse. Kopieën
 van migratie-/leeshulpmiddelen in `scripts/` ondersteunen de projectskills en
@@ -107,7 +107,7 @@ container op je Mac; lokale updates verlopen met `git pull --ff-only` gevolgd do
 |---|---|
 | [wetsanalyse-json](skills/wetsanalyse-json/SKILL.md) | Brongebonden juridische analyse, inclusief begrippen, processen, capabilities, objecten, gegevensstromen en beoordelingen. |
 | [taken-uit-wetsteksten-json](skills/taken-uit-wetsteksten-json/SKILL.md) | Gerichte taak- en subtaakafleiding met dezelfde registratie. |
-| [wetten-nl-artikelen-json](skills/wetten-nl-artikelen-json/SKILL.md) | Instructies voor bronextractie naar artikel-/passagerecords; nog geen nieuwe XML-extractor. |
+| [wetten-nl-artikelen-json](skills/wetten-nl-artikelen-json/SKILL.md) | Lokale XML-bronintake met oorspronkelijke bytes, artikelen en documentcontext. |
 | [wetsverkenner-json](skills/wetsverkenner-json/SKILL.md) | Alleen-lezen validatie en ontsluiting van bundels; geen juridische afleiding. |
 
 `AGENTS.md` routeert projectwerk naar deze bestanden. De mappen staan bewust in
@@ -122,13 +122,14 @@ verwijzen. Herkomst en hashes van de vier oorspronkelijke ingangen staan in
   acceptatiecriteria en eerlijke reviewstatus.
 - [Afleidingsregels R01–R16](skills/wetsanalyse-json/references/afleidingsregels.md):
   inhoudelijke criteria per analysemethode.
-- [Contract 3.0](contracts/CONTRACT.md): vijf JSON-bestanden met één canonieke
-  inhoudelijke registratie en expliciet bronbewijs.
+- [Contract 4.0](contracts/CONTRACT4.md): vijf JSON-bestanden, zelfstandige modellen,
+  expliciet bronbewijs en onveranderbare revisies. [3.0](contracts/CONTRACT.md) blijft leesbaar.
 
 Per analyse/stand/revisie bevat een zelfstandige map `manifest.json`,
 `analyse.json`, `bronnen.json`, `documenten.json` en `modellen.json`. Begrippen,
 gegevensstromen en beoordelingen horen nu bij de elementen in `analyse.json`.
-Bronbytes zijn base64 in JSON; tekst en artikelstructuur blijven apart leesbaar.
+Bronbytes staan eenmaal in gedeelde JSON-blobs; portable bundels bevatten ze inline.
+Tekst, artikelstructuur en herkomst blijven apart leesbaar.
 Diagrammen worden uitsluitend door de applicatie uit bestaande JSON opgebouwd. Analyseopdrachten
 maken geen Markdown, YAML, Turtle, SVG of XML-uitvoer. De Markdownbestanden in
 dit project zijn skill- en ontwikkelinstructies.
@@ -276,3 +277,28 @@ percentage en voortgangsbalk. De service meldt afgeronde indexdelen en laadfasen
 het percentage is geen tijdschatting. De statusroute gebruikt een afzonderlijke
 kleine lock, zodat voortgang zichtbaar blijft tijdens de dure gegevensinlezing.
 De app toont pas 100% wanneer registratieopties én manifest zijn ontvangen.
+
+
+## Nieuwe analyses beheren
+
+Nieuwe analyses schrijven **4.0**. De vaste route staat in [CONTRACT4.md](contracts/CONTRACT4.md):
+bronintake → analyse/review → sealen → valideren → registreren. Alle gegevens staan
+in de aparte Wetsanalyse-repository; de applicatie houdt uitsluitend een leesverbinding.
+
+```sh
+python3 -B scripts/register_bundle.py list ../Wetsanalyse
+python3 -B scripts/register_bundle.py register ../Wetsanalyse /absoluut/pad/naar/nieuwe-bundel
+python3 -B scripts/register_bundle.py verify ../Wetsanalyse
+```
+
+Een volgende revisie vraagt expliciet `--select-revision`; bestaande revisies worden
+nooit overschreven. `select` kiest een bewaarde revisie, `export` levert een zelfstandige
+JSON-bundel. Identieke oorspronkelijke bronbytes worden één keer opgeslagen; juridische
+claims, herkomstmetadata en onzekerheden behouden hun eigen identiteit. Publicatie in Git
+is een afzonderlijke beheerhandeling. Bestaande analyses worden niet automatisch gemigreerd.
+
+De [dekkingsvergelijking](skills/wetsanalyse-json/references/dekking.md) beschrijft de
+uitgebreide analysecriteria en resterende formele grenzen. De inventariscontrole
+`python3 -B scripts/check_skill_coverage.py` controleert verwijzingen en broninventaris,
+geen juridische volledigheid. Een fictieve model-/beheerproef staat in
+[contract4-review.json](checks/contract4-review.json).
