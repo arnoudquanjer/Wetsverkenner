@@ -81,3 +81,16 @@ stilzwijgende upgrade. 4.0-bronrefs hebben een vaste CAS-locatie en gecontroleer
 hash/grootte; volg geen vrije paden of externe fetches. Model-only records blijven
 in hun eigen modelnaamruimte en worden geen canonieke filterleden door alleen
 een modelverwijzing. Iedere modelview behoudt zijn eigen richting en bewijs.
+
+Bij een expliciete verwerkingsopdracht mag een bestaande native 4.0-beoordeling
+met profiel `process-relative-event-review-v1` als aanvullende leeslaag op een
+ongewijzigde analyse worden toegepast. `publications/event-assessments-v1/` in
+Wetsanalyse bevat uitsluitend de exacte manifestbinding, geen gekopieerde
+classificaties. Controleer beide revisies, alle reviewclaims en bronbytes, de
+volledige oorspronkelijke analysesnapshot en de eigen event→procesrelatie.
+Een ontbrekende, afwijkende of dubbele beoordeling blokkeert de koppeling.
+Lees `external_for_process` als afzonderlijk beoordeelde uitkomst; een label
+ketensignaal of samengesteld bewijst op zichzelf geen externe processtart.
+Behoud de oorspronkelijke records en claims naast het eigen beoordelingsbewijs.
+Toon conceptstatus, alternatieve procesgrenzen, uitsluitingen en open issues.
+Filters blijven uitsluitend de oorspronkelijke eigen werkrecords gebruiken.

@@ -1,5 +1,13 @@
 # Wetsverkenner
 
+Aanvullende gebeurtenisbeoordelingen kunnen via een expliciete publicatiebinding
+in Wetsanalyse worden getoond bij de oorspronkelijke analyse. Het profiel
+`event-assessment-binding-v1` verwijst naar de exacte oorspronkelijke manifest-
+en analysehash en naar één geregistreerde native 4.0-beoordelingsrevisie. De
+classificaties blijven in die beoordelingsbundel; de app slaat geen analysegegevens
+op. Alle oorspronkelijke claims, de eigen reviewclaims en open aandachtspunten
+blijven afzonderlijk leesbaar. De bestaande procesfilters blijven gelden.
+
 Een lokale, alleen-lezen applicatie voor wetsanalyses. De interface leest via HTTP
 uit de afzonderlijke [Wetsanalyse-service](https://github.com/arnoudquanjer/Wetsanalyse).
 De oorspronkelijke skills en uitgevoerde Obsidian-analyses blijven ongewijzigd.
@@ -302,3 +310,47 @@ uitgebreide analysecriteria en resterende formele grenzen. De inventariscontrole
 `python3 -B scripts/check_skill_coverage.py` controleert verwijzingen en broninventaris,
 geen juridische volledigheid. Een fictieve model-/beheerproef staat in
 [contract4-review.json](checks/contract4-review.json).
+
+
+## Externe aanleidingen
+
+Onder **Bedrijfsvoering → Externe aanleidingen** leest de applicatie de bestaande
+`reading_models` uit de metadata van de geselecteerde gemigreerde analyse.
+`GET /api/analyses/{stand_id}/reading-models` levert de gecontroleerde clusters,
+onderwerpen, gebeurtenisbeoordeling, eigen werkrecords, triggerrelaties en claims.
+De leeslaag controleert het oorspronkelijke versie-1.0-profiel, de analyse en
+peildatum, exacte claimwaarden, bronnen, relatierichting en volledige expliciete
+dekking. Ongeldige koppelingen blokkeren. Bij ontbrekende leesmodelregistratie gebruikt de
+service de begrensde canonieke leesroute hieronder, zonder een nieuw analysemodel
+als bestaande registratie voor te stellen.
+
+De centrale selectie werkt op de eigen gekoppelde processen/handelingen, met EN
+op hetzelfde werkrecord tussen de dimensies. Gebeurtenissen en kennisblokken
+leveren geen actor- of organisatiebetrokkenheid op. Het volledige gekozen model,
+ook buiten de filters, behoudt zijn bronbewijs en krijgt zo nodig een contextmelding.
+Interne resultaten, tijdsignalen en onopgeloste beoordelingen blijven zichtbaar in
+de volledige gebeurtenisverantwoording, zonder nieuwe externe aanleidingen af te leiden.
+Onderwerplinks openen de bestaande kennisblokken, routeonderdelen en terugverwijzingen.
+De diagrammen zijn leesmodellen, geen nieuwe BPMN- of ArchiMate-modellen.
+
+Er worden geen analysebestanden aangepast of naar de verkenner-image gekopieerd.
+De zelfstandige projectkopie `scripts/reading_models.py` en het schema zijn afgeleid
+van de oorspronkelijke leesmodelcontroles; de service heeft geen runtimeverbinding
+met de Obsidian-vault of de oorspronkelijke skills.
+
+
+Ook analyses zonder `reading_models` worden ondersteund (native 3.0/4.0 en
+migratieprofiel 3.1). `event_navigation.py` projecteert uitsluitend bestaande
+`event → triggers → process/activity` en `process/activity → member_of → group`.
+Er is geen transitieve graafsluiting, namenmatch of groepslidmaatschap via kennis
+of gebeurtenissen. De eigen canonieke records, claims en aandachtspunten blijven
+beschikbaar; de presentatie gebruikt aparte IDs en wordt niet naar de bundel
+teruggeschreven. Groepen blijven leesgroepen, geen nieuw afgeleide onderwerpen.
+
+Alleen expliciete, door eigen claims gedekte classificatievelden worden als
+extern getoond: `event_type: "externe aanleiding"`,
+`event_kind: "externe_bekendmaking"` of het eigen `classification`-profiel.
+Ontbrekende of tegenstrijdige externe classificatie verschijnt apart onder
+**Nog niet extern beoordeeld**. Interne resultaten en tijdsignalen blijven in de
+verantwoording. Ontbrekend of onopgelost bewijs wordt niet als geldige koppeling
+gepresenteerd; er worden geen aanvullende juridische classificaties afgeleid.

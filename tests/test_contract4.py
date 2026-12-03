@@ -74,6 +74,17 @@ class Contract4Tests(unittest.TestCase):
   key=json.dumps(['M','elements','G'],separators=(',',':'));record=query_records(repo,stand,'model-records',0,1,{'id':key})['records'][0];self.assertEqual(record['record']['model_type'],'parallelGateway');self.assertEqual(record['references'],[])
   self.assertEqual(query_records(repo,stand,'flow-overview',0,1)['native_contract'],'4.0')
   self.assertEqual(query_records(repo,stand,'flows',0,10)['records'],[])
+ def test_registration_exposes_all_open_issues_without_changing_draft(self):
+  from serve_data import query_records
+  p=self.bundle/'analyse.json';a=json.loads(p.read_bytes())
+  a['issues'].append({'id':'ISS-registration-test','subject_id':None,'category':'broncontrole','description':'Open bronvraag moet zichtbaar blijven.','source_refs':['SRC-demo-1'],'status':'open','resolution':None})
+  p.write_text(json.dumps(a));self.reseal()
+  repo=self.root/'repository';entry=register(repo,self.bundle)['entry'];stand=entry['stand_id']
+  issues=query_records(repo,stand,'issues',0,100)
+  self.assertGreater(entry['counts']['issues'],0)
+  self.assertEqual(entry['counts']['issues'],issues['total'])
+  self.assertEqual(issues['records'],a['issues'])
+  self.assertEqual(query_records(repo,stand,'manifest',0,1)['status'],'draft')
  def test_failed_registration_rolls_back_new_revision_and_can_retry(self):
   repo=self.root/'repository'
   with patch('register_bundle.atomic',side_effect=OSError('disk full')):

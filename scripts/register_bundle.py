@@ -45,7 +45,7 @@ def register(root,bundle,select_revision=False):
    for name,value in data.items():
     raw=encoded(value);(staging/name).write_bytes(raw);output['files'][name]=sha(raw)
    raw=encoded(output);(staging/'manifest.json').write_bytes(raw);validate(staging,repository=root)
-   entry={'path':str((target/'manifest.json').relative_to(root)),'sha256':sha(raw),'schema_version':'4.0','analysis_id':manifest['analysis_id'],'stand_id':manifest['stand_id'],'revision':manifest['revision'],'title':manifest['title'],'reference_date':manifest['reference_date'],'kind':'native','counts':{'elements':len(data['analyse.json']['elements']),'relations':len(data['analyse.json']['relations']),'models':len(data['modellen.json']['models'])},'input_manifest_sha256':sha((bundle/'manifest.json').read_bytes())}
+   entry={'path':str((target/'manifest.json').relative_to(root)),'sha256':sha(raw),'schema_version':'4.0','analysis_id':manifest['analysis_id'],'stand_id':manifest['stand_id'],'revision':manifest['revision'],'title':manifest['title'],'reference_date':manifest['reference_date'],'kind':'native','counts':{**{k:len(data['analyse.json'][k]) for k in ('elements','relations','claims','coverage','issues','lineage')},'sources':len(b['passages']),'models':len(data['modellen.json']['models'])},'input_manifest_sha256':sha((bundle/'manifest.json').read_bytes())}
    new=copy.deepcopy(catalog);new['analyses']=[x for x in new['analyses'] if x['stand_id']!=manifest['stand_id']]+[entry];new['revisions']=revisions+[entry]
    registry=safe(root,'registry');registry.mkdir(exist_ok=True);destination=registry/'catalogus.json'
    if destination.is_symlink():raise ValueError('Onveilige catalogus')

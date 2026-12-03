@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 from flow_readers.archive import Archive, source_identity
 from flow_readers import data_flows as reader_module
-from flow_readers import revalidation
+from flow_readers import citation_review, revalidation, report_citations
+from migration_store import digest
 
 GROUPS = ('flows','species','operations','restrictions','issues','relations')
 COLLECTIONS = {'flows':'flows','flow-species':'species','flow-operations':'operations',
@@ -76,6 +77,14 @@ def load(reader, folder, analysis, manifest, graph):
         'sources':sources,'input_hashes':{ap:manifest['origin']['analysis_sha256']}}
     binding=revalidation.prepare(archive,reader.root,publication_entry(manifest) or {},manifest)
     data, inputs = reader_module.load(archive.root(),view,config,{})
+    if config.get('format') in (None, reader_module.contract.VERSION):
+        metadata = reader.obj(analysis['metadata'])
+        data['report_citations'] = report_citations.index_citations(
+            (row for group in GROUPS for row in data[group]),
+            metadata.get('scope', {}).get('laws', []), sources)
+        citation_review.apply(reader.root, digest((folder/'manifest.json').read_bytes()),
+                              source_identity(archive.bytes(config['report'])), data['flows'],
+                              data['report_citations'], sources)
     if binding:
         data['dependency_revalidation']={k:binding[k] for k in ('profile','original_report_analysis_sha256','target_analysis_sha256','report_sha256','limits','reason')}
         data['dependency_revalidation']['verified_element_count']=len(binding['dependencies']['elements'])
@@ -153,7 +162,10 @@ def projection(data, graph, selection, allowed):
                 target=data.get('source_targets',{}).get(match[1],{})
                 if target.get('kind')=='canonical':refs.add(target['source_id'])
         context_refs=[*native.get('norm_refs',[]),native.get('process_ref'),native.get('event_ref'),native.get('analysis_element_id')]
-        return source_allowed(refs) and (unrestricted_context or row['id'] in linked or any(isinstance(ref,str) and ref in allowed for ref in context_refs))
+        citation_instruments = {citation['instrument_id'] for citation in
+                                data.get('report_citations', {}).get(row['id'], [])}
+        instrument_ok = source_allowed(refs) or bool(citation_instruments.intersection(selection['instruments']['ids']))
+        return instrument_ok and (unrestricted_context or row['id'] in linked or any(isinstance(ref,str) and ref in allowed for ref in context_refs))
     groups={key:[row for row in data[key] if record_allowed(row)] for key in GROUPS if key!='relations'}
     visible={row['id'] for rows in groups.values() for row in rows}
     groups['relations']=[r for r in data['relations'] if r.get('status')=='gekoppeld' and r.get('analysis_id') in visible and r.get('target_id') in allowed]
@@ -244,5 +256,5 @@ def enrich(row, category, data, graph, model_paths):
             for ref in message.get('technical_source_refs',[]):source(ref,True)
             for ref in message.get('flow_refs',[]):
                 if ref in by_id:references.append({'id':ref,'name':next(r['name'] for r in data['flows'] if r['id']==ref),'collection':by_id[ref]})
-    result['_navigation']={'references':references,'sources':sources,'source_aliases':source_aliases,'matches':relations}
+    result['_navigation']={'report_citations':data.get('report_citations',{}).get(row['id'],[]),'references':references,'sources':sources,'source_aliases':source_aliases,'matches':relations}
     return result

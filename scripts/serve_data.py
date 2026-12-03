@@ -14,6 +14,9 @@ import central_selection as central
 import flow_service
 import detail_service
 import model_service
+import event_service
+import event_assessments
+import change_overview
 from load_progress import RegistryProgress
 
 DATA = Path(os.environ.get('WETSANALYSE_ROOT', '/data'))
@@ -22,6 +25,7 @@ READERS = {}
 COLLECTION_CACHE = OrderedDict()
 CENTRAL_CACHE = OrderedDict()
 FLOW_CACHE = OrderedDict()
+EVENT_CACHE = OrderedDict()
 LOAD_PROGRESS = RegistryProgress()
 
 
@@ -81,8 +85,11 @@ def filter_graph(root, entry, folder, manifest, analysis):
             models = models_iter()
         report(70,'Actoren, modellen en bestuurscontext controleren')
         graph = central.build_graph(elements, relations, sources, claims, models, profile, manifest)
+        graph['reading_models'] = metadata.get('reading_models')
+        graph['scope'] = {key: metadata.get('scope', {}).get(key) for key in ('title', 'organization', 'exclusions')}
         report(90,'Bron- en begripskoppelingen controleren')
         laws = metadata.get('scope', {}).get('laws', [])
+        graph['law_labels'] = {law['id']: law.get('title', law['id']) for law in laws}
         graph['known_laws'] = {law['id'] for law in laws}
         graph['concept_sources'], graph['concept_links'] = {}, {}
         if manifest['schema_version'] == '3.1':
@@ -154,6 +161,8 @@ def query_records(root, stand, collection, offset, limit, filters=None):
         for field in ('schema_version', 'analysis_id', 'stand_id', 'revision'):
             if metadata.get(field) != manifest[field]:
                 raise ValueError('Payloadidentiteit wijkt af: ' + name)
+    if collection == 'date-changes':
+        return change_overview.load(root, entry, c)
     if collection == 'manifest':
         return manifest
     ap = path.parent / 'analyse.json'
@@ -189,6 +198,27 @@ def query_records(root, stand, collection, offset, limit, filters=None):
         allowed, unknown = central.allowed_ids(graph, selection)
         filters = {**filters, '_allowed': allowed, '_central_collection': collection,
                    '_selection': selection, '_unknown': unknown, '_graph': graph}
+    if collection == 'reading-models':
+        graph, _ = filter_graph(root, entry, path.parent, manifest, a)
+        publication, publication_hash = event_assessments.binding(root, entry['sha256'])
+        review = event_assessments.load(root, publication, c) if publication else None
+        key = (str(root), entry['sha256'], publication_hash)
+        with LOCK:
+            if key not in EVENT_CACHE:
+                if manifest['schema_version'] == '3.1':
+                    EVENT_CACHE[key] = event_service.load(READERS[str(root)], a, manifest, graph)
+                else:
+                    EVENT_CACHE[key] = event_service.load_native(path.parent, a, manifest, graph)
+                if publication:
+                    # Do not cache an unassessed packet if review verification fails.
+                    original_packet = EVENT_CACHE.pop(key)
+                    EVENT_CACHE[key] = event_assessments.apply(original_packet, review, manifest, entry['sha256'])
+                while len(EVENT_CACHE) > 2:
+                    EVENT_CACHE.popitem(last=False)
+            EVENT_CACHE.move_to_end(key)
+            data = event_service.project(EVENT_CACHE[key], filters.get('_allowed'), filters.get('_unknown'))
+        return {'stand_id': stand, 'revision': manifest['revision'], 'analysis_id': manifest['analysis_id'],
+                'reference_date': manifest['reference_date'], **data}
     if collection == 'details':
         identity=filters.get('id')
         if not identity:raise ValueError('Detail-ID vereist')
@@ -301,6 +331,25 @@ def query_records(root, stand, collection, offset, limit, filters=None):
             'limit': limit, 'total': sum(d['count'] for d in descriptors), 'records': page}
 
 
+def time_and_exceptions(row):
+    """Project authored temporal fields without interpreting narrative text."""
+    properties = row.get('properties') or {}
+    fields = {
+        'deadlines': ('deadlines', 'deadline', 'temporal_scope'),
+        'exceptions': ('exceptions',),
+    }
+    result = {}
+    for group, keys in fields.items():
+        values = []
+        for key in keys:
+            value = properties.get(key)
+            if value and value not in values:
+                values.append(value)
+        if values:
+            result[group] = values
+    return result
+
+
 def page_records(rows, stand, collection, offset, limit, filters):
     """Filter within the selected stand only; never join records by name."""
     def central_match(r):
@@ -328,6 +377,8 @@ def page_records(rows, stand, collection, offset, limit, filters):
             return source_ok and context_ok
         return True  # Original documents, models and analysis-wide findings are not record projections.
     def matches(r):
+        if collection == 'elements' and filters.get('route') == 'terms' and not time_and_exceptions(r):
+            return False
         if not central_match(r):
             return False
         if filters.get('id') and str(r.get('id', r.get('uri', r.get('path', '')))) != filters['id']:
@@ -351,10 +402,13 @@ def page_records(rows, stand, collection, offset, limit, filters):
                 kinds[kind] = kinds.get(kind, 0) + 1
                 bases[basis] = bases.get(basis, 0) + 1
             if offset <= total < offset + limit:
-                page.append(row)
+                page.append({**row, 'reading_terms': time_and_exceptions(row)}
+                            if collection == 'elements' and filters.get('route') == 'terms' else row)
             total += 1
     result = {'stand_id': stand, 'collection': 'summary', 'total': total, 'kinds': kinds, 'bases': bases} if filters.get('_summary') else {
         'stand_id': stand, 'collection': collection, 'offset': offset, 'limit': limit, 'total': total, 'records': page}
+    if filters.get('_summary') and '_graph' in filters:
+        result['scope'] = filters['_graph']['scope']
     if '_selection' in filters:
         result['selection'] = filters['_selection']
         result['unavailable_choices'] = filters['_unknown']

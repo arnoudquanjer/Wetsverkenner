@@ -17,7 +17,7 @@ window.WetsFlowUI = (() => {
   if(!overview)return;
   const counts=e('p','flow-publication-count');const key=collection.startsWith('flow-')?collection.slice(5):collection;
   counts.textContent=collection==='flow-archive'?'Oorspronkelijke rapportregistratie; centrale filters zijn hier niet toegepast.':collection==='flow-sources'?'Bewaard rapportbewijs en technische documentatie; centrale filters zijn hier niet toegepast.':`${overview.selected_counts[key]??0} van ${overview.counts[key]??0} geregistreerde ${titles[collection].toLowerCase()} binnen de centrale selectie.`;root.append(counts);
-  if(!overview.available){root.append(e('p','notice',overview.reason||'Geen rapport gepubliceerd in deze stand.'));if(overview.dependency_revalidation){const binding=overview.dependency_revalidation;scope.append(e('h3','','Afzonderlijk gecontroleerde rapportkoppeling'),e('p','','Het oorspronkelijke rapport bewaart zijn eerdere analysehash. De koppeling aan deze stand is afzonderlijk gevalideerd op '+binding.verified_element_count+' bestaande model-, norm- en procesrecords en het volledige bronregister. De oorspronkelijke analyse en het rapport zijn niet gewijzigd.'),ctxlessValue(binding));} if(overview.original_report_available&&collection!=='flow-archive')root.append(button('Lees het bewaarde bronrapport',()=>navigate('flow-archive'),'secondary'));return;}
+  if(!overview.available){root.append(e('p','notice',overview.reason||'Geen rapport gepubliceerd in deze stand.'));if(overview.dependency_revalidation){const binding=overview.dependency_revalidation;root.append(e('h3','','Afzonderlijk gecontroleerde rapportkoppeling'),e('p','','Het oorspronkelijke rapport bewaart zijn eerdere analysehash. De koppeling aan deze stand is afzonderlijk gevalideerd op '+binding.verified_element_count+' bestaande model-, norm- en procesrecords en het volledige bronregister. De oorspronkelijke analyse en het rapport zijn niet gewijzigd.'),ctxlessValue(binding));} if(overview.original_report_available&&collection!=='flow-archive')root.append(button('Lees het bewaarde bronrapport',()=>navigate('flow-archive'),'secondary'));return;}
   if(collection==='flows'){
    const controls=e('div','flow-controls');const label=e('label','','Leesroute');label.htmlFor='flow-route';const select=e('select');select.id='flow-route';const all=e('option','','Alle geregistreerde leesroutes');all.value='';select.append(all);
    for(const r of overview.routes){const option=e('option','',r.name);option.value=r.id;select.append(option);}select.value=route;select.addEventListener('change',()=>onRoute(select.value));label.append(select);controls.append(label);
@@ -48,7 +48,42 @@ window.WetsFlowUI = (() => {
   const navigation=row._navigation||{},references=navigation.references||[],sourceLinks=navigation.sources||[];
   function referenceLinks(parent,refs){for(const ref of refs){if(ref.collection)parent.append(button(ref.name,()=>ctx.open(ref.id,ref.collection),'detail-list-button'));else if(['analyse','architectuur'].includes(ref.layer))parent.append(button(ref.name,()=>ctx.open(ref.id,'elements'),'detail-list-button'));else if(ref.model_path)parent.append(button('Open model: '+ref.name,()=>ctx.openModel(ref.model_path),'detail-list-button'));}}
   function sourceTitle(source){for(const text of Object.values(row.fields||{})){if(typeof text!=='string')continue;for(const match of text.matchAll(/\[\[([^\]|]+)\|([^\]]+)\]\]/g))if(match[1].endsWith('#source-id='+source.id))return match[2];}return source.label||'Bekijk bewaarde bron';}
-  function sources(){const s=section(collection==='standards'?'Bronnen en onzekerheden':'Bronbewijs');fields('Grondslag en bewijsniveau',['Grondslag','Grondslag en bewijs','Bewijs','Bewijsniveau','Classificatie']);if(!sourceLinks.length)s.append(e('p','detail-meta','Geen afzonderlijke bronkoppelingen in deze leesweergave. De oorspronkelijke rapportvelden blijven beschikbaar.'));for(const source of sourceLinks){const d=e('div','flow-source-link');d.append(e('span','detail-meta',source.category),button(sourceTitle(source),()=>ctx.open(source.id,source.collection),'source-chip'));s.append(d);}if(collection==='standards')s.append(ctx.renderValue(row.uncertainties||row.limits||'Bronstatus en lokale toepasselijkheid volgen uitsluitend uit de eigen vastgelegde beschrijvingen.'));}
+  function sources(){
+   const block=section(collection==='standards'?'Bronnen en onzekerheden':'Bronbewijs');
+   fields('Grondslag en bewijsniveau',['Grondslag','Grondslag en bewijs','Bewijs','Bewijsniveau','Classificatie']);
+   const citations=navigation.report_citations||[];
+   if(!sourceLinks.length&&!citations.length)block.append(e('p','detail-meta','Geen afzonderlijke bronkoppelingen in deze leesweergave.'));
+   for(const citation of citations){
+    const row=e('div','flow-source-link');
+    let url;
+    try{url=new URL(citation.url);}catch{continue;}
+    if(!['http:','https:'].includes(url.protocol)||url.username||url.password)continue;
+    const link=e('a','source-chip',citation.label);
+    link.href=url.href;
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    row.append(e('span','detail-meta','Bronverwijzing uit het rapport'),link);
+    if(citation.source_id)row.append(button('Bekijk bewaarde passage',()=>ctx.open(citation.source_id,'sources'),'source-chip'));
+    if(citation.reviewed_passages?.length){
+     const passages=e('details','reading-disclosure');
+     passages.append(e('summary','',`Bewaarde passages (${citation.reviewed_passages.length})`));
+     if(citation.reviewed_relation)passages.append(e('p','detail-meta',citation.reviewed_relation));
+     for(const passage of citation.reviewed_passages){
+      const kind=passage.kind==='quote'?'Citaat':'Parafrase';
+      passages.append(button(`${kind} · ${passage.locator||passage.id}`,()=>ctx.open(passage.id,'sources'),'source-chip'));
+     }
+     row.append(passages);
+    }
+    if(citation.remaining)row.append(e('p','detail-meta',citation.remaining));
+    block.append(row);
+   }
+   for(const source of sourceLinks){
+    const row=e('div','flow-source-link');
+    row.append(e('span','detail-meta',source.category),button(sourceTitle(source),()=>ctx.open(source.id,source.collection),'source-chip'));
+    block.append(row);
+   }
+   if(collection==='standards')block.append(ctx.renderValue(row.uncertainties||row.limits||'Bronstatus en lokale toepasselijkheid volgen uitsluitend uit de eigen vastgelegde beschrijvingen.'));
+  }
   if(collection==='flows'){
    fields('Doel en werking van de gegevensstroom',['Stroomsoort','Soort stroom','Doel','Aanleiding','Norm en status','Status','Voorwaarden en uitzonderingen','Bronvoorwaarden en uitzonderingen','Termijn/frequentie','Termijn / frequentie','Kanaal']);sources();
    const content=section('Wat wordt gedeeld?');referenceLinks(content,references.filter(r=>r.collection==='flow-species'));if(!references.some(r=>r.collection==='flow-species'))content.append(ctx.renderValue(row.species_ids||row.fields?.['GS-ids']||'Niet afzonderlijk vastgelegd'));
