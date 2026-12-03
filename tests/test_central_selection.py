@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import central_selection as C
 from serve_data import page_records
@@ -20,6 +21,13 @@ class CentralSelectionTests(unittest.TestCase):
   options=C.options(self.graph,[{'id':'L1','title':'Example'}],self.manifest)
   self.assertEqual(options['defaults']['instruments'],{'mode':'selected','ids':[]})
   self.assertEqual(options['defaults']['contexts'],{'mode':'selected','ids':[]})
+ def test_registered_all_default_keeps_explicit_context_filter_available(self):
+  configured = {'test@stand': {'instruments':'all', 'contexts':'all'}}
+  with patch.object(Path, 'exists', return_value=True), patch.object(Path, 'read_text', return_value=json.dumps(configured)):
+   selection = C.options(self.graph, [], self.manifest)['defaults']
+  self.assertEqual(C.allowed_ids(self.graph, selection)[0], set(self.graph['elements']))
+  selection['contexts'] = {'mode':'selected','ids':['municipal']}
+  self.assertNotIn('Q', C.allowed_ids(self.graph, selection)[0])
  def test_all_and_empty_are_distinct(self):
   self.assertEqual(C.allowed_ids(self.graph,self.selection)[0],set(self.graph['elements']))
   self.selection['contexts']={'mode':'selected','ids':[]}

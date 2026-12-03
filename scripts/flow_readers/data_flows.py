@@ -10,6 +10,22 @@ ID, HEADERS, tables = contract.ID, contract.HEADERS, contract.tables
 def plain_links(text):
     return re.sub(r'\[\[([^\]]+)\]\]',lambda m:m[1].replace('\\|','|').split('|')[-1],text)
 
+def note_targets(text):
+    return {match.replace('\\|', '|').split('|', 1)[0]
+            for match in re.findall(r'\[\[([^\]]+)\]\]', text)}
+
+
+def local_passage(content, anchor):
+    headings = list(re.finditer(r'^(#+) (.+)$', content, re.M))
+    matches = [i for i, heading in enumerate(headings) if heading[2] == anchor]
+    if len(matches) != 1:
+        return None
+    index = matches[0]
+    start = headings[index]
+    end = next((heading.start() for heading in headings[index + 1:]
+                if len(heading[1]) <= len(start[1])), len(content))
+    return content[start.end():end].strip()
+
 from .archive import source_identity as digest, source_size, source_identity_at
 def safe_path(v, name):
     p=(v/name).resolve()
@@ -86,8 +102,8 @@ def load(v, analysis, config, media):
             if not link_target or link_target.removesuffix('.md')+'.md'!=entities[target].get('note_path'):raise ValueError('Modelmatch heeft verkeerd pad: '+target)
     # Validate every explicit note/heading target, also evidence outside the canonical source selection.
     validated_links=set()
-    for target in set(re.findall(r'\[\[([^\]]+)\]\]',text)):
-        target=target.replace('\\|','|').split('|',1)[0];validated_links.add(target);base,_,anchor=target.partition('#');q=safe_path(v,base if base.endswith('.md') else base+'.md');b=q.read_bytes();inputs[str(q.relative_to(v))]=digest(b)
+    for target in note_targets(text):
+        validated_links.add(target);base,_,anchor=target.partition('#');q=safe_path(v,base if base.endswith('.md') else base+'.md');b=q.read_bytes();inputs[str(q.relative_to(v))]=digest(b)
         if anchor and not any(x.lstrip('#').strip()==anchor for x in b.decode('utf-8').splitlines() if x.startswith('#')):raise ValueError('Bronheading ontbreekt: '+target)
     # Keep full local source passages in an explicitly separate supplement, not new legal elements.
     for src in sources:
@@ -105,6 +121,9 @@ def load(v, analysis, config, media):
     for src in analysis.get('sources',[]):
         if src.get('note_path'):source_notes.setdefault(src['note_path'].removesuffix('.md'),[]).append(src)
     document_paths={src['link'].split('#')[0] for src in sources if src.get('passages')}
+    # Reports also cite archived supplementary passages directly in flow grounds.
+    grounding_targets = {target for flow in groups['flows'].values()
+                         for target in note_targets(flow['fields'].get('Grondslag', ''))}
     source_targets={}
     for target in sorted(validated_links):
         base,_,anchor=target.partition('#');base=base.removesuffix('.md')
@@ -137,10 +156,12 @@ def load(v, analysis, config, media):
             if anchor and src.get('paragraph'):label+=' — '+anchor
             source_targets[target]=({'kind':'canonical_group','source_ids':[s['id'] for s in matches],'label':label,'note_path':src['note_path']}
                                     if group else {'kind':'canonical','source_id':src['id'],'label':label,'note_path':src['note_path']})
-        elif base in document_paths and anchor:
-            content=safe_path(v,base+'.md').read_text();headings=list(re.finditer(r'^(#+) (.+)$',content,re.M));i=next(i for i,m in enumerate(headings) if m[2]==anchor);start=headings[i];end=next((m.start() for m in headings[i+1:] if len(m[1])<=len(start[1])),len(content))
+        elif anchor and (base in document_paths or target in grounding_targets):
+            excerpt = local_passage(safe_path(v,base+'.md').read_text(), anchor)
+            if not excerpt:
+                continue
             label=Path(base).name+' — '+anchor
-            source_targets[target]={'kind':'local','label':label,'note_path':target,'excerpt':content[start.end():end].strip(),'scope_note':'Aanvullende lokale passage uit het rapport; geen afzonderlijk canoniek bronrecord met dezelfde afbakening. Bronversie volgens het rapport, actuele gelding niet onafhankelijk bevestigd.'}
+            source_targets[target]={'kind':'local','label':label,'note_path':target,'excerpt':excerpt,'scope_note':'Aanvullende bewaarde passage waarnaar het rapport verwijst. Bronversie volgens het rapport; gelding op de peildatum is niet onafhankelijk bevestigd.'}
     routes=[];covered=set(); route_ids=set()
     for route in config.get('routes',[]):
         if not route.get('name') or not re.fullmatch(r'[a-z0-9-]+',route['id']) or route['id'] in route_ids:raise ValueError('Ongeldige/dubbele leesroute')

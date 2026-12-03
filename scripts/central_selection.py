@@ -261,14 +261,22 @@ def allowed_ids(graph, selection):
     return result, unknown
 
 
+def default_dimension(value):
+    if value == 'all':
+        return {'mode':'all','ids':[]}
+    if not isinstance(value, list):
+        raise ValueError('Standaardselectie vereist Alles of een lijst met ids')
+    return {'mode':'selected','ids':value}
+
+
 def options(graph, laws, manifest):
     defaults_path = Path(__file__).with_name('filter_defaults.json')
     entries = json.loads(defaults_path.read_text()) if defaults_path.exists() else {}
     default = entries.get(manifest['analysis_id']+'@'+manifest['stand_id'])
     selection = {'schema_version':VERSION,'stand_id':manifest['stand_id'],'revision':manifest['revision'],'context_reach':'direct',
-        'instruments':{'mode':'selected','ids':default['instruments'] if default else []},
+        'instruments':default_dimension(default['instruments'] if default else []),
         'actors':{'mode':'all','ids':[]},
-        'contexts':{'mode':'selected','ids':default['contexts'] if default else []}}
+        'contexts':default_dimension(default['contexts'] if default else [])}
     return {'schema_version':VERSION,'analysis_id':manifest['analysis_id'],'stand_id':manifest['stand_id'],
         'revision':manifest['revision'],'defaults':selection,
         'instruments':[{'id':law['id'],'name':law.get('title',law['id']),

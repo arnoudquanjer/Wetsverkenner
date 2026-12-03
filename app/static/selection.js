@@ -35,7 +35,9 @@ window.WetsFilters = (() => {
       if (!selected.ids.length) return `${names[d]}: geen`;
       if (d === 'contexts') return `${names[d]}: ${selected.ids.map(id=>options[d].find(x=>x.id===id)?.name||'niet beschikbaar').join(', ')}`;
       return `${names[d]}: ${selected.ids.length} geselecteerd`;
-    }).join(' · ') + (selection.context_reach === 'context' ? ' · inclusief beoordeelde ketencontext' : ' · eigen organisatiecontext');
+    }).join(' · ') + (selection.contexts.mode === 'selected' && selection.contexts.ids.length
+      ? (selection.context_reach === 'context' ? ' · inclusief beoordeelde ketencontext' : ' · eigen organisatiecontext')
+      : '');
   }
   function render(target, options, selection, basis, apply, openSource) {
     const draft = copy(selection), e = (tag, cls, content) => {const node=document.createElement(tag);node.className=cls||'';if(content!==undefined)node.textContent=content;return node;};
@@ -44,7 +46,7 @@ window.WetsFilters = (() => {
     const intro=e('div','pagehead');intro.append(e('h1','','Filters'),e('p','','Eén standgebonden selectie voor de inhoudelijke leesroutes. Binnen elke dimensie geldt OF; broninstrument, actor/rol en bestuurscontext worden met EN gecombineerd. Alles omvat ook records zonder geregistreerde koppeling. Geen levert geen resultaten.'));target.append(intro);
     const form=e('form','central-filter-form');
     const explanation=e('section','reading-panel');explanation.append(e('h2','','Uw selectie'),e('p','','Deze selectie ordent bestaande analyse-inhoud. Een navigeerbaar pad is geen nieuwe wettelijke toepasselijkheid, verantwoordelijkheid, lokale rolvervulling of mandaat.'),e('p','',`${options.unlinked_elements} canonieke elementen hebben geen herleidbare instrumentkoppeling. Kies alle broninstrumenten om ook deze elementen te kunnen onderzoeken.`));
-    if(!options.defaults.instruments.ids.length||!options.defaults.contexts.ids.length)explanation.append(e('p','filter-warning','Voor deze stand ontbreekt een volledige geregistreerde standaardselectie. Er is geen ruimere vervanging toegepast. Kies bewust beschikbare instrumenten en contexten, of Alles.'));
+    if(['instruments','contexts'].some(key=>options.defaults[key].mode==='selected'&&!options.defaults[key].ids.length))explanation.append(e('p','filter-warning','Voor deze stand ontbreekt een volledige geregistreerde standaardselectie. Er is geen ruimere vervanging toegepast. Kies bewust beschikbare instrumenten en contexten, of Alles.'));
     const basisLabel=e('label','','Bronbasis op analyse-elementen');basisLabel.htmlFor='basis-filter';const basisSelect=e('select');basisSelect.id='basis-filter';for(const [value,title] of [['','Alle geregistreerde bronbasissen'],['expliciet','Expliciet in de wet'],['impliciet','Impliciet afgeleid'],['ontwerpkeuze','Ontwerpkeuze']]){const option=e('option','',title);option.value=value;basisSelect.append(option);}basisSelect.value=basis;explanation.append(basisLabel,basisSelect);
     const reachLabel=e('label','reach-choice');const reach=e('input');reach.type='checkbox';reach.id='context-reach';reach.checked=draft.context_reach==='context';reach.addEventListener('change',()=>draft.context_reach=reach.checked?'context':'direct');reachLabel.append(reach,e('span','','Inclusief beoordeelde ketencontext'));explanation.append(reachLabel,e('p','detail-meta','De eigen organisatiecontext blijft volledig inbegrepen. Een aanvullende ketenpartner wordt geen eigen verantwoordelijkheid.'));
     const actions=e('div','filter-actions');const submit=e('button','primary','Selectie toepassen');submit.type='submit';submit.id='apply-filters';actions.append(submit,b('Herstel standaardselectie',()=>apply(copy(options.defaults),basisSelect.value)),b('Alles tonen',()=>{const all=copy(options.defaults);for(const d of dimensions)all[d]={mode:'all',ids:[]};apply(all,'');}));explanation.append(actions);form.append(explanation);
