@@ -33,6 +33,7 @@ const routes = [
  ['model-records','▧','Modelonderdeel','Oorspronkelijk modelrecord en eigen onderbouwing.'],
  ['sources','≡','Bronnen','De bronbasis en vastgelegde bronpassages.'],
  ['date-changes','◷','Wat verandert er?','Verschillen tussen twee peildata, met bronbewijs en wetsvoorstellen apart.'],
+ ['decision-case','','Voorbeeldzaak woningbouw','Verken de keuze tussen BOPA en wijziging van het omgevingsplan.'],
  ['documents','▤','Documenten','Bewaarde toelichtingen en analysenotities.'],
  ['elements','⊞','Alle elementen','Alle canonieke elementsoorten, inclusief taken en handelingen.'],
  ['relations','⌘','Relaties','Expliciet geregistreerde samenhang tussen elementen.'],
@@ -50,6 +51,7 @@ const description = r => text(r.description || r.definition?.text || r.excerpt |
 const shortTitle = a => a.title.split(' — ')[0] === 'Wlb' ? 'Wet op de lijkbezorging' : a.title.includes(' — wijzigingen per ') ? a.title.split(' — ').slice(0,2).join(' — ') : a.title.split(' — ')[0];
 async function api(path,params={}) {const u=new URL(path,location.origin);Object.entries(params).forEach(([k,v])=>{if(v!==''&&v!==undefined)u.searchParams.set(k,v);});const r=await fetch(u);const d=await r.json();if(!r.ok)throw Error(d.error||'De gegevens konden niet worden geladen.');return d;}
 const endpoint = c => `/api/analyses/${encodeURIComponent(state.stand.stand_id)}/${c}`;
+const isOmgevingswet = () => state.stand?.stand_id==='omgevingswet-2027-01-01';
 function button(name,action,cls='text-button'){const b=el('button',cls,name);b.type='button';b.addEventListener('click',action);return b;}
 function showError(target,error,retry){target.replaceChildren();const e=el('div','error',error.message);if(retry)e.append(button('Opnieuw proberen',retry,'secondary'));target.append(e);}
 function collectionOf(route=state.collection){return readingCollections[route] || (route==='models'&&state.modelMode==='views'?'model-views':domains[route]?'elements':route);}
@@ -65,7 +67,7 @@ function navigate(collection){
  $('#active-central').textContent=WetsFilters.summary(state.selection,state.filterOptions);
  if(collection==='overview'){state.load++;renderOverview();}else if(collection==='filters'){state.load++;renderCentralFilters();}else load();
 }
-function renderNavigation(){const nav=$('#navigation');nav.replaceChildren();routes.filter(r=>!r[0].startsWith('flow-')&&!['event-clusters','reading-topics','model-views','model-records'].includes(r[0])).forEach(([key,icon,title])=>{const active=state.collection===key||(key==='processes'&&['event-clusters','reading-topics'].includes(state.collection))||(key==='flows'&&state.collection.startsWith('flow-'));const b=button(title,()=>navigate(key),active?'active':'');b.setAttribute('aria-current',active?'page':'false');b.disabled=!state.selection;nav.append(b);});}
+function renderNavigation(){const nav=$('#navigation');nav.replaceChildren();routes.filter(r=>!r[0].startsWith('flow-')&&!['event-clusters','reading-topics','model-views','model-records'].includes(r[0])&&(r[0]!=='decision-case'||isOmgevingswet())).forEach(([key,icon,title])=>{const active=state.collection===key||(key==='processes'&&['event-clusters','reading-topics'].includes(state.collection))||(key==='flows'&&state.collection.startsWith('flow-'));const b=button(title,()=>navigate(key),active?'active':'');b.setAttribute('aria-current',active?'page':'false');b.disabled=!state.selection;nav.append(b);});}
 async function renderOverview(){
  const root=$('#overview');
  root.replaceChildren();
@@ -100,7 +102,7 @@ async function renderOverview(){
   intro.append(button(title,()=>navigate(route),'secondary'));
  }
  root.append(intro,cards,outline);
- readingLinks(outline,[['documents','Lees de analysetoelichting'],['sources','Bekijk bronartikelen'],['date-changes','Wat verandert er op de peildatum?']]);
+ readingLinks(outline,[['documents','Lees de analysetoelichting'],['sources','Bekijk bronartikelen'],['date-changes','Wat verandert er op de peildatum?'],...(isOmgevingswet()?[['decision-case','Voorbeeldzaak woningbouw: BOPA of planwijziging?']]:[])]);
  const query={basis:state.basis,selection:JSON.stringify(state.selection)};
  const getElements=(kinds,extra={})=>api(endpoint('elements'),{...query,kinds,limit:4,...extra});
  try{
@@ -167,12 +169,14 @@ async function selectStand(id){
   // URL choices apply only to their own stand. Switching stands uses that stand's own saved/default selection.
   const explicit=params.has('filterversie')&&(params.get('stand')===id||!params.has('stand'));
   state.selection=explicit?WetsFilters.read(params,options):(state.selections.get(id)||JSON.parse(JSON.stringify(options.defaults)));
-  state.selections.set(id,state.selection);navigate(route);
+  state.selections.set(id,state.selection);navigate(route==='decision-case'&&!isOmgevingswet()?'overview':route);
  }catch(error){if(request!==state.selectionRequest)return;renderNavigation();showError($('#overview'),error,()=>selectStand(id));if(state.filterOptions){$('#overview').append(button('Kies filters voor deze stand',()=>{state.selection=JSON.parse(JSON.stringify(state.filterOptions.defaults));navigate('filters');},'secondary'));}}finally{loading.stop();}
 }
 async function load(restoreActorFocus=false){
  $('#results').classList.remove('event-reading','change-reading');$('#search-form').hidden=false;$('.pagination').hidden=false;
  if(state.collection==='date-changes')return loadDateChanges();
+ if(state.collection==='decision-case')return loadDecisionCase();
+ if(state.collection==='goals'&&isOmgevingswet())return loadMotivation();
  if(['event-clusters','reading-topics'].includes(state.collection))return loadEventModels();
  const token=++state.load;const target=$('#results');const collection=collectionOf();$('#flow-tools').replaceChildren();$('#collection-title').textContent=routes.find(r=>r[0]===state.collection)[2];$('#collection-description').textContent=routes.find(r=>r[0]===state.collection)[3];$('#selection-scope').textContent=['models','model-views','documents','issues','coverage','flow-archive','flow-sources'].includes(collection)?'Oorspronkelijke of analysebrede registratie; centrale filters niet toegepast.':collection==='sources'?'Broninstrumentselectie toegepast; oorspronkelijke bronpassages worden niet op actor of context begrensd.':'Centrale selectie toegepast. Geopende oorspronkelijke details kunnen buiten deze selectie liggen.';$('#collection-eyebrow').textContent=shortTitle(state.stand).toUpperCase();$('#kind').hidden=collection!=='elements';$('#previous').disabled=true;$('#next').disabled=true;$('#download').disabled=true;$('#result-count').textContent=collection==='claims'&&state.q?'Bewijsclaims doorzoeken; dit kan bij grote analyses enkele minuten duren…':'Gegevens ophalen uit Wetsanalyse…';WetsModel.dispose?.(target);target.replaceChildren(el('div','loading','De geselecteerde JSON-registraties worden geladen…'));
  const readerRoute=state.collection;
@@ -254,6 +258,45 @@ async function loadDateChanges(){
  $('#collection-eyebrow').textContent=shortTitle(state.stand).toUpperCase();$('#selection-scope').textContent='Datumvergelijking voor de hele geselecteerde analyse. Centrale actor-, context- en instrumentfilters zijn hier niet toegepast.';
  $('#download').disabled=true;$('#result-count').textContent='Onderbouwde vergelijking ophalen…';WetsModel.dispose?.(target);target.replaceChildren(el('div','loading','Wijzigingen en bronbewijs laden…'));
  try{const data=await api(endpoint('date-changes'));if(token!==state.load||stand!==state.stand.stand_id)return;
-  WetsChanges.render(target,data,{download:()=>download(data,'wijzigingsoverzicht.json')});$('#result-count').textContent=data.available?`${fmt(data.records.length)} beoordeelde onderwerpen · concept`:'Nog geen datumvergelijking';
+  WetsChanges.render(target,data,{
+   download:()=>download(data,'wijzigingsoverzicht.json'),
+   openCase:isOmgevingswet()?()=>navigate('decision-case'):null
+  });$('#result-count').textContent=data.available?`${fmt(data.records.length)} beoordeelde onderwerpen · concept`:'Nog geen datumvergelijking';
  }catch(error){if(token===state.load)showError(target,error,loadDateChanges);}
+}
+
+async function loadDecisionCase(){
+ const token=++state.load,target=$('#results');
+ $('#flow-tools').replaceChildren();$('#search-form').hidden=true;$('.pagination').hidden=true;
+ $('#collection-title').textContent='Voorbeeldzaak woningbouw';
+ $('#collection-description').textContent='Beslisboom voor BOPA of wijziging van het omgevingsplan.';
+ $('#collection-eyebrow').textContent=shortTitle(state.stand).toUpperCase();
+ $('#selection-scope').textContent='De voorbeeldzaak gebruikt een eigen bronselectie.';
+ $('#download').disabled=true;$('#result-count').textContent='';
+ WetsModel.dispose?.(target);target.replaceChildren(el('div','loading','Voorbeeldzaak en bronbewijs laden…'));
+ try{
+  const data=await api(endpoint('decision-case'));if(token!==state.load)return;
+  WetsDecisionCase.render(target,data,{
+   download:()=>download(data,'voorbeeldzaak-woningbouw.json'),
+   openChanges:()=>navigate('date-changes')
+  });
+ }catch(error){if(token===state.load)showError(target,error,loadDecisionCase);}
+}
+
+async function loadMotivation(){
+ const token=++state.load,target=$('#results');
+ $('#flow-tools').replaceChildren();$('#search-form').hidden=true;$('.pagination').hidden=true;
+ $('#collection-title').textContent='Beleidsdoelstellingen';
+ $('#collection-description').textContent='Wat beoogt de Omgevingswet en welke motieven liggen daaraan ten grondslag?';
+ $('#collection-eyebrow').textContent=shortTitle(state.stand).toUpperCase();
+ $('#selection-scope').textContent='Deze aanvulling toont landelijke wetsdoelen en drijfveren voor de hele analysestand.';
+ $('#download').disabled=true;$('#result-count').textContent='';
+ WetsModel.dispose?.(target);target.replaceChildren(el('div','loading','Doelen, drijfveren en bronbewijs laden…'));
+ try{
+  const data=await api(endpoint('motivation'));if(token!==state.load)return;
+  WetsChanges.renderMotivation(target,data,{
+   download:()=>download(data,'doelen-en-drijfveren-omgevingswet.json'),
+   openModel:()=>openById(JSON.stringify(['MODEL-OW-ARCHIMATE-doelen','VIEW-OW-doelkader']),'model-views')
+  });
+ }catch(error){if(token===state.load)showError(target,error,loadMotivation);}
 }

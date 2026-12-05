@@ -17,6 +17,8 @@ import model_service
 import event_service
 import event_assessments
 import change_overview
+import decision_case
+import motivation
 from load_progress import RegistryProgress
 
 DATA = Path(os.environ.get('WETSANALYSE_ROOT', '/data'))
@@ -163,6 +165,10 @@ def query_records(root, stand, collection, offset, limit, filters=None):
                 raise ValueError('Payloadidentiteit wijkt af: ' + name)
     if collection == 'date-changes':
         return change_overview.load(root, entry, c)
+    if collection == 'decision-case':
+        return decision_case.load(root, entry, c)
+    if collection == 'motivation':
+        return motivation.load(root, entry, c)
     if collection == 'manifest':
         return manifest
     ap = path.parent / 'analyse.json'

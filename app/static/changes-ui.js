@@ -12,6 +12,7 @@ window.WetsChanges=(()=>{
    if(groups.length)box.append(make('p','detail-meta',groups.join(' · ')));
    box.append(make('blockquote','',source.quote));
    try{const u=new URL(source.official_url);if(['https:','http:'].includes(u.protocol)){const a=make('a','','Officiële bron openen');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';box.append(a);}}catch{}
+   if(source.version_date)box.append(make('p','detail-meta',`Bewaarde bronversie ${date(source.version_date)}`));
    box.append(make('p','detail-meta',`Bronstatus: ${source.source_status==='confirmed'?'bevestigd':source.source_status==='not_applicable'?'analytische onderbouwing':'geldigheid niet integraal bevestigd'}`));details.append(box);
   }card.append(details);
  }
@@ -19,6 +20,7 @@ window.WetsChanges=(()=>{
   if(!data.available){root.append(make('p','empty',data.message));return;}
   const m=data.metadata,intro=make('section','change-intro');intro.append(make('h2','',`${date(m.from_date)} → ${date(m.to_date)}`),make('p','',m.conclusion),make('p','detail-meta',`Bronnenstand: ${date(m.knowledge_date)} · ${data.manifest.revision} · concept`),make('p','',m.boundaries));
   const download=make('button','secondary','Download overzicht met bronbewijs');download.type='button';download.addEventListener('click',actions.download);intro.append(download);root.append(intro);
+  if(actions.openCase){const open=make('button','secondary','Bekijk de gemeentelijke stappen in de woningbouwzaak');open.type='button';open.addEventListener('click',actions.openCase);intro.append(open);}
   const controls=make('div','change-controls'),label=make('label','','Zoek een onderwerp '),search=make('input');search.type='search';search.placeholder='Bijvoorbeeld laden, visie of stikstof';label.append(search);controls.append(label);root.append(controls);const content=make('div');root.append(content);
   function draw(){content.replaceChildren();const q=search.value.toLocaleLowerCase('nl');let found=0;
    for(const [key,title] of sections){const rows=data.records.filter(r=>r.properties.section===key&&(!q||[r.name,r.description,readable(r.properties.conclusion),readable(r.properties.affected)].join(' ').toLocaleLowerCase('nl').includes(q)));if(!rows.length)continue;found+=rows.length;
@@ -29,5 +31,37 @@ window.WetsChanges=(()=>{
     content.append(section);
    }if(!found)content.append(make('p','empty','Geen onderwerpen gevonden.'));
   }search.addEventListener('input',draw);draw();
- }return {render};
+ }
+ function renderMotivation(root,data,actions){
+  root.replaceChildren();root.classList.add('change-reading');
+  if(!data.available){root.append(make('p','empty',data.message));return;}
+  const intro=make('section','change-intro');
+  intro.append(make('p','',`Peildatum ${date(data.manifest.reference_date)} · conceptaanvulling`));
+  for(const item of data.scope.exclusions)intro.append(make('p','detail-meta',item));
+  const openModel=make('button','secondary','Bekijk het bestaande ArchiMate-model');
+  openModel.type='button';openModel.addEventListener('click',actions.openModel);intro.append(openModel);
+  const download=make('button','secondary','Download doelen en drijfveren met bronbewijs');
+  download.type='button';download.addEventListener('click',actions.download);intro.append(download);
+  root.append(intro);
+  for(const [kind,title] of [['goal','Wettelijke doelen'],['driver','Landelijke drijfveren']]){
+   const section=make('section','change-section');
+   section.append(make('h2','',title));
+   for(const row of data.records.filter(record=>record.kind===kind)){
+    const card=make('article','change-card');
+    card.append(make('h3','',row.name),make('p','',row.description));
+    field(card,'Afbakening',row.properties.scope);
+    evidence(card,row);
+    section.append(card);
+   }
+   root.append(section);
+  }
+  if(data.issues.length){
+   const open=make('details','change-card');
+   open.append(make('summary','','Open aandachtspunten'));
+   const list=make('ul');
+   for(const issue of data.issues)list.append(make('li','',issue.description));
+   open.append(list);root.append(open);
+  }
+ }
+ return {render,renderMotivation};
 })();

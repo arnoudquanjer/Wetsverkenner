@@ -54,3 +54,10 @@
 .reader-record h4{margin:.85rem 0 .25rem}
 .reader-record p{margin:.25rem 0;white-space:pre-line}
 .reader-record .secondary{margin-top:.75rem}
+
+.decision-case { margin-block: 1.5rem; }
+.case-panel h3:focus { outline-offset: .25rem; }
+.case-trail { display: flex; flex-wrap: wrap; gap: .65rem 1.75rem; margin-block: 0 1.25rem; padding-inline-start: 1.5rem; }
+.case-trail li { padding-inline-start: .2rem; }
+.case-choices, .case-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1rem; }
+.case-choices button { max-width: 100%; text-align: start; white-space: normal; }

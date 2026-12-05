@@ -10,27 +10,32 @@ SECTIONS = ('confirmed', 'conditional', 'proposals', 'not_new', 'coverage')
 
 
 def load(root, entry, catalog):
-    publication_path = safe(root, 'publications/date-changes-v1/' + entry['sha256'] + '.json')
+    return load_assessment(root, entry, catalog, 'date-changes-v1', PUBLICATION, project,
+                           'Voor deze analyserevisie is nog geen onderbouwde datumvergelijking geregistreerd.')
+
+
+def load_assessment(root, entry, catalog, directory, profile, projector, missing_message):
+    publication_path = safe(root, f"publications/{directory}/{entry['sha256']}.json")
     if not publication_path.exists():
-        return {'available': False, 'records': [], 'message': 'Voor deze analyserevisie is nog geen onderbouwde datumvergelijking geregistreerd.'}
+        return {'available': False, 'records': [], 'message': missing_message}
     publication = json.loads(publication_path.read_bytes())
-    if publication.get('profile') != PUBLICATION or publication.get('target_manifest_sha256') != entry['sha256']:
-        raise ValueError('Wijzigingsoverzicht hoort niet bij deze analyserevisie')
+    if publication.get('profile') != profile or publication.get('target_manifest_sha256') != entry['sha256']:
+        raise ValueError('Beoordeling hoort niet bij deze analyserevisie')
     ref = publication['assessment']
     matches = [r for r in catalog.get('revisions', catalog['analyses'])
                if all(r.get(k) == ref.get(k) for k in ('analysis_id', 'stand_id', 'revision', 'sha256'))]
     if len(matches) != 1:
-        raise ValueError('Exacte vergelijkingsrevisie ontbreekt of is dubbel')
+        raise ValueError('Exacte beoordelingsrevisie ontbreekt of is dubbel')
     path = safe(root, matches[0]['path'])
     if digest(path.read_bytes()) != ref['sha256']:
-        raise ValueError('Manifesthash wijzigingsoverzicht wijkt af')
+        raise ValueError('Manifesthash beoordeling wijkt af')
     manifest = json.loads(path.read_bytes())
     if manifest.get('schema_version') != '4.0' or any(manifest.get(k) != ref.get(k) for k in ('analysis_id', 'stand_id', 'revision')):
-        raise ValueError('Vergelijkingsmanifest heeft een afwijkende identiteit')
+        raise ValueError('Beoordelingsmanifest heeft een afwijkende identiteit')
     validate(path.parent, repository=root)
     analysis = json.loads((path.parent / 'analyse.json').read_bytes())
     source_data = json.loads((path.parent / 'bronnen.json').read_bytes())
-    return project(analysis, source_data, manifest, entry, ref)
+    return projector(analysis, source_data, manifest, entry, ref)
 
 
 def project(analysis, sources, manifest, entry, ref):
